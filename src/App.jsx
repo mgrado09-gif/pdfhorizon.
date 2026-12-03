@@ -16,7 +16,7 @@ const SITE_CONFIG = {
   SITE_NAME: 'PDFHorizon',
   DOMAIN: 'https://pdfhorizon.app',
   CONTACT_EMAIL: 'mougrado@gmail.com',
-  ADSENSE_PUBLISHER_ID: '', // e.g., 'ca-pub-1234567890123456'
+  ADSENSE_PUBLISHER_ID: 'ca-pub-1464087239329115',
   AD_SLOT_IDS: {
     HOME_BANNER: '',
     TOOL_SIDEBAR: '',
