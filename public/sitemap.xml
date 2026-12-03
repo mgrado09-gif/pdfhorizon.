@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://pdfhorizon.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/merge-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/merge-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/merge-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/merge-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/merge-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/split-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/split-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/split-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/split-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/split-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/compress-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/compress-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/compress-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/compress-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/compress-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/compress-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/compress-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/organize-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/organize-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/organize-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/organize-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/organize-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/organize-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/organize-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/rotate-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/rotate-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/rotate-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/rotate-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/rotate-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/rotate-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/rotate-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/repair-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/repair-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/repair-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/repair-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/repair-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/repair-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/repair-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/images-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/images-to-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/images-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/images-to-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/images-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/images-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/images-to-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/pdf-to-images</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/pdf-to-images" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/pdf-to-images</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/pdf-to-images" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/pdf-to-images</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/pdf-to-images" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/pdf-to-images" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/extract-text</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/extract-text" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/extract-text</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/extract-text" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/extract-text</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/extract-text" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/extract-text" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/extract-images</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/extract-images" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/extract-images</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/extract-images" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/extract-images</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/extract-images" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/extract-images" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/edit-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/edit-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/edit-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/edit-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/edit-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/edit-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/edit-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/sign-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/sign-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/sign-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/sign-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/sign-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/sign-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/sign-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/redact-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/redact-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/redact-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/redact-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/redact-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/redact-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/redact-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/protect-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/protect-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/protect-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/protect-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/protect-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/protect-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/protect-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/unlock-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/unlock-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/unlock-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/unlock-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/unlock-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/unlock-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/unlock-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/compare-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/compare-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/compare-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/compare-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/compare-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/compare-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/compare-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/tools/ocr-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/ocr-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/tools/ocr-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/ocr-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/tools/ocr-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/tools/ocr-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/tools/ocr-pdf" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/blog" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/blog" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/blog" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/blog" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/blog" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/blog" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/blog" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/about" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/about" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/about" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/about" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/contact" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/contact" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/contact" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/faq" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/faq" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/faq" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/faq" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/faq" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/privacy" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/privacy" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/privacy" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/terms" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/terms" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/terms" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/terms" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/terms" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/en/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/cookies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/cookies" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/ar/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/cookies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/cookies" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pdfhorizon.com/fr/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfhorizon.com/en/cookies" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://pdfhorizon.com/ar/cookies" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pdfhorizon.com/fr/cookies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfhorizon.com/en/cookies" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
