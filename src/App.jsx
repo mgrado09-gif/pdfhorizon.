@@ -1862,7 +1862,7 @@ function ToolPage({ toolId, t, lang, navigate, consent }) {
         }
 
 
-        }
+        
         setOcrOutput(fullText);
         triggerDownload(new Blob([fullText], { type: 'text/plain;charset=utf-8' }), 'PDFHorizon-Extracted-Text.txt');
       }
