@@ -1858,10 +1858,10 @@ function ToolPage({ toolId, t, lang, navigate, consent }) {
         for (let i = 1; i <= src.numPages; i++) {
           const page = await src.getPage(i);
           const tc = await page.getTextContent();
-          fullText += `--- Page ${i} ---
-` + tc.items.map((it) => it.str).join(' ') + '
+          fullText += `--- Page ${i} ---\n` + tc.items.map((it) => it.str).join(' ') + '\n\n';
+        }
 
-';
+
         }
         setOcrOutput(fullText);
         triggerDownload(new Blob([fullText], { type: 'text/plain;charset=utf-8' }), 'PDFHorizon-Extracted-Text.txt');
