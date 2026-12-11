@@ -1,0 +1,194 @@
+{
+  "dir": "ltr",
+  "langName": "Español",
+  "nav": {
+    "tools": "Todas las herramientas",
+    "blog": "Blog",
+    "about": "Acerca de",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "badge": "100 % en el navegador y privado",
+    "title": "Todas las herramientas PDF que necesitas, directamente en tu navegador",
+    "subtitle": "Combina, divide, comprime, edita, firma, censura y aplica OCR a tus documentos al instante. Tus archivos nunca salen de tu dispositivo: sin cargas, sin esperas y totalmente gratis.",
+    "searchPlaceholder": "Buscar herramientas PDF (p. ej., combinar, comprimir, OCR, censurar)...",
+    "ctaPrimary": "Explorar las 17 herramientas",
+    "ctaSecondary": "Cómo funciona"
+  },
+  "categories": {
+    "all": "Todas las herramientas",
+    "organize": "Organizar",
+    "optimize": "Optimizar",
+    "convert": "Convertir y extraer",
+    "edit": "Editar y firmar",
+    "security": "Seguridad y OCR"
+  },
+  "why": {
+    "title": "Por qué los profesionales eligen PDFHorizon",
+    "subtitle": "Desarrollado con motores modernos de WebAssembly y canvas HTML5 para que tus documentos confidenciales permanezcan bajo tu control absoluto.",
+    "items": [
+      {
+        "title": "Sin cargas a servidores",
+        "desc": "Todo el procesamiento de PDF se realiza localmente en la memoria de tu navegador. Los contratos confidenciales nunca pasan por servidores externos."
+      },
+      {
+        "title": "Totalmente gratis y sin límites",
+        "desc": "Sin muros de pago ocultos, límites artificiales de tamaño de archivo ni marcas de agua en los documentos terminados."
+      },
+      {
+        "title": "Sin necesidad de crear una cuenta",
+        "desc": "Abre cualquier herramienta y empieza a trabajar de inmediato, sin crear contraseñas ni compartir tu dirección de correo electrónico."
+      }
+    ]
+  },
+  "how": {
+    "title": "Cómo funciona PDFHorizon",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Selecciona una herramienta",
+        "desc": "Elige entre 17 utilidades PDF especializadas, organizadas por flujo de trabajo."
+      },
+      {
+        "step": "02",
+        "title": "Añade tus archivos PDF",
+        "desc": "Carga archivos directamente desde tu dispositivo en la memoria local del navegador."
+      },
+      {
+        "step": "03",
+        "title": "Descarga al instante",
+        "desc": "Aplica ediciones, compresión u OCR y guarda el resultado en segundos."
+      }
+    ]
+  },
+  "faqSection": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Se cargan mis archivos PDF en sus servidores?",
+        "a": "No. PDFHorizon procesa cada archivo directamente en tu navegador web mediante JavaScript y WebAssembly del lado del cliente. Tus archivos nunca salen de tu dispositivo."
+      },
+      {
+        "q": "¿PDFHorizon es realmente gratis?",
+        "a": "Sí. Las 17 herramientas son totalmente gratuitas y no requieren registro. La plataforma se financia mediante publicidad no intrusiva basada en el consentimiento."
+      },
+      {
+        "q": "¿El editor PDF admite texto en árabe, francés e inglés?",
+        "a": "Sí. Nuestro editor muestra texto Unicode con nitidez, incluida la composición completa de texto árabe de derecha a izquierda y los acentos latinos."
+      },
+      {
+        "q": "¿Cómo funciona la censura real?",
+        "a": "A diferencia de los simples recuadros negros que se pueden eliminar, nuestra herramienta de censura aplana las páginas censuradas y las convierte en imágenes rasterizadas de alta resolución, destruyendo permanentemente el texto subyacente."
+      }
+    ]
+  },
+  "blogSection": {
+    "title": "Guías prácticas de PDF más recientes",
+    "readMore": "Leer la guía completa",
+    "viewAll": "Ver todos los artículos"
+  },
+  "toolWorkspace": {
+    "dropTitle": "Selecciona o arrastra aquí tus archivos PDF",
+    "dropSub": "Procesamiento 100 % local en tu dispositivo: sin cargas a servidores",
+    "selectBtn": "Elegir archivos",
+    "addMore": "Añadir más archivos",
+    "processBtn": "Procesar y descargar",
+    "processing": "Procesando localmente en tu navegador...",
+    "done": "¡Listo! Tu archivo está preparado.",
+    "downloadAgain": "Descargar resultado",
+    "reset": "Empezar de nuevo",
+    "relatedTools": "Herramientas PDF relacionadas",
+    "relatedArticles": "Guías útiles"
+  },
+  "pages": {
+    "about": {
+      "title": "Acerca de PDFHorizon",
+      "p1": "PDFHorizon nació de una convicción sencilla: trabajar con documentos PDF de uso cotidiano no debería obligarte a entregar tus archivos privados a servidores en la nube desconocidos ni a pagar suscripciones periódicas costosas.",
+      "p2": "Al aprovechar las capacidades modernas de los navegadores —incluidos el procesamiento de PDF del lado del cliente, la manipulación vectorial y el reconocimiento óptico de caracteres local—, PDFHorizon pone herramientas de documentos de nivel profesional al alcance de cualquier teléfono, tableta u ordenador.",
+      "p3": "Ya sea que combines facturas, censures cláusulas legales confidenciales, extraigas texto de recibos escaneados en árabe o francés, o comprimas informes para enviarlos por correo electrónico, tus datos siguen siendo exclusivamente tuyos."
+    },
+    "contact": {
+      "title": "Contáctanos",
+      "subtitle": "¿Tienes alguna pregunta, quieres informar de un error o hacer una consulta sobre colaboraciones? Envíanos un mensaje directamente.",
+      "name": "Tu nombre",
+      "email": "Tu correo electrónico",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "send": "Enviar mensaje",
+      "sent": "¡Gracias! Tu mensaje se ha guardado y registrado.",
+      "directEmail": "O escríbenos directamente a:"
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "updated": "Última actualización: diciembre de 2026",
+      "sections": [
+        {
+          "h": "1. Procesamiento local de archivos",
+          "p": "PDFHorizon no carga, almacena ni transmite tus archivos PDF o de imagen a ningún servidor remoto. El análisis, la edición, la compresión y el OCR de archivos se realizan localmente durante tu sesión del navegador."
+        },
+        {
+          "h": "2. Analítica y publicidad",
+          "p": "Con tu consentimiento explícito mediante nuestro aviso de cookies, podemos usar herramientas de analítica respetuosas con la privacidad para comprender el tráfico agregado y Google AdSense para mostrar anuncios que permiten ofrecer este servicio gratis. No se carga ningún script de seguimiento antes de que otorgues tu consentimiento."
+        },
+        {
+          "h": "3. Envíos mediante el formulario de contacto",
+          "p": "Cuando envías nuestro formulario de contacto, tu nombre, correo electrónico y mensaje se almacenan únicamente para responder a tu consulta."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Condiciones de uso",
+      "updated": "Última actualización: diciembre de 2026",
+      "sections": [
+        {
+          "h": "1. Aceptación de las condiciones",
+          "p": "Al acceder a PDFHorizon, aceptas utilizar las herramientas de forma legal y únicamente con documentos que te pertenezcan o que tengas permiso para modificar."
+        },
+        {
+          "h": "2. Disponibilidad del servicio",
+          "p": "PDFHorizon se ofrece «tal cual», sin garantías de ningún tipo. Guarda siempre copias de seguridad de los documentos originales importantes antes de realizar operaciones permanentes, como censurar o comprimir."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "updated": "Última actualización: diciembre de 2026",
+      "sections": [
+        {
+          "h": "1. Almacenamiento esencial",
+          "p": "Utilizamos el almacenamiento local para recordar tu preferencia de tema (claro/oscuro) y tu elección de consentimiento de cookies."
+        },
+        {
+          "h": "2. Cookies de publicidad y analítica",
+          "p": "Google AdSense y las etiquetas de analítica funcionan con Google Consent Mode v2 y permanecen desactivados de forma predeterminada hasta que los aceptes explícitamente. Puedes cambiar o retirar tu consentimiento en cualquier momento desde el pie de página."
+        }
+      ]
+    },
+    "notFound": {
+      "code": "404",
+      "title": "Página no encontrada",
+      "desc": "Es posible que la página o el enlace a la herramienta que has seguido se haya trasladado. Elige un idioma o accede directamente a nuestras herramientas PDF a continuación.",
+      "backHome": "Volver a la página de inicio"
+    }
+  },
+  "consent": {
+    "title": "Tus opciones de privacidad y cookies",
+    "desc": "Nunca cargamos tus archivos PDF. Solo utilizamos cookies con tu permiso para analítica y anuncios de AdSense, lo que nos permite mantener PDFHorizon gratis.",
+    "acceptAll": "Aceptar todas",
+    "rejectAll": "Rechazar las no esenciales",
+    "customize": "Personalizar",
+    "savePrefs": "Guardar preferencias",
+    "essential": "Esenciales (siempre activas)",
+    "analytics": "Analítica y rendimiento",
+    "ads": "Publicidad personalizada (AdSense)",
+    "manageFooter": "Configuración de cookies"
+  },
+  "footer": {
+    "tagline": "Herramientas PDF privadas, rápidas y basadas en el navegador para todos.",
+    "legal": "Avisos legales y políticas",
+    "company": "Plataforma",
+    "adLabel": "Publicidad",
+    "rights": "Todos los derechos reservados."
+  }
+}

@@ -1,12 +1,29 @@
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/inter/latin-800.css';
+@import '@fontsource/cairo/arabic-400.css';
+@import '@fontsource/cairo/arabic-700.css';
+@import '@fontsource/cairo/arabic-800.css';
+@import '@fontsource/noto-sans-devanagari/devanagari-400.css';
+@import '@fontsource/noto-sans-devanagari/devanagari-700.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  html[dir="rtl"] body {
-    font-family: 'Cairo', system-ui, sans-serif;
-  }
-  html[dir="ltr"] body {
-    font-family: 'Inter', system-ui, sans-serif;
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter', 'Cairo', 'Noto Sans Devanagari', 'Noto Sans SC', system-ui, sans-serif; }
+  html[dir='rtl'] body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+  html[lang='hi'] body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; }
+  html[lang='zh-CN'] body { font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif; }
+  img, canvas { max-width: 100%; }
+  input, select, textarea { min-width: 0; max-width: 100%; }
+  button, a { touch-action: manipulation; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #3b82f6; outline-offset: 3px; }
+  p, h1, h2, h3, label { overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
   }
 }
