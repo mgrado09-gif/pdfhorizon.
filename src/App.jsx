@@ -1961,6 +1961,8 @@ const BLOG_POSTS = [
   }
 ];
 
+const getPostCopy = (post, lang) => post?.[lang] || post?.en;
+
 // ============================================================================
 // REUSABLE AD SLOT COMPONENT (Consent-aware & strictly labeled)
 // ============================================================================
@@ -2113,8 +2115,9 @@ export default function App() {
       const slug = subPath.replace('/blog/', '');
       const post = BLOG_POSTS.find((x) => x.slug === slug);
       if (post) {
-        pageTitle = `${post[lang].title} — ${SITE_CONFIG.SITE_NAME}`;
-        pageDesc = post[lang].excerpt;
+        const copy = getPostCopy(post, lang);
+        pageTitle = `${copy.title} — ${SITE_CONFIG.SITE_NAME}`;
+        pageDesc = copy.excerpt;
       }
     } else if (subPath === '/blog') {
       pageTitle = `${t.nav.blog} — ${SITE_CONFIG.SITE_NAME}`;
@@ -2706,8 +2709,8 @@ function HomePage({
               className="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-blue-500 transition"
             >
               <div className="text-xs text-slate-400 mb-2">{post.date} • {post.readTime}</div>
-              <h3 className="font-bold text-lg mb-2 hover:text-blue-600 transition">{post[lang].title}</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{post[lang].excerpt}</p>
+              <h3 className="font-bold text-lg mb-2 hover:text-blue-600 transition">{getPostCopy(post, lang).title}</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{getPostCopy(post, lang).excerpt}</p>
             </article>
           ))}
         </div>
@@ -3585,8 +3588,8 @@ Result: ${compareDiffText}`;
                 onClick={() => navigate(`/${lang}/blog/${rp.slug}`)}
                 className="w-full text-start p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition"
               >
-                <div className="font-bold text-sm mb-1">{rp[lang].title}</div>
-                <div className="text-xs text-slate-500 line-clamp-1">{rp[lang].excerpt}</div>
+                <div className="font-bold text-sm mb-1">{getPostCopy(rp, lang).title}</div>
+                <div className="text-xs text-slate-500 line-clamp-1">{getPostCopy(rp, lang).excerpt}</div>
               </button>
             ))}
           </div>
@@ -3613,8 +3616,8 @@ function BlogIndexPage({ t, lang, navigate, consent, tcfConsent }) {
           >
             <div>
               <div className="text-xs text-slate-400 mb-2">{post.date} • {post.readTime}</div>
-              <h2 className="font-bold text-xl mb-3 hover:text-blue-600 transition">{post[lang].title}</h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{post[lang].excerpt}</p>
+              <h2 className="font-bold text-xl mb-3 hover:text-blue-600 transition">{getPostCopy(post, lang).title}</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{getPostCopy(post, lang).excerpt}</p>
             </div>
             <span className="text-xs font-bold text-blue-600 dark:text-blue-400">{t.blogSection.readMore} →</span>
           </article>
@@ -3632,9 +3635,9 @@ function BlogPostPage({ slug, t, lang, navigate, consent, tcfConsent }) {
   return (
     <article className="max-w-3xl mx-auto px-4 py-14">
       <div className="text-xs text-slate-400 mb-3">{post.date} • {post.readTime}</div>
-      <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight mb-6">{post[lang].title}</h1>
+      <h1 className="text-2xl sm:text-4xl font-extrabold leading-tight mb-6">{getPostCopy(post, lang).title}</h1>
       <div className="space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
-        {post[lang].body.map((para, i) => (
+        {getPostCopy(post, lang).body.map((para, i) => (
           <p key={i}>{para}</p>
         ))}
       </div>
