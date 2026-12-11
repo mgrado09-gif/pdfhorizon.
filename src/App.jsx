@@ -9,6 +9,7 @@ import {
   Sliders, Check, Sparkles, FileCheck, Eye, RefreshCw
 } from 'lucide-react';
 import { SUPPORTED_LANGUAGES, waitForTcfApi, readTcfConsent, canLoadAdSense, subscribeToTcf } from './consent.js';
+import SignaturePad from './SignaturePad.jsx';
 
 // ============================================================================
 // SITE CONFIGURATION (Customize your domain, contact email, and AdSense IDs)
@@ -56,9 +57,9 @@ const ensurePdfLib = async () => {
 
 const ensurePdfJs = async () => {
   if (!window.pdfjsLib) {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
+    window.pdfjsLib = pdfjs;
   }
   return window.pdfjsLib;
 };
@@ -2750,9 +2751,12 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
   const [annotations, setAnnotations] = useState([]); // { page, type: 'text'|'redact'|'highlight'|'sign', text, x, y, w, h, color, fontSize, dataUrl }
   const [newText, setNewText] = useState(lang === 'ar' ? 'نص تجريبي' : 'Sample Text');
   const [textColor, setTextColor] = useState('#1d4ed8');
-  const [textSize, setTextSize] = useState(24);
+  const [textSize, setTextSize] = useState(16);
+  const [textWeight, setTextWeight] = useState(400);
   const [editMode, setEditMode] = useState(toolId === 'redact-pdf' ? 'redact' : toolId === 'sign-pdf' ? 'sign' : 'text');
   const [editingAnnotationId, setEditingAnnotationId] = useState(null);
+  const [selectedAnnotationId, setSelectedAnnotationId] = useState(null);
+  const [signatureDataUrl, setSignatureDataUrl] = useState(null);
   const [signText, setSignText] = useState('A. Mougrado');
   const [compareSideA, setCompareSideA] = useState(null);
   const [compareSideB, setCompareSideB] = useState(null);
@@ -2771,6 +2775,8 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
     setPageOrder([]);
     setAnnotations([]);
     setEditingAnnotationId(null);
+    setSelectedAnnotationId(null);
+    setSignatureDataUrl(null);
     setOcrOutput('');
     setCompareSideA(null);
     setCompareSideB(null);
@@ -2861,16 +2867,16 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
   };
 
   // Render crisp Arabic/Latin text to transparent PNG for embedding in PDF
-  const textToPngDataUrl = (text, color, fontSize) => {
+  const textToPngDataUrl = (text, color, fontSize, fontWeight = 400) => {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     const scale = 2;
-    ctx.font = `700 ${fontSize * scale}px Cairo, Inter, sans-serif`;
+    ctx.font = `${fontWeight} ${fontSize * scale}px Cairo, Inter, sans-serif`;
     const lines = String(text || '').split(/\r?\n/);
     const maxWidth = Math.max(...lines.map((line) => ctx.measureText(line).width), 1);
     canvas.width = Math.max(maxWidth + 24 * scale, 60 * scale);
     canvas.height = Math.max(lines.length, 1) * fontSize * scale * 1.6;
-    ctx.font = `700 ${fontSize * scale}px Cairo, Inter, sans-serif`;
+    ctx.font = `${fontWeight} ${fontSize * scale}px Cairo, Inter, sans-serif`;
     ctx.fillStyle = color;
     ctx.textBaseline = 'top';
     ctx.direction = /[\u0600-\u06ff]/.test(text || '') ? 'rtl' : 'ltr';
@@ -2893,9 +2899,10 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
       const id = `text-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       setAnnotations((prev) => [
         ...prev,
-        { id, page: activePageIdx, type: 'text', text: '', x: relX, y: relY, w: 0.55, h: 0.1, color: textColor, fontSize: textSize }
+        { id, page: activePageIdx, type: 'text', text: '', x: relX, y: relY, w: 0.55, h: 0.1, color: textColor, fontSize: textSize, fontWeight: textWeight }
       ]);
       setEditingAnnotationId(id);
+      setSelectedAnnotationId(id);
     } else if (editMode === 'redact') {
       setAnnotations((prev) => [
         ...prev,
@@ -2906,11 +2913,33 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
         ...prev,
         { page: activePageIdx, type: 'highlight', x: relX, y: relY, w: 0.25, h: 0.04 }
       ]);
-    } else if (editMode === 'sign') {
+    } else if (editMode === 'sign' && signatureDataUrl) {
+      const id = `signature-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       setAnnotations((prev) => [
         ...prev,
-        { page: activePageIdx, type: 'sign', text: signText, x: relX, y: relY, color: '#0f172a', fontSize: 28 }
+        { id, page: activePageIdx, type: 'signature', dataUrl: signatureDataUrl, x: relX, y: relY, w: 0.3, h: 0.1 }
       ]);
+      setSelectedAnnotationId(id);
+    }
+  };
+
+  const updateSelectedAnnotation = (patch) => {
+    if (!selectedAnnotationId) return;
+    setAnnotations((prev) => prev.map((item) => (item.id === selectedAnnotationId ? { ...item, ...patch } : item)));
+  };
+
+  const deleteSelectedAnnotation = () => {
+    if (!selectedAnnotationId) return;
+    setAnnotations((prev) => prev.filter((item) => item.id !== selectedAnnotationId));
+    setSelectedAnnotationId(null);
+    setEditingAnnotationId(null);
+  };
+
+  const applyTextFormatting = (patch) => {
+    if (patch.fontSize) setTextSize(patch.fontSize);
+    if (patch.fontWeight) setTextWeight(patch.fontWeight);
+    if (selectedAnnotationId) {
+      setAnnotations((prev) => prev.map((item) => (item.id === selectedAnnotationId && item.type === 'text' ? { ...item, ...patch } : item)));
     }
   };
 
@@ -3106,7 +3135,7 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
                 ctx.fillStyle = 'rgba(250, 204, 21, 0.45)';
                 ctx.fillRect(ann.x * vp.width, ann.y * vp.height, ann.w * vp.width, ann.h * vp.height);
               } else if (ann.type === 'text' || ann.type === 'sign') {
-                ctx.font = `700 ${ann.fontSize * 2}px Cairo, Inter, sans-serif`;
+                ctx.font = `${ann.fontWeight || 400} ${ann.fontSize * 2}px Cairo, Inter, sans-serif`;
                 ctx.fillStyle = ann.color;
                 ctx.fillText(ann.text, ann.x * vp.width, ann.y * vp.height);
               }
@@ -3120,7 +3149,7 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
             const { width, height } = copiedPage.getSize();
             for (const ann of pageAnns) {
               if (ann.type === 'text' || ann.type === 'sign') {
-                const rendered = textToPngDataUrl(ann.text, ann.color, ann.fontSize);
+                const rendered = textToPngDataUrl(ann.text, ann.color, ann.fontSize, ann.fontWeight || 400);
                 const pngBytes = await fetch(rendered.dataUrl).then((r) => r.arrayBuffer());
                 const img = await outDoc.embedPng(pngBytes);
                 copiedPage.drawImage(img, {
@@ -3128,6 +3157,15 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
                   y: height - ann.y * height - rendered.h,
                   width: rendered.w,
                   height: rendered.h
+                });
+              } else if (ann.type === 'signature' && ann.dataUrl) {
+                const pngBytes = await fetch(ann.dataUrl).then((r) => r.arrayBuffer());
+                const img = await outDoc.embedPng(pngBytes);
+                copiedPage.drawImage(img, {
+                  x: ann.x * width,
+                  y: height - ann.y * height - ann.h * height,
+                  width: ann.w * width,
+                  height: ann.h * height
                 });
               } else if (ann.type === 'highlight') {
                 const { rgb } = await ensurePdfLib();
@@ -3213,6 +3251,7 @@ Result: ${compareDiffText}`;
 
   const relatedTools = TOOLS.filter((x) => x.cat === tool.cat && x.id !== tool.id).slice(0, 3);
   const relatedPosts = BLOG_POSTS.slice(0, 2);
+  const selectedAnnotation = annotations.find((item) => item.id === selectedAnnotationId && item.page === activePageIdx);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
@@ -3416,18 +3455,24 @@ Result: ${compareDiffText}`;
                       >
                         + Highlight Box
                       </button>
+                      <div className="flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-1" aria-label="Text formatting">
+                        <button type="button" onClick={() => applyTextFormatting({ fontSize: Math.max(10, textSize - 2) })} className="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Decrease font size">A−</button>
+                        <span className="min-w-8 text-center font-semibold" aria-live="polite">{textSize}</span>
+                        <button type="button" onClick={() => applyTextFormatting({ fontSize: Math.min(48, textSize + 2) })} className="px-2 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Increase font size">A+</button>
+                        <button type="button" onClick={() => applyTextFormatting({ fontWeight: 400 })} className={`px-2 py-1 rounded ${textWeight === 400 ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`} aria-pressed={textWeight === 400}>Normal</button>
+                        <button type="button" onClick={() => applyTextFormatting({ fontWeight: 700 })} className={`px-2 py-1 rounded font-bold ${textWeight === 700 ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`} aria-pressed={textWeight === 700}>Bold</button>
+                      </div>
                       <input type="color" value={textColor} onChange={(e) => setTextColor(e.target.value)} className="w-8 h-8 rounded cursor-pointer" />
                     </>
                   )}
                   {toolId === 'sign-pdf' && (
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold">Signature Text:</span>
-                      <input
-                        type="text"
-                        value={signText}
-                        onChange={(e) => setSignText(e.target.value)}
-                        className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-serif italic"
+                    <div className="w-full space-y-3">
+                      <SignaturePad
+                        label={(key) => ({ signatureSource: 'Signature source', signatureTyped: 'Type', signatureDrawn: 'Draw', signatureUploaded: 'Upload', signatureName: 'Name', signaturePad: 'Draw signature', uploadSignature: 'Signature image', clearSignature: 'Clear', signatureReady: 'Signature ready' }[key] || key)}
+                        onChange={setSignatureDataUrl}
+                        onError={() => setStatusMsg('Unable to read this signature.')}
                       />
+                      <span className="font-semibold">After drawing, click anywhere on the PDF page to place the signature.</span>
                     </div>
                   )}
                   {toolId === 'redact-pdf' && (
@@ -3454,6 +3499,19 @@ Result: ${compareDiffText}`;
                   </div>
                 )}
 
+                {selectedAnnotation && (
+                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 p-2 text-xs dark:border-blue-900 dark:bg-blue-950/40" aria-label="Selected PDF element controls">
+                    <span className="font-semibold">Selected {selectedAnnotation.type === 'signature' ? 'signature' : 'text'}</span>
+                    <button type="button" onClick={() => updateSelectedAnnotation({ x: Math.max(0, selectedAnnotation.x - 0.01) })} className="rounded border px-2 py-1">←</button>
+                    <button type="button" onClick={() => updateSelectedAnnotation({ x: Math.min(0.95, selectedAnnotation.x + 0.01) })} className="rounded border px-2 py-1">→</button>
+                    <button type="button" onClick={() => updateSelectedAnnotation({ y: Math.max(0, selectedAnnotation.y - 0.01) })} className="rounded border px-2 py-1">↑</button>
+                    <button type="button" onClick={() => updateSelectedAnnotation({ y: Math.min(0.95, selectedAnnotation.y + 0.01) })} className="rounded border px-2 py-1">↓</button>
+                    <button type="button" onClick={() => updateSelectedAnnotation({ w: Math.min(0.9, (selectedAnnotation.w || 0.3) + 0.03), h: Math.min(0.8, (selectedAnnotation.h || 0.1) + 0.01) })} className="rounded border px-2 py-1">Larger</button>
+                    <button type="button" onClick={() => updateSelectedAnnotation({ w: Math.max(0.05, (selectedAnnotation.w || 0.3) - 0.03), h: Math.max(0.03, (selectedAnnotation.h || 0.1) - 0.01) })} className="rounded border px-2 py-1">Smaller</button>
+                    <button type="button" onClick={deleteSelectedAnnotation} className="rounded border border-rose-300 px-2 py-1 text-rose-700">Delete</button>
+                  </div>
+                )}
+
                 {/* Interactive Page Canvas */}
                 <div
                   data-testid="direct-page-canvas"
@@ -3467,10 +3525,9 @@ Result: ${compareDiffText}`;
                       <div
                         key={ann.id || `${ann.page}-${idx}`}
                         onClick={(event) => {
-                          if (ann.type === 'text') {
-                            event.stopPropagation();
-                            setEditingAnnotationId(ann.id);
-                          }
+                          event.stopPropagation();
+                          setSelectedAnnotationId(ann.id);
+                          if (ann.type === 'text') setEditingAnnotationId(ann.id);
                         }}
                         style={{
                           left: `${ann.x * 100}%`,
@@ -3478,9 +3535,10 @@ Result: ${compareDiffText}`;
                           width: ann.w ? `${ann.w * 100}%` : 'auto',
                           height: ann.h ? `${ann.h * 100}%` : 'auto',
                           color: ann.color,
-                          fontSize: `${ann.fontSize || 16}px`
+                          fontSize: `${ann.fontSize || 16}px`,
+                          fontWeight: ann.fontWeight || 400
                         }}
-                        className={`absolute font-bold ${
+                        className={`absolute ${selectedAnnotationId === ann.id ? 'ring-2 ring-blue-500 ring-offset-1' : ''} ${
                           ann.type === 'redact'
                             ? 'bg-black'
                             : ann.type === 'highlight'
@@ -3502,13 +3560,17 @@ Result: ${compareDiffText}`;
                             }
                             onKeyDown={(event) => event.stopPropagation()}
                             className="w-full min-h-[2.5rem] resize both border border-blue-500 rounded bg-white/90 dark:bg-slate-900/90 px-1 outline-none shadow-lg font-bold"
-                            style={{ color: ann.color, fontSize: `${ann.fontSize || 16}px`, lineHeight: 1.25 }}
+                            style={{ color: ann.color, fontSize: `${ann.fontSize || 16}px`, fontWeight: ann.fontWeight || 400, lineHeight: 1.25 }}
                             aria-label="Direct PDF text input"
                           />
                         ) : (
-                          <span style={{ whiteSpace: 'pre-wrap' }}>
-                            {(ann.type === 'text' || ann.type === 'sign') && ann.text}
-                          </span>
+                          ann.type === 'signature' ? (
+                            <img src={ann.dataUrl} alt="Placed signature" className="block w-full h-full object-contain" draggable="false" />
+                          ) : (
+                            <span style={{ whiteSpace: 'pre-wrap' }}>
+                              {(ann.type === 'text' || ann.type === 'sign') && ann.text}
+                            </span>
+                          )
                         )}
                       </div>
                     ))}
