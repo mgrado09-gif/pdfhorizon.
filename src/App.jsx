@@ -2758,12 +2758,18 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
   const [selectedAnnotationId, setSelectedAnnotationId] = useState(null);
   const [signatureDataUrl, setSignatureDataUrl] = useState(null);
   const [signText, setSignText] = useState('A. Mougrado');
+  const [textDirection, setTextDirection] = useState('auto');
+  const [textAlign, setTextAlign] = useState('left');
+  const [historyVersion, setHistoryVersion] = useState(0);
   const [compareSideA, setCompareSideA] = useState(null);
   const [compareSideB, setCompareSideB] = useState(null);
   const [compareDiffText, setCompareDiffText] = useState('');
 
   const fileInputRef = useRef(null);
   const directTextInputRef = useRef(null);
+  const interactionRef = useRef(null);
+  const annotationHistoryRef = useRef([]);
+  const annotationFutureRef = useRef([]);
 
   // Reset state when switching tools
   useEffect(() => {
@@ -2781,6 +2787,10 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
     setCompareSideA(null);
     setCompareSideB(null);
     setCompareDiffText('');
+    setTextDirection('auto');
+    setTextAlign('left');
+    annotationHistoryRef.current = [];
+    annotationFutureRef.current = [];
     setEditMode(toolId === 'redact-pdf' ? 'redact' : toolId === 'sign-pdf' ? 'sign' : 'text');
   }, [toolId]);
 
@@ -2899,7 +2909,7 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
       const id = `text-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       setAnnotations((prev) => [
         ...prev,
-        { id, page: activePageIdx, type: 'text', text: '', x: relX, y: relY, w: 0.55, h: 0.1, color: textColor, fontSize: textSize, fontWeight: textWeight }
+        { id, page: activePageIdx, type: 'text', text: '', x: relX, y: relY, w: 0.55, h: 0.1, color: textColor, fontSize: textSize, fontWeight: textWeight, direction: textDirection, align: textAlign }
       ]);
       setEditingAnnotationId(id);
       setSelectedAnnotationId(id);
@@ -2923,14 +2933,78 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
     }
   };
 
+  const updateAnnotations = (updater, { record = true } = {}) => {
+    setAnnotations((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      if (record && JSON.stringify(next) !== JSON.stringify(prev)) {
+        annotationHistoryRef.current = [...annotationHistoryRef.current.slice(-49), prev];
+        annotationFutureRef.current = [];
+        setHistoryVersion((value) => value + 1);
+      }
+      return next;
+    });
+  };
+
+  const undoAnnotations = () => {
+    const previous = annotationHistoryRef.current.at(-1);
+    if (!previous) return;
+    annotationHistoryRef.current = annotationHistoryRef.current.slice(0, -1);
+    annotationFutureRef.current = [...annotationFutureRef.current, annotations];
+    setAnnotations(previous);
+    setHistoryVersion((value) => value + 1);
+  };
+
+  const redoAnnotations = () => {
+    const next = annotationFutureRef.current.at(-1);
+    if (!next) return;
+    annotationFutureRef.current = annotationFutureRef.current.slice(0, -1);
+    annotationHistoryRef.current = [...annotationHistoryRef.current, annotations];
+    setAnnotations(next);
+    setHistoryVersion((value) => value + 1);
+  };
+
+  const beginAnnotationInteraction = (event, ann, mode) => {
+    if (editMode !== 'select' || !ann.id) return;
+    event.stopPropagation();
+    event.preventDefault();
+    setSelectedAnnotationId(ann.id);
+    const canvas = event.currentTarget.closest('[data-testid="direct-page-canvas"]');
+    interactionRef.current = { id: ann.id, mode, startX: event.clientX, startY: event.clientY, initial: { ...ann }, before: annotations, rect: canvas.getBoundingClientRect() };
+    canvas.setPointerCapture?.(event.pointerId);
+  };
+
+  const updateAnnotationInteraction = (event) => {
+    const interaction = interactionRef.current;
+    if (!interaction) return;
+    event.preventDefault();
+    const dx = (event.clientX - interaction.startX) / interaction.rect.width;
+    const dy = (event.clientY - interaction.startY) / interaction.rect.height;
+    const initial = interaction.initial;
+    updateAnnotations((prev) => prev.map((item) => {
+      if (item.id !== interaction.id) return item;
+      if (interaction.mode === 'resize') {
+        return { ...item, w: Math.max(0.05, Math.min(0.95 - initial.x, initial.w + dx)), h: Math.max(0.04, Math.min(0.9 - initial.y, initial.h + dy)) };
+      }
+      return { ...item, x: Math.max(0, Math.min(1 - initial.w, initial.x + dx)), y: Math.max(0, Math.min(1 - initial.h, initial.y + dy)) };
+    }), { record: false });
+  };
+
+  const finishAnnotationInteraction = () => {
+    if (!interactionRef.current) return;
+    annotationHistoryRef.current = [...annotationHistoryRef.current.slice(-49), interactionRef.current.before];
+    annotationFutureRef.current = [];
+    setHistoryVersion((value) => value + 1);
+    interactionRef.current = null;
+  };
+
   const updateSelectedAnnotation = (patch) => {
     if (!selectedAnnotationId) return;
-    setAnnotations((prev) => prev.map((item) => (item.id === selectedAnnotationId ? { ...item, ...patch } : item)));
+    updateAnnotations((prev) => prev.map((item) => (item.id === selectedAnnotationId ? { ...item, ...patch } : item)));
   };
 
   const deleteSelectedAnnotation = () => {
     if (!selectedAnnotationId) return;
-    setAnnotations((prev) => prev.filter((item) => item.id !== selectedAnnotationId));
+    updateAnnotations((prev) => prev.filter((item) => item.id !== selectedAnnotationId));
     setSelectedAnnotationId(null);
     setEditingAnnotationId(null);
   };
@@ -2939,7 +3013,7 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
     if (patch.fontSize) setTextSize(patch.fontSize);
     if (patch.fontWeight) setTextWeight(patch.fontWeight);
     if (selectedAnnotationId) {
-      setAnnotations((prev) => prev.map((item) => (item.id === selectedAnnotationId && item.type === 'text' ? { ...item, ...patch } : item)));
+      updateAnnotations((prev) => prev.map((item) => (item.id === selectedAnnotationId && item.type === 'text' ? { ...item, ...patch } : item)));
     }
   };
 
@@ -3447,7 +3521,13 @@ Result: ${compareDiffText}`;
                         onClick={() => setEditMode('text')}
                         className={`px-3 py-1.5 rounded-lg font-bold ${editMode === 'text' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-900'}`}
                       >
-                        Click page to write (AR/EN/FR)
+                        Write
+                      </button>
+                      <button
+                        onClick={() => { setEditMode('select'); setEditingAnnotationId(null); }}
+                        className={`px-3 py-1.5 rounded-lg font-bold ${editMode === 'select' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-900'}`}
+                      >
+                        Select / Move
                       </button>
                       <button
                         onClick={() => setEditMode('highlight')}
@@ -3463,6 +3543,14 @@ Result: ${compareDiffText}`;
                         <button type="button" onClick={() => applyTextFormatting({ fontWeight: 700 })} className={`px-2 py-1 rounded font-bold ${textWeight === 700 ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`} aria-pressed={textWeight === 700}>Bold</button>
                       </div>
                       <input type="color" value={textColor} onChange={(e) => setTextColor(e.target.value)} className="w-8 h-8 rounded cursor-pointer" />
+                      <select value={textDirection} onChange={(e) => { const value = e.target.value; setTextDirection(value); if (selectedAnnotationId) updateAnnotations((prev) => prev.map((item) => item.id === selectedAnnotationId ? { ...item, direction: value } : item)); }} className="rounded border px-2 py-1.5 bg-white dark:bg-slate-900" aria-label="Text direction">
+                        <option value="auto">Auto</option><option value="ltr">LTR</option><option value="rtl">RTL</option>
+                      </select>
+                      <select value={textAlign} onChange={(e) => { const value = e.target.value; setTextAlign(value); if (selectedAnnotationId) updateAnnotations((prev) => prev.map((item) => item.id === selectedAnnotationId ? { ...item, align: value } : item)); }} className="rounded border px-2 py-1.5 bg-white dark:bg-slate-900" aria-label="Text alignment">
+                        <option value="left">Left</option><option value="center">Center</option><option value="right">Right</option>
+                      </select>
+                      <button type="button" onClick={undoAnnotations} className="rounded border px-2 py-1.5" disabled={!annotationHistoryRef.current.length}>Undo</button>
+                      <button type="button" onClick={redoAnnotations} className="rounded border px-2 py-1.5" disabled={!annotationFutureRef.current.length}>Redo</button>
                     </>
                   )}
                   {toolId === 'sign-pdf' && (
@@ -3516,6 +3604,9 @@ Result: ${compareDiffText}`;
                 <div
                   data-testid="direct-page-canvas"
                   onClick={handleCanvasClick}
+                  onPointerMove={updateAnnotationInteraction}
+                  onPointerUp={finishAnnotationInteraction}
+                  onPointerCancel={finishAnnotationInteraction}
                   className="relative mx-auto max-w-lg border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden cursor-crosshair shadow-md"
                 >
                   <img src={pageThumbs[activePageIdx]?.url} alt="PDF Page" className="w-full block select-none" />
@@ -3524,10 +3615,11 @@ Result: ${compareDiffText}`;
                     .map((ann, idx) => (
                       <div
                         key={ann.id || `${ann.page}-${idx}`}
+                        onPointerDown={(event) => beginAnnotationInteraction(event, ann, 'move')}
                         onClick={(event) => {
                           event.stopPropagation();
                           setSelectedAnnotationId(ann.id);
-                          if (ann.type === 'text') setEditingAnnotationId(ann.id);
+                          if (ann.type === 'text' && editMode === 'text') setEditingAnnotationId(ann.id);
                         }}
                         style={{
                           left: `${ann.x * 100}%`,
@@ -3536,7 +3628,10 @@ Result: ${compareDiffText}`;
                           height: ann.h ? `${ann.h * 100}%` : 'auto',
                           color: ann.color,
                           fontSize: `${ann.fontSize || 16}px`,
-                          fontWeight: ann.fontWeight || 400
+                          fontWeight: ann.fontWeight || 400,
+                          direction: ann.direction === 'auto' ? (/^[\s\S]*[\u0600-\u06ff]/.test(ann.text || '') ? 'rtl' : 'ltr') : ann.direction,
+                          textAlign: ann.align || 'left',
+                          touchAction: editMode === 'select' ? 'none' : 'auto'
                         }}
                         className={`absolute ${selectedAnnotationId === ann.id ? 'ring-2 ring-blue-500 ring-offset-1' : ''} ${
                           ann.type === 'redact'
@@ -3553,14 +3648,10 @@ Result: ${compareDiffText}`;
                             value={ann.text || ''}
                             dir={/[\u0600-\u06ff]/.test(ann.text || '') ? 'rtl' : 'ltr'}
                             onClick={(event) => event.stopPropagation()}
-                            onChange={(event) =>
-                              setAnnotations((prev) =>
-                                prev.map((item) => (item.id === ann.id ? { ...item, text: event.target.value } : item))
-                              )
-                            }
+                            onChange={(event) => updateAnnotations((prev) => prev.map((item) => (item.id === ann.id ? { ...item, text: event.target.value } : item)))}
                             onKeyDown={(event) => event.stopPropagation()}
-                            className="w-full min-h-[2.5rem] resize both border border-blue-500 rounded bg-white/90 dark:bg-slate-900/90 px-1 outline-none shadow-lg font-bold"
-                            style={{ color: ann.color, fontSize: `${ann.fontSize || 16}px`, fontWeight: ann.fontWeight || 400, lineHeight: 1.25 }}
+                            className="w-full h-full border border-blue-500 rounded bg-white/90 dark:bg-slate-900/90 px-1 outline-none shadow-lg font-bold"
+                            style={{ color: ann.color, fontSize: `${ann.fontSize || 16}px`, fontWeight: ann.fontWeight || 400, lineHeight: 1.25, direction: ann.direction === 'auto' ? 'ltr' : ann.direction, textAlign: ann.align || 'left', resize: 'none' }}
                             aria-label="Direct PDF text input"
                           />
                         ) : (
@@ -3571,6 +3662,9 @@ Result: ${compareDiffText}`;
                               {(ann.type === 'text' || ann.type === 'sign') && ann.text}
                             </span>
                           )
+                        )}
+                        {editMode === 'select' && selectedAnnotationId === ann.id && ann.id && (
+                          <button type="button" aria-label="Resize selected text" onPointerDown={(event) => beginAnnotationInteraction(event, ann, 'resize')} className="absolute -bottom-2 -right-2 h-4 w-4 rounded-sm border-2 border-blue-600 bg-white shadow" />
                         )}
                       </div>
                     ))}
