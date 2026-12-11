@@ -8,6 +8,7 @@ import {
   MoveDown, AlertCircle, Info, Mail, Send, BookOpen, Cookie,
   Sliders, Check, Sparkles, FileCheck, Eye, RefreshCw
 } from 'lucide-react';
+import { SUPPORTED_LANGUAGES, waitForTcfApi, readTcfConsent, canLoadAdSense, subscribeToTcf } from './consent.js';
 
 // ============================================================================
 // SITE CONFIGURATION (Customize your domain, contact email, and AdSense IDs)
@@ -16,6 +17,14 @@ const SITE_CONFIG = {
   SITE_NAME: 'PDFHorizon',
   DOMAIN: 'https://pdfhorizon.app',
   CONTACT_EMAIL: 'mgrado09@gmail.com',
+  // Configure this only after creating the Google Privacy & Messaging message in AdSense.
+  // The CMP snippet must be supplied by Google; this project intentionally does not invent a URL or property ID.
+  CMP: {
+    provider: 'google-privacy-messaging',
+    scriptUrl: '',
+    configured: false,
+    requiresIabTcf: true
+  },
   ADSENSE_PUBLISHER_ID: 'ca-pub-1464087239329115', // e.g., 'ca-pub-1234567890123456'
   AD_SLOT_IDS: {
     HOME_BANNER: '',
@@ -1619,8 +1628,9 @@ const BLOG_POSTS = [
 // ============================================================================
 // REUSABLE AD SLOT COMPONENT (Consent-aware & strictly labeled)
 // ============================================================================
-const AdSlot = ({ slotKey, label, consent }) => {
-  if (!consent?.ads || !SITE_CONFIG.ADSENSE_PUBLISHER_ID || !SITE_CONFIG.AD_SLOT_IDS[slotKey]) {
+const AdSlot = ({ slotKey, label, consent, tcfConsent }) => {
+  const customAds = consent ? consent.ads : tcfConsent?.purposeOne === true;
+  if (!canLoadAdSense({ customAds, tcf: tcfConsent }) || !SITE_CONFIG.ADSENSE_PUBLISHER_ID || !SITE_CONFIG.AD_SLOT_IDS[slotKey]) {
     return null;
   }
   return (
@@ -1644,7 +1654,7 @@ const AdSlot = ({ slotKey, label, consent }) => {
 export default function App() {
   const [route, setRoute] = useState(() => {
     const p = window.location.pathname;
-    if (p.startsWith('/ar') || p.startsWith('/en') || p.startsWith('/fr')) return p;
+    if (SUPPORTED_LANGUAGES.some((language) => p === `/${language}` || p.startsWith(`/${language}/`))) return p;
     return '/en';
   });
 
@@ -1665,6 +1675,7 @@ export default function App() {
   const [showConsentModal, setShowConsentModal] = useState(false);
   const [customAnalytics, setCustomAnalytics] = useState(false);
   const [customAds, setCustomAds] = useState(false);
+  const [tcfConsent, setTcfConsent] = useState(null);
 
   // Parse language and sub-path
   const { lang, subPath } = useMemo(() => {
@@ -1703,8 +1714,7 @@ export default function App() {
 
   // Google Consent Mode v2 + AdSense loader after explicit consent
   useEffect(() => {
-    if (!consent) return;
-    if (typeof window.gtag === 'function') {
+    if (consent && typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
         ad_storage: consent.ads ? 'granted' : 'denied',
         ad_user_data: consent.ads ? 'granted' : 'denied',
@@ -1712,11 +1722,36 @@ export default function App() {
         analytics_storage: consent.analytics ? 'granted' : 'denied'
       });
     }
-    if (consent.ads && SITE_CONFIG.ADSENSE_PUBLISHER_ID && typeof window.__tcfapi === 'function') {
-      loadScript(
-        `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.ADSENSE_PUBLISHER_ID}`
-      ).catch(() => {});
-    }
+    let cancelled = false;
+    let unsubscribe = () => {};
+    waitForTcfApi().then((api) => {
+      if (cancelled) return;
+      if (!api) {
+        setTcfConsent({ available: false, valid: false, purposeOne: false, tcString: '' });
+        return;
+      }
+      readTcfConsent(api).then((tcf) => {
+        if (cancelled) return;
+        setTcfConsent(tcf);
+        if (canLoadAdSense({ customAds: consent ? consent.ads : tcf.purposeOne, tcf }) && SITE_CONFIG.ADSENSE_PUBLISHER_ID) {
+          loadScript(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.ADSENSE_PUBLISHER_ID}`).catch(() => {});
+        }
+      });
+      unsubscribe = subscribeToTcf(api, (tcData) => {
+        const next = {
+          available: true,
+          valid: Boolean(tcData?.tcString) || tcData?.gdprApplies === false,
+          gdprApplies: tcData?.gdprApplies,
+          purposeOne: tcData?.gdprApplies === false || tcData?.purpose?.consents?.['1'] === true,
+          tcString: tcData?.tcString || ''
+        };
+        setTcfConsent(next);
+        if (canLoadAdSense({ customAds: consent ? consent.ads : next.purposeOne, tcf: next }) && SITE_CONFIG.ADSENSE_PUBLISHER_ID) {
+          loadScript(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.ADSENSE_PUBLISHER_ID}`).catch(() => {});
+        }
+      });
+    });
+    return () => { cancelled = true; unsubscribe(); };
   }, [consent]);
 
   const saveConsentChoice = (analytics, ads) => {
@@ -1932,6 +1967,7 @@ export default function App() {
             setSelectedCat={setSelectedCat}
             filteredTools={filteredTools}
             consent={consent}
+            tcfConsent={tcfConsent}
             isAdEligiblePage={isAdEligiblePage}
           />
         )}
@@ -1943,13 +1979,14 @@ export default function App() {
             lang={lang}
             navigate={navigate}
             consent={consent}
+            tcfConsent={tcfConsent}
           />
         )}
 
-        {subPath === '/blog' && <BlogIndexPage t={t} lang={lang} navigate={navigate} consent={consent} />}
+        {subPath === '/blog' && <BlogIndexPage t={t} lang={lang} navigate={navigate} consent={consent} tcfConsent={tcfConsent} />}
 
         {subPath.startsWith('/blog/') && (
-          <BlogPostPage slug={subPath.replace('/blog/', '')} t={t} lang={lang} navigate={navigate} consent={consent} />
+          <BlogPostPage slug={subPath.replace('/blog/', '')} t={t} lang={lang} navigate={navigate} consent={consent} tcfConsent={tcfConsent} />
         )}
 
         {subPath === '/about' && (
@@ -2079,7 +2116,7 @@ export default function App() {
       {/* =====================================================================
           GDPR COOKIE CONSENT BANNER & CUSTOMIZATION MODAL
       ===================================================================== */}
-      {(!consent || showConsentModal) && (
+      {(!consent || showConsentModal) && typeof window.__tcfapi !== 'function' && (
         <div className="fixed inset-x-0 bottom-0 z-50 p-4">
           <div className="max-w-4xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-5 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -2176,6 +2213,7 @@ function HomePage({
   setSelectedCat,
   filteredTools,
   consent,
+  tcfConsent,
   isAdEligiblePage
 }) {
   return (
@@ -2258,7 +2296,7 @@ function HomePage({
           })}
         </div>
 
-        {isAdEligiblePage && <AdSlot slotKey="HOME_BANNER" label={t.footer.adLabel} consent={consent} />}
+        {isAdEligiblePage && <AdSlot slotKey="HOME_BANNER" label={t.footer.adLabel} consent={consent} tcfConsent={tcfConsent} />}
       </section>
 
       {/* Why PDFHorizon */}
@@ -2345,7 +2383,7 @@ function HomePage({
 // ============================================================================
 // TOOL WORKSPACE PAGE (Real Client-Side Processing for All 17 Tools)
 // ============================================================================
-function ToolPage({ toolId, t, lang, navigate, consent }) {
+function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
   const tool = TOOLS.find((x) => x.id === toolId) || TOOLS[0];
   const Icon = tool.icon;
 
@@ -3179,7 +3217,7 @@ Result: ${compareDiffText}`;
       </div>
 
       {/* Non-intrusive Ad Slot below tool workspace */}
-      <AdSlot slotKey="TOOL_SIDEBAR" label={t.footer.adLabel} consent={consent} />
+      <AdSlot slotKey="TOOL_SIDEBAR" label={t.footer.adLabel} consent={consent} tcfConsent={tcfConsent} />
 
       {/* Internal Linking: Related Tools & Articles */}
       <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -3225,7 +3263,7 @@ Result: ${compareDiffText}`;
 // ============================================================================
 // BLOG PAGES
 // ============================================================================
-function BlogIndexPage({ t, lang, navigate, consent }) {
+function BlogIndexPage({ t, lang, navigate, consent, tcfConsent }) {
   return (
     <div className="max-w-5xl mx-auto px-4 py-14">
       <h1 className="text-3xl sm:text-4xl font-extrabold mb-3">{t.nav.blog}</h1>
@@ -3246,12 +3284,12 @@ function BlogIndexPage({ t, lang, navigate, consent }) {
           </article>
         ))}
       </div>
-      <AdSlot slotKey="BLOG_INLINE" label={t.footer.adLabel} consent={consent} />
+      <AdSlot slotKey="BLOG_INLINE" label={t.footer.adLabel} consent={consent} tcfConsent={tcfConsent} />
     </div>
   );
 }
 
-function BlogPostPage({ slug, t, lang, navigate, consent }) {
+function BlogPostPage({ slug, t, lang, navigate, consent, tcfConsent }) {
   const post = BLOG_POSTS.find((x) => x.slug === slug) || BLOG_POSTS[0];
   const linkedTool = TOOLS.find((x) => x.id === post.toolId);
 
@@ -3265,7 +3303,7 @@ function BlogPostPage({ slug, t, lang, navigate, consent }) {
         ))}
       </div>
 
-      <AdSlot slotKey="BLOG_INLINE" label={t.footer.adLabel} consent={consent} />
+      <AdSlot slotKey="BLOG_INLINE" label={t.footer.adLabel} consent={consent} tcfConsent={tcfConsent} />
 
       {linkedTool && (
         <div className="mt-10 p-6 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -3403,7 +3441,7 @@ function LegalPage({ title, updated, sections }) {
 }
 
 function SeoAssetsGenerator() {
-  const [pubId, setPubId] = useState(SITE_CONFIG.ADSENSE_PUBLISHER_ID || 'ca-pub-1464087239329115');
+  const [pubId, setPubId] = useState(SITE_CONFIG.ADSENSE_PUBLISHER_ID || '');
   const adsTxtContent = `google.com, ${pubId.replace('ca-', '')}, DIRECT, f08c47fec0942fa0`;
 
   const downloadFile = (content, filename, type = 'text/plain') => {
