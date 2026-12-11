@@ -2751,12 +2751,14 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
   const [textColor, setTextColor] = useState('#1d4ed8');
   const [textSize, setTextSize] = useState(24);
   const [editMode, setEditMode] = useState(toolId === 'redact-pdf' ? 'redact' : toolId === 'sign-pdf' ? 'sign' : 'text');
+  const [editingAnnotationId, setEditingAnnotationId] = useState(null);
   const [signText, setSignText] = useState('A. Mougrado');
   const [compareSideA, setCompareSideA] = useState(null);
   const [compareSideB, setCompareSideB] = useState(null);
   const [compareDiffText, setCompareDiffText] = useState('');
 
   const fileInputRef = useRef(null);
+  const directTextInputRef = useRef(null);
 
   // Reset state when switching tools
   useEffect(() => {
@@ -2767,12 +2769,21 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
     setPageThumbs([]);
     setPageOrder([]);
     setAnnotations([]);
+    setEditingAnnotationId(null);
     setOcrOutput('');
     setCompareSideA(null);
     setCompareSideB(null);
     setCompareDiffText('');
     setEditMode(toolId === 'redact-pdf' ? 'redact' : toolId === 'sign-pdf' ? 'sign' : 'text');
   }, [toolId]);
+
+  useEffect(() => {
+    if (editingAnnotationId && directTextInputRef.current) {
+      directTextInputRef.current.focus();
+      const end = directTextInputRef.current.value.length;
+      directTextInputRef.current.setSelectionRange(end, end);
+    }
+  }, [editingAnnotationId]);
 
   const handleFilesSelected = async (selectedList) => {
     const arr = Array.from(selectedList || []);
@@ -2854,27 +2865,36 @@ function ToolPage({ toolId, t, lang, navigate, consent, tcfConsent }) {
     const ctx = canvas.getContext('2d');
     const scale = 2;
     ctx.font = `700 ${fontSize * scale}px Cairo, Inter, sans-serif`;
-    const metrics = ctx.measureText(text);
-    canvas.width = Math.max(metrics.width + 24, 60);
-    canvas.height = fontSize * scale * 1.6;
+    const lines = String(text || '').split(/\r?\n/);
+    const maxWidth = Math.max(...lines.map((line) => ctx.measureText(line).width), 1);
+    canvas.width = Math.max(maxWidth + 24 * scale, 60 * scale);
+    canvas.height = Math.max(lines.length, 1) * fontSize * scale * 1.6;
     ctx.font = `700 ${fontSize * scale}px Cairo, Inter, sans-serif`;
     ctx.fillStyle = color;
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, 12, canvas.height / 2);
+    ctx.textBaseline = 'top';
+    ctx.direction = /[\u0600-\u06ff]/.test(text || '') ? 'rtl' : 'ltr';
+    ctx.textAlign = ctx.direction === 'rtl' ? 'right' : 'left';
+    lines.forEach((line, index) => {
+      const x = ctx.direction === 'rtl' ? canvas.width - 12 * scale : 12 * scale;
+      ctx.fillText(line, x, index * fontSize * scale * 1.6 + 6 * scale);
+    });
     return { dataUrl: canvas.toDataURL('image/png'), w: canvas.width / scale, h: canvas.height / scale };
   };
 
   const handleCanvasClick = (e) => {
     if (!pageThumbs[activePageIdx]) return;
+    if (e.target.closest('[data-annotation-editor]')) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width;
     const relY = (e.clientY - rect.top) / rect.height;
 
     if (editMode === 'text') {
+      const id = `text-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       setAnnotations((prev) => [
         ...prev,
-        { page: activePageIdx, type: 'text', text: newText, x: relX, y: relY, color: textColor, fontSize: textSize }
+        { id, page: activePageIdx, type: 'text', text: '', x: relX, y: relY, w: 0.55, h: 0.1, color: textColor, fontSize: textSize }
       ]);
+      setEditingAnnotationId(id);
     } else if (editMode === 'redact') {
       setAnnotations((prev) => [
         ...prev,
@@ -3387,7 +3407,7 @@ Result: ${compareDiffText}`;
                         onClick={() => setEditMode('text')}
                         className={`px-3 py-1.5 rounded-lg font-bold ${editMode === 'text' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-900'}`}
                       >
-                        + Add Text (AR/EN/FR)
+                        Click page to write (AR/EN/FR)
                       </button>
                       <button
                         onClick={() => setEditMode('highlight')}
@@ -3395,12 +3415,6 @@ Result: ${compareDiffText}`;
                       >
                         + Highlight Box
                       </button>
-                      <input
-                        type="text"
-                        value={newText}
-                        onChange={(e) => setNewText(e.target.value)}
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
-                      />
                       <input type="color" value={textColor} onChange={(e) => setTextColor(e.target.value)} className="w-8 h-8 rounded cursor-pointer" />
                     </>
                   )}
@@ -3441,6 +3455,7 @@ Result: ${compareDiffText}`;
 
                 {/* Interactive Page Canvas */}
                 <div
+                  data-testid="direct-page-canvas"
                   onClick={handleCanvasClick}
                   className="relative mx-auto max-w-lg border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden cursor-crosshair shadow-md"
                 >
@@ -3449,7 +3464,13 @@ Result: ${compareDiffText}`;
                     .filter((a) => a.page === activePageIdx)
                     .map((ann, idx) => (
                       <div
-                        key={idx}
+                        key={ann.id || `${ann.page}-${idx}`}
+                        onClick={(event) => {
+                          if (ann.type === 'text') {
+                            event.stopPropagation();
+                            setEditingAnnotationId(ann.id);
+                          }
+                        }}
                         style={{
                           left: `${ann.x * 100}%`,
                           top: `${ann.y * 100}%`,
@@ -3458,7 +3479,7 @@ Result: ${compareDiffText}`;
                           color: ann.color,
                           fontSize: `${ann.fontSize || 16}px`
                         }}
-                        className={`absolute pointer-events-none font-bold ${
+                        className={`absolute font-bold ${
                           ann.type === 'redact'
                             ? 'bg-black'
                             : ann.type === 'highlight'
@@ -3466,7 +3487,28 @@ Result: ${compareDiffText}`;
                             : 'px-1'
                         }`}
                       >
-                        {(ann.type === 'text' || ann.type === 'sign') && ann.text}
+                        {ann.type === 'text' && editingAnnotationId === ann.id ? (
+                          <textarea
+                            ref={directTextInputRef}
+                            data-annotation-editor="true"
+                            value={ann.text || ''}
+                            dir={/[\u0600-\u06ff]/.test(ann.text || '') ? 'rtl' : 'ltr'}
+                            onClick={(event) => event.stopPropagation()}
+                            onChange={(event) =>
+                              setAnnotations((prev) =>
+                                prev.map((item) => (item.id === ann.id ? { ...item, text: event.target.value } : item))
+                              )
+                            }
+                            onKeyDown={(event) => event.stopPropagation()}
+                            className="w-full min-h-[2.5rem] resize both border border-blue-500 rounded bg-white/90 dark:bg-slate-900/90 px-1 outline-none shadow-lg font-bold"
+                            style={{ color: ann.color, fontSize: `${ann.fontSize || 16}px`, lineHeight: 1.25 }}
+                            aria-label="Direct PDF text input"
+                          />
+                        ) : (
+                          <span style={{ whiteSpace: 'pre-wrap' }}>
+                            {(ann.type === 'text' || ann.type === 'sign') && ann.text}
+                          </span>
+                        )}
                       </div>
                     ))}
                 </div>
