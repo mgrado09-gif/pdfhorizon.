@@ -15,8 +15,8 @@ import {
 const SITE_CONFIG = {
   SITE_NAME: 'PDFHorizon',
   DOMAIN: 'https://pdfhorizon.app',
-  CONTACT_EMAIL: 'mougrado@gmail.com',
-  ADSENSE_PUBLISHER_ID: 'ca-pub-1464087239329115',
+  CONTACT_EMAIL: 'mgrado09@gmail.com',
+  ADSENSE_PUBLISHER_ID: 'ca-pub-1464087239329115', // e.g., 'ca-pub-1234567890123456'
   AD_SLOT_IDS: {
     HOME_BANNER: '',
     TOOL_SIDEBAR: '',
@@ -72,406 +72,1168 @@ const ensureTesseract = async () => {
 // TRANSLATIONS & LOCALIZED CONTENT (EN, AR, FR)
 // ============================================================================
 const UI = {
-  en: {
-    dir: 'ltr',
-    langName: 'English',
-    nav: { tools: 'All Tools', blog: 'Blog', about: 'About', faq: 'FAQ', contact: 'Contact' },
-    hero: {
-      badge: '100% Browser-Based & Private',
-      title: 'Every PDF Tool You Need, Right in Your Browser',
-      subtitle: 'Merge, split, compress, edit, sign, redact, and OCR documents instantly. Your files never leave your device—zero uploads, zero waiting, completely free.',
-      searchPlaceholder: 'Search PDF tools (e.g., merge, compress, OCR, redact)...',
-      ctaPrimary: 'Explore All 17 Tools',
-      ctaSecondary: 'How It Works'
+  "en": {
+    "dir": "ltr",
+    "langName": "English",
+    "nav": {
+      "tools": "All Tools",
+      "blog": "Blog",
+      "about": "About",
+      "faq": "FAQ",
+      "contact": "Contact"
     },
-    categories: {
-      all: 'All Tools',
-      organize: 'Organize',
-      optimize: 'Optimize',
-      convert: 'Convert & Extract',
-      edit: 'Edit & Sign',
-      security: 'Security & OCR'
+    "hero": {
+      "badge": "100% Browser-Based & Private",
+      "title": "Every PDF Tool You Need, Right in Your Browser",
+      "subtitle": "Merge, split, compress, edit, sign, redact, and OCR documents instantly. Your files never leave your device—zero uploads, zero waiting, completely free.",
+      "searchPlaceholder": "Search PDF tools (e.g., merge, compress, OCR, redact)...",
+      "ctaPrimary": "Explore All 17 Tools",
+      "ctaSecondary": "How It Works"
     },
-    why: {
-      title: 'Why Professionals Choose PDFHorizon',
-      subtitle: 'Built on modern WebAssembly and HTML5 canvas engines so your sensitive documents stay under your complete control.',
-      items: [
-        { title: 'Zero Server Uploads', desc: 'All PDF processing runs locally inside your browser memory. Confidential contracts never touch external servers.' },
-        { title: 'Completely Free & Unlimited', desc: 'No hidden paywalls, no artificial file size traps, and no watermarks stamped onto your finished documents.' },
-        { title: 'No Account Required', desc: 'Open any tool and start working immediately without creating passwords or handing over your email address.' }
+    "categories": {
+      "all": "All Tools",
+      "organize": "Organize",
+      "optimize": "Optimize",
+      "convert": "Convert & Extract",
+      "edit": "Edit & Sign",
+      "security": "Security & OCR"
+    },
+    "why": {
+      "title": "Why Professionals Choose PDFHorizon",
+      "subtitle": "Built on modern WebAssembly and HTML5 canvas engines so your sensitive documents stay under your complete control.",
+      "items": [
+        {
+          "title": "Zero Server Uploads",
+          "desc": "All PDF processing runs locally inside your browser memory. Confidential contracts never touch external servers."
+        },
+        {
+          "title": "Completely Free & Unlimited",
+          "desc": "No hidden paywalls, no artificial file size traps, and no watermarks stamped onto your finished documents."
+        },
+        {
+          "title": "No Account Required",
+          "desc": "Open any tool and start working immediately without creating passwords or handing over your email address."
+        }
       ]
     },
-    how: {
-      title: 'How PDFHorizon Works',
-      steps: [
-        { step: '01', title: 'Select Your Tool', desc: 'Choose from 17 specialized PDF utilities organized by workflow.' },
-        { step: '02', title: 'Drop Your PDF Files', desc: 'Load files directly from your device into local browser memory.' },
-        { step: '03', title: 'Download Instantly', desc: 'Apply edits, compression, or OCR and save the result in seconds.' }
+    "how": {
+      "title": "How PDFHorizon Works",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Select Your Tool",
+          "desc": "Choose from 17 specialized PDF utilities organized by workflow."
+        },
+        {
+          "step": "02",
+          "title": "Drop Your PDF Files",
+          "desc": "Load files directly from your device into local browser memory."
+        },
+        {
+          "step": "03",
+          "title": "Download Instantly",
+          "desc": "Apply edits, compression, or OCR and save the result in seconds."
+        }
       ]
     },
-    faqSection: {
-      title: 'Frequently Asked Questions',
-      items: [
-        { q: 'Are my PDF files uploaded to your servers?', a: 'No. PDFHorizon processes every file directly inside your web browser using client-side JavaScript and WebAssembly. Your files never leave your device.' },
-        { q: 'Is PDFHorizon really free to use?', a: 'Yes, all 17 tools are completely free without registration. The platform is supported by non-intrusive, consent-based advertising.' },
-        { q: 'Does the PDF Editor support Arabic, French, and English text?', a: 'Yes. Our editor renders crisp Unicode text with full right-to-left Arabic shaping as well as Latin accents.' },
-        { q: 'How does True Redaction work?', a: 'Unlike simple black boxes that can be deleted, our Redact tool flattens redacted pages into high-resolution rasterized images so underlying text is permanently destroyed.' }
+    "faqSection": {
+      "title": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "Are my PDF files uploaded to your servers?",
+          "a": "No. PDFHorizon processes every file directly inside your web browser using client-side JavaScript and WebAssembly. Your files never leave your device."
+        },
+        {
+          "q": "Is PDFHorizon really free to use?",
+          "a": "Yes, all 17 tools are completely free without registration. The platform is supported by non-intrusive, consent-based advertising."
+        },
+        {
+          "q": "Does the PDF Editor support Arabic, French, and English text?",
+          "a": "Yes. Our editor renders crisp Unicode text with full right-to-left Arabic shaping as well as Latin accents."
+        },
+        {
+          "q": "How does True Redaction work?",
+          "a": "Unlike simple black boxes that can be deleted, our Redact tool flattens redacted pages into high-resolution rasterized images so underlying text is permanently destroyed."
+        }
       ]
     },
-    blogSection: {
-      title: 'Latest Practical PDF Guides',
-      readMore: 'Read Full Guide',
-      viewAll: 'View All Articles'
+    "blogSection": {
+      "title": "Latest Practical PDF Guides",
+      "readMore": "Read Full Guide",
+      "viewAll": "View All Articles"
     },
-    toolWorkspace: {
-      dropTitle: 'Select or drop your PDF file(s) here',
-      dropSub: 'Processed 100% locally on your device — no server upload',
-      selectBtn: 'Choose Files',
-      addMore: 'Add More Files',
-      processBtn: 'Process & Download',
-      processing: 'Processing locally in your browser...',
-      done: 'Completed! Your file is ready.',
-      downloadAgain: 'Download Result',
-      reset: 'Start Over',
-      relatedTools: 'Related PDF Tools',
-      relatedArticles: 'Helpful Guides'
+    "toolWorkspace": {
+      "dropTitle": "Select or drop your PDF file(s) here",
+      "dropSub": "Processed 100% locally on your device — no server upload",
+      "selectBtn": "Choose Files",
+      "addMore": "Add More Files",
+      "processBtn": "Process & Download",
+      "processing": "Processing locally in your browser...",
+      "done": "Completed! Your file is ready.",
+      "downloadAgain": "Download Result",
+      "reset": "Start Over",
+      "relatedTools": "Related PDF Tools",
+      "relatedArticles": "Helpful Guides"
     },
-    pages: {
-      about: {
-        title: 'About PDFHorizon',
-        p1: 'PDFHorizon was created with a simple conviction: working with everyday PDF documents should not require surrendering your private files to unknown cloud servers or paying expensive recurring subscriptions.',
-        p2: 'By leveraging modern browser capabilities—including client-side PDF rendering, vector manipulation, and local optical character recognition—PDFHorizon brings desktop-grade document tools to any phone, tablet, or computer.',
-        p3: 'Whether you are merging invoices, redacting sensitive legal clauses, extracting text from scanned Arabic or French receipts, or compressing reports for email, your data remains exclusively yours.'
+    "pages": {
+      "about": {
+        "title": "About PDFHorizon",
+        "p1": "PDFHorizon was created with a simple conviction: working with everyday PDF documents should not require surrendering your private files to unknown cloud servers or paying expensive recurring subscriptions.",
+        "p2": "By leveraging modern browser capabilities—including client-side PDF rendering, vector manipulation, and local optical character recognition—PDFHorizon brings desktop-grade document tools to any phone, tablet, or computer.",
+        "p3": "Whether you are merging invoices, redacting sensitive legal clauses, extracting text from scanned Arabic or French receipts, or compressing reports for email, your data remains exclusively yours."
       },
-      contact: {
-        title: 'Contact Us',
-        subtitle: 'Have a question, bug report, or partnership inquiry? Send us a message directly.',
-        name: 'Your Name',
-        email: 'Your Email',
-        subject: 'Subject',
-        message: 'Message',
-        send: 'Send Message',
-        sent: 'Thank you! Your message has been saved and recorded.',
-        directEmail: 'Or email us directly at:'
+      "contact": {
+        "title": "Contact Us",
+        "subtitle": "Have a question, bug report, or partnership inquiry? Send us a message directly.",
+        "name": "Your Name",
+        "email": "Your Email",
+        "subject": "Subject",
+        "message": "Message",
+        "send": "Send Message",
+        "sent": "Thank you! Your message has been saved and recorded.",
+        "directEmail": "Or email us directly at:"
       },
-      privacy: {
-        title: 'Privacy Policy',
-        updated: 'Last Updated: December 2026',
-        sections: [
-          { h: '1. Local File Processing', p: 'PDFHorizon does not upload, store, or transmit your PDF or image files to any remote server. All file parsing, editing, compression, and OCR take place locally within your browser session.' },
-          { h: '2. Analytics & Advertising', p: 'With your explicit consent via our cookie banner, we may use privacy-conscious analytics to understand aggregate traffic and Google AdSense to display advertisements that keep this service free. No tracking scripts load before you grant consent.' },
-          { h: '3. Contact Submissions', p: 'When you submit our contact form, your name, email, and message are stored solely to respond to your inquiry.' }
+      "privacy": {
+        "title": "Privacy Policy",
+        "updated": "Last Updated: December 2026",
+        "sections": [
+          {
+            "h": "1. Local File Processing",
+            "p": "PDFHorizon does not upload, store, or transmit your PDF or image files to any remote server. All file parsing, editing, compression, and OCR take place locally within your browser session."
+          },
+          {
+            "h": "2. Analytics & Advertising",
+            "p": "With your explicit consent via our cookie banner, we may use privacy-conscious analytics to understand aggregate traffic and Google AdSense to display advertisements that keep this service free. No tracking scripts load before you grant consent."
+          },
+          {
+            "h": "3. Contact Submissions",
+            "p": "When you submit our contact form, your name, email, and message are stored solely to respond to your inquiry."
+          }
         ]
       },
-      terms: {
-        title: 'Terms of Use',
-        updated: 'Last Updated: December 2026',
-        sections: [
-          { h: '1. Acceptance of Terms', p: 'By accessing PDFHorizon, you agree to use the tools lawfully and only on documents you own or have permission to modify.' },
-          { h: '2. Service Availability', p: 'PDFHorizon is provided "as is" without warranties of any kind. Always keep backup copies of critical original documents before performing permanent operations such as redaction or compression.' }
+      "terms": {
+        "title": "Terms of Use",
+        "updated": "Last Updated: December 2026",
+        "sections": [
+          {
+            "h": "1. Acceptance of Terms",
+            "p": "By accessing PDFHorizon, you agree to use the tools lawfully and only on documents you own or have permission to modify."
+          },
+          {
+            "h": "2. Service Availability",
+            "p": "PDFHorizon is provided \"as is\" without warranties of any kind. Always keep backup copies of critical original documents before performing permanent operations such as redaction or compression."
+          }
         ]
       },
-      cookies: {
-        title: 'Cookie Policy',
-        updated: 'Last Updated: December 2026',
-        sections: [
-          { h: '1. Essential Storage', p: 'We use local storage to remember your theme preference (light/dark) and your cookie consent choice.' },
-          { h: '2. Advertising & Analytics Cookies', p: 'Google AdSense and analytics tags operate under Google Consent Mode v2 and remain disabled by default until you explicitly accept them. You can change or revoke your consent at any time from the footer.' }
+      "cookies": {
+        "title": "Cookie Policy",
+        "updated": "Last Updated: December 2026",
+        "sections": [
+          {
+            "h": "1. Essential Storage",
+            "p": "We use local storage to remember your theme preference (light/dark) and your cookie consent choice."
+          },
+          {
+            "h": "2. Advertising & Analytics Cookies",
+            "p": "Google AdSense and analytics tags operate under Google Consent Mode v2 and remain disabled by default until you explicitly accept them. You can change or revoke your consent at any time from the footer."
+          }
         ]
       },
-      notFound: {
-        code: '404',
-        title: 'Page Not Found',
-        desc: 'The page or tool link you followed may have moved. Choose a language or jump straight to our PDF tools below.',
-        backHome: 'Back to Homepage'
+      "notFound": {
+        "code": "404",
+        "title": "Page Not Found",
+        "desc": "The page or tool link you followed may have moved. Choose a language or jump straight to our PDF tools below.",
+        "backHome": "Back to Homepage"
       }
     },
-    consent: {
-      title: 'Your Privacy & Cookie Choices',
-      desc: 'We never upload your PDF files. We use cookies only with your permission for analytics and AdSense ads to keep PDFHorizon free.',
-      acceptAll: 'Accept All',
-      rejectAll: 'Reject Non-Essential',
-      customize: 'Customize',
-      savePrefs: 'Save Preferences',
-      essential: 'Essential (Always Active)',
-      analytics: 'Analytics & Performance',
-      ads: 'Personalized Advertising (AdSense)',
-      manageFooter: 'Cookie Settings'
+    "consent": {
+      "title": "Your Privacy & Cookie Choices",
+      "desc": "We never upload your PDF files. We use cookies only with your permission for analytics and AdSense ads to keep PDFHorizon free.",
+      "acceptAll": "Accept All",
+      "rejectAll": "Reject Non-Essential",
+      "customize": "Customize",
+      "savePrefs": "Save Preferences",
+      "essential": "Essential (Always Active)",
+      "analytics": "Analytics & Performance",
+      "ads": "Personalized Advertising (AdSense)",
+      "manageFooter": "Cookie Settings"
     },
-    footer: {
-      tagline: 'Private, fast, browser-based PDF tools for everyone.',
-      legal: 'Legal & Policies',
-      company: 'Platform',
-      adLabel: 'Advertisement',
-      rights: 'All rights reserved.'
+    "footer": {
+      "tagline": "Private, fast, browser-based PDF tools for everyone.",
+      "legal": "Legal & Policies",
+      "company": "Platform",
+      "adLabel": "Advertisement",
+      "rights": "All rights reserved."
     }
   },
-  ar: {
-    dir: 'rtl',
-    langName: 'العربية',
-    nav: { tools: 'جميع الأدوات', blog: 'المدوّنة', about: 'من نحن', faq: 'الأسئلة الشائعة', contact: 'اتصل بنا' },
-    hero: {
-      badge: 'معالجة محلية 100% داخل متصفحك',
-      title: 'كل أدوات PDF التي تحتاجها، بسرعة وأمان تام دون رفع ملفاتك',
-      subtitle: 'ادمج، قسّم، اضغط، حرّر، وقّع، وأخفِ البيانات الحساسة أو استخرج النصوص بتقنية OCR مباشرة على جهازك. ملفاتك لا تغادر متصفحك أبداً.',
-      searchPlaceholder: 'ابحث عن أداة PDF (مثل: دمج، ضغط، تحرير، OCR)...',
-      ctaPrimary: 'استكشف الأدوات الـ 17',
-      ctaSecondary: 'كيف يعمل الموقع؟'
+  "ar": {
+    "dir": "rtl",
+    "langName": "العربية",
+    "nav": {
+      "tools": "جميع الأدوات",
+      "blog": "المدوّنة",
+      "about": "من نحن",
+      "faq": "الأسئلة الشائعة",
+      "contact": "اتصل بنا"
     },
-    categories: {
-      all: 'جميع الأدوات',
-      organize: 'التنظيم',
-      optimize: 'التحسين',
-      convert: 'التحويل والاستخراج',
-      edit: 'التحرير والتوقيع',
-      security: 'الأمان و OCR'
+    "hero": {
+      "badge": "معالجة محلية 100% داخل متصفحك",
+      "title": "كل أدوات PDF التي تحتاجها، بسرعة وأمان تام دون رفع ملفاتك",
+      "subtitle": "ادمج، قسّم، اضغط، حرّر، وقّع، وأخفِ البيانات الحساسة أو استخرج النصوص بتقنية OCR مباشرة على جهازك. ملفاتك لا تغادر متصفحك أبداً.",
+      "searchPlaceholder": "ابحث عن أداة PDF (مثل: دمج، ضغط، تحرير، OCR)...",
+      "ctaPrimary": "استكشف الأدوات الـ 17",
+      "ctaSecondary": "كيف يعمل الموقع؟"
     },
-    why: {
-      title: 'لماذا يثق المستخدمون في PDFHorizon؟',
-      subtitle: 'صُمم الموقع بتقنيات المتصفح الحديثة لتبقى مستنداتك السرية تحت سيطرتك الكاملة دون أي خوادم وسيطة.',
-      items: [
-        { title: 'عدم رفع الملفات للخوادم', desc: 'تتم معالجة كل ملف داخل ذاكرة متصفحك فقط. عقودك وفواتيرك السرية لا تُرسل عبر الإنترنت إطلاقاً.' },
-        { title: 'مجاني بالكامل وبلا قيود', desc: 'لا اشتراكات مخفية، ولا علامات مائية مزعجة تُضاف إلى مستنداتك بعد التعديل.' },
-        { title: 'بدون تسجيل حساب', desc: 'افتح أي أداة وابدأ العمل فوراً دون إنشاء حساب أو مشاركة بريدك الإلكتروني.' }
+    "categories": {
+      "all": "جميع الأدوات",
+      "organize": "التنظيم",
+      "optimize": "التحسين",
+      "convert": "التحويل والاستخراج",
+      "edit": "التحرير والتوقيع",
+      "security": "الأمان و OCR"
+    },
+    "why": {
+      "title": "لماذا يثق المستخدمون في PDFHorizon؟",
+      "subtitle": "صُمم الموقع بتقنيات المتصفح الحديثة لتبقى مستنداتك السرية تحت سيطرتك الكاملة دون أي خوادم وسيطة.",
+      "items": [
+        {
+          "title": "عدم رفع الملفات للخوادم",
+          "desc": "تتم معالجة كل ملف داخل ذاكرة متصفحك فقط. عقودك وفواتيرك السرية لا تُرسل عبر الإنترنت إطلاقاً."
+        },
+        {
+          "title": "مجاني بالكامل وبلا قيود",
+          "desc": "لا اشتراكات مخفية، ولا علامات مائية مزعجة تُضاف إلى مستنداتك بعد التعديل."
+        },
+        {
+          "title": "بدون تسجيل حساب",
+          "desc": "افتح أي أداة وابدأ العمل فوراً دون إنشاء حساب أو مشاركة بريدك الإلكتروني."
+        }
       ]
     },
-    how: {
-      title: 'كيف يعمل PDFHorizon؟',
-      steps: [
-        { step: '01', title: 'اختر الأداة المناسبة', desc: 'تصفح 17 أداة احترافية مقسمة بوضوح حسب المهمة.' },
-        { step: '02', title: 'حدّد ملفات PDF', desc: 'تُفتح الملفات مباشرة من جهازك في ذاكرة المتصفح المحلية.' },
-        { step: '03', title: 'حمّل النتيجة فوراً', desc: 'نفّذ التعديل أو الضغط أو التعرف الضوئي واحفظ الملف خلال ثوانٍ.' }
+    "how": {
+      "title": "كيف يعمل PDFHorizon؟",
+      "steps": [
+        {
+          "step": "01",
+          "title": "اختر الأداة المناسبة",
+          "desc": "تصفح 17 أداة احترافية مقسمة بوضوح حسب المهمة."
+        },
+        {
+          "step": "02",
+          "title": "حدّد ملفات PDF",
+          "desc": "تُفتح الملفات مباشرة من جهازك في ذاكرة المتصفح المحلية."
+        },
+        {
+          "step": "03",
+          "title": "حمّل النتيجة فوراً",
+          "desc": "نفّذ التعديل أو الضغط أو التعرف الضوئي واحفظ الملف خلال ثوانٍ."
+        }
       ]
     },
-    faqSection: {
-      title: 'الأسئلة الشائعة',
-      items: [
-        { q: 'هل يتم رفع ملفات PDF الخاصة بي إلى خوادمكم؟', a: 'لا إطلاقاً. يعالج PDFHorizon جميع الملفات محلياً داخل متصفحك فقط، ولا يتم إرسال أي ملف إلى خوادم خارجية.' },
-        { q: 'هل الموقع مجاني بالكامل؟', a: 'نعم، جميع الأدوات الـ 17 مجانية تماماً ولا تتطلب تسجيلاً، ويتم تمويل استمرارية الخدمة عبر إعلانات منظمة تحترم خصوصيتك.' },
-        { q: 'هل يدعم محرر PDF الكتابة باللغة العربية بشكل سليم؟', a: 'نعم، يدعم المحرر الكتابة باللغة العربية بحروف متصلة واضحة واتجاه صحيح من اليمين إلى اليسار مع إمكانية تغيير الحجم واللون والموضع.' },
-        { q: 'كيف يعمل الإخفاء الحقيقي للبيانات (Redaction)؟', a: 'على عكس وضع مستطيل أسود يمكن إزالته، تقوم أداة الإخفاء لدينا بتحويل الصفحة المنقّحة إلى صورة مسطحة عالية الدقة لإتلاف النص المخفي نهائياً.' }
+    "faqSection": {
+      "title": "الأسئلة الشائعة",
+      "items": [
+        {
+          "q": "هل يتم رفع ملفات PDF الخاصة بي إلى خوادمكم؟",
+          "a": "لا إطلاقاً. يعالج PDFHorizon جميع الملفات محلياً داخل متصفحك فقط، ولا يتم إرسال أي ملف إلى خوادم خارجية."
+        },
+        {
+          "q": "هل الموقع مجاني بالكامل؟",
+          "a": "نعم، جميع الأدوات الـ 17 مجانية تماماً ولا تتطلب تسجيلاً، ويتم تمويل استمرارية الخدمة عبر إعلانات منظمة تحترم خصوصيتك."
+        },
+        {
+          "q": "هل يدعم محرر PDF الكتابة باللغة العربية بشكل سليم؟",
+          "a": "نعم، يدعم المحرر الكتابة باللغة العربية بحروف متصلة واضحة واتجاه صحيح من اليمين إلى اليسار مع إمكانية تغيير الحجم واللون والموضع."
+        },
+        {
+          "q": "كيف يعمل الإخفاء الحقيقي للبيانات (Redaction)؟",
+          "a": "على عكس وضع مستطيل أسود يمكن إزالته، تقوم أداة الإخفاء لدينا بتحويل الصفحة المنقّحة إلى صورة مسطحة عالية الدقة لإتلاف النص المخفي نهائياً."
+        }
       ]
     },
-    blogSection: {
-      title: 'أحدث المقالات والشروحات العملية',
-      readMore: 'اقرأ المقال كاملاً',
-      viewAll: 'عرض جميع المقالات'
+    "blogSection": {
+      "title": "أحدث المقالات والشروحات العملية",
+      "readMore": "اقرأ المقال كاملاً",
+      "viewAll": "عرض جميع المقالات"
     },
-    toolWorkspace: {
-      dropTitle: 'اختر ملفات PDF أو اسحبها وأفلتها هنا',
-      dropSub: 'معالجة محلية 100% على جهازك — لا يتم رفع أي ملف للخادم',
-      selectBtn: 'اختيار الملفات',
-      addMore: 'إضافة ملفات أخرى',
-      processBtn: 'تنفيذ وتحميل النتيجة',
-      processing: 'جارٍ المعالجة محلياً داخل متصفحك...',
-      done: 'تم التنفيذ بنجاح! ملفك جاهز للتحميل.',
-      downloadAgain: 'تحميل الملف الناتج',
-      reset: 'بدء عملية جديدة',
-      relatedTools: 'أدوات PDF ذات صلة',
-      relatedArticles: 'مقالات وشروحات مفيدة'
+    "toolWorkspace": {
+      "dropTitle": "اختر ملفات PDF أو اسحبها وأفلتها هنا",
+      "dropSub": "معالجة محلية 100% على جهازك — لا يتم رفع أي ملف للخادم",
+      "selectBtn": "اختيار الملفات",
+      "addMore": "إضافة ملفات أخرى",
+      "processBtn": "تنفيذ وتحميل النتيجة",
+      "processing": "جارٍ المعالجة محلياً داخل متصفحك...",
+      "done": "تم التنفيذ بنجاح! ملفك جاهز للتحميل.",
+      "downloadAgain": "تحميل الملف الناتج",
+      "reset": "بدء عملية جديدة",
+      "relatedTools": "أدوات PDF ذات صلة",
+      "relatedArticles": "مقالات وشروحات مفيدة"
     },
-    pages: {
-      about: {
-        title: 'من نحن — PDFHorizon',
-        p1: 'انطلقت منصة PDFHorizon من قناعة واضحة: إنجاز مهام PDF اليومية لا يجب أن يضطرك لرفع مستنداتك الخاصة إلى خوادم مجهولة أو دفع اشتراكات شهرية باهظة.',
-        p2: 'من خلال تسخير تقنيات المتصفح الحديثة لمعالجة المستندات والرسوميات والتعرف الضوئي على الحروف محلياً، يوفر PDFHorizon أدوات مكتبية احترافية تعمل بسلاسة على الهاتف والحاسوب.',
-        p3: 'سواء كنت تدمج فواتير، أو تخفي بيانات حساسة في عقد قانوني، أو تستخرج نصاً عربياً من صورة ممسوحة ضوئياً، تبقى ملفاتك ملكاً لك وحدك.'
+    "pages": {
+      "about": {
+        "title": "من نحن — PDFHorizon",
+        "p1": "انطلقت منصة PDFHorizon من قناعة واضحة: إنجاز مهام PDF اليومية لا يجب أن يضطرك لرفع مستنداتك الخاصة إلى خوادم مجهولة أو دفع اشتراكات شهرية باهظة.",
+        "p2": "من خلال تسخير تقنيات المتصفح الحديثة لمعالجة المستندات والرسوميات والتعرف الضوئي على الحروف محلياً، يوفر PDFHorizon أدوات مكتبية احترافية تعمل بسلاسة على الهاتف والحاسوب.",
+        "p3": "سواء كنت تدمج فواتير، أو تخفي بيانات حساسة في عقد قانوني، أو تستخرج نصاً عربياً من صورة ممسوحة ضوئياً، تبقى ملفاتك ملكاً لك وحدك."
       },
-      contact: {
-        title: 'اتصل بنا',
-        subtitle: 'هل لديك استفسار، اقتراح، أو ملاحظة تقنية؟ أرسل رسالتك وسنرد عليك في أقرب وقت.',
-        name: 'الاسم الكامل',
-        email: 'البريد الإلكتروني',
-        subject: 'الموضوع',
-        message: 'نص الرسالة',
-        send: 'إرسال الرسالة',
-        sent: 'شكراً لتواصلك! تم حفظ رسالتك بنجاح.',
-        directEmail: 'أو راسلنا مباشرة عبر البريد الإلكتروني:'
+      "contact": {
+        "title": "اتصل بنا",
+        "subtitle": "هل لديك استفسار، اقتراح، أو ملاحظة تقنية؟ أرسل رسالتك وسنرد عليك في أقرب وقت.",
+        "name": "الاسم الكامل",
+        "email": "البريد الإلكتروني",
+        "subject": "الموضوع",
+        "message": "نص الرسالة",
+        "send": "إرسال الرسالة",
+        "sent": "شكراً لتواصلك! تم حفظ رسالتك بنجاح.",
+        "directEmail": "أو راسلنا مباشرة عبر البريد الإلكتروني:"
       },
-      privacy: {
-        title: 'سياسة الخصوصية',
-        updated: 'آخر تحديث: ديسمبر 2026',
-        sections: [
-          { h: '1. المعالجة المحلية للملفات', p: 'لا يقوم موقع PDFHorizon برفع أو تخزين أو نقل ملفات PDF أو الصور الخاصة بك إلى أي خادم خارجي. تتم جميع العمليات محلياً داخل متصفحك.' },
-          { h: '2. الإحصاءات والإعلانات', p: 'بعد موافقتك الصريحة عبر نافذة الكوكيز فقط، قد نستخدم أدوات إحصاءات عامة لفهم الزيارات وخدمة Google AdSense لعرض إعلانات تدعم مجانية الموقع. لا يتم تحميل أي وسم تتبع قبل موافقتك.' },
-          { h: '3. رسائل نموذج التواصل', p: 'عند إرسال رسالة عبر صفحة اتصل بنا، تُحفظ بياناتك فقط لغرض الرد على استفسارك.' }
+      "privacy": {
+        "title": "سياسة الخصوصية",
+        "updated": "آخر تحديث: ديسمبر 2026",
+        "sections": [
+          {
+            "h": "1. المعالجة المحلية للملفات",
+            "p": "لا يقوم موقع PDFHorizon برفع أو تخزين أو نقل ملفات PDF أو الصور الخاصة بك إلى أي خادم خارجي. تتم جميع العمليات محلياً داخل متصفحك."
+          },
+          {
+            "h": "2. الإحصاءات والإعلانات",
+            "p": "بعد موافقتك الصريحة عبر نافذة الكوكيز فقط، قد نستخدم أدوات إحصاءات عامة لفهم الزيارات وخدمة Google AdSense لعرض إعلانات تدعم مجانية الموقع. لا يتم تحميل أي وسم تتبع قبل موافقتك."
+          },
+          {
+            "h": "3. رسائل نموذج التواصل",
+            "p": "عند إرسال رسالة عبر صفحة اتصل بنا، تُحفظ بياناتك فقط لغرض الرد على استفسارك."
+          }
         ]
       },
-      terms: {
-        title: 'شروط الاستخدام',
-        updated: 'آخر تحديث: ديسمبر 2026',
-        sections: [
-          { h: '1. قبول الشروط', p: 'باستخدامك لموقع PDFHorizon، فإنك توافق على استخدام الأدوات بشكل قانوني وعلى المستندات التي تملك حق تعديلها فقط.' },
-          { h: '2. إخلاء المسؤولية', p: 'تُقدّم الأدوات كما هي. يُنصح دائماً بالاحتفاظ بنسخة احتياطية من مستنداتك الأصلية قبل إجراء تعديلات نهائية مثل الإخفاء أو الضغط.' }
+      "terms": {
+        "title": "شروط الاستخدام",
+        "updated": "آخر تحديث: ديسمبر 2026",
+        "sections": [
+          {
+            "h": "1. قبول الشروط",
+            "p": "باستخدامك لموقع PDFHorizon، فإنك توافق على استخدام الأدوات بشكل قانوني وعلى المستندات التي تملك حق تعديلها فقط."
+          },
+          {
+            "h": "2. إخلاء المسؤولية",
+            "p": "تُقدّم الأدوات كما هي. يُنصح دائماً بالاحتفاظ بنسخة احتياطية من مستنداتك الأصلية قبل إجراء تعديلات نهائية مثل الإخفاء أو الضغط."
+          }
         ]
       },
-      cookies: {
-        title: 'سياسة ملفات تعريف الارتباط (الكوكيز)',
-        updated: 'آخر تحديث: ديسمبر 2026',
-        sections: [
-          { h: '1. التخزين الأساسي', p: 'نستخدم التخزين المحلي لحفظ تفضيلك للوضع الفاتح أو الداكن وحفظ خيار موافقتك على الكوكيز.' },
-          { h: '2. كوكيز الإعلانات والتحليلات', p: 'تعمل وسوم Google AdSense والتحليلات وفق وضع الموافقة (Consent Mode v2) وتكون معطّلة افتراضياً حتى تمنح موافقتك الصريحة. يمكنك تعديل خيارك في أي وقت من أسفل الصفحة.' }
+      "cookies": {
+        "title": "سياسة ملفات تعريف الارتباط (الكوكيز)",
+        "updated": "آخر تحديث: ديسمبر 2026",
+        "sections": [
+          {
+            "h": "1. التخزين الأساسي",
+            "p": "نستخدم التخزين المحلي لحفظ تفضيلك للوضع الفاتح أو الداكن وحفظ خيار موافقتك على الكوكيز."
+          },
+          {
+            "h": "2. كوكيز الإعلانات والتحليلات",
+            "p": "تعمل وسوم Google AdSense والتحليلات وفق وضع الموافقة (Consent Mode v2) وتكون معطّلة افتراضياً حتى تمنح موافقتك الصريحة. يمكنك تعديل خيارك في أي وقت من أسفل الصفحة."
+          }
         ]
       },
-      notFound: {
-        code: '404',
-        title: 'الصفحة غير موجودة',
-        desc: 'عذراً، الرابط الذي طلبته غير متوفر أو تم نقله. يمكنك العودة للرئيسية أو اختيار إحدى الأدوات مباشرة.',
-        backHome: 'العودة إلى الصفحة الرئيسية'
+      "notFound": {
+        "code": "404",
+        "title": "الصفحة غير موجودة",
+        "desc": "عذراً، الرابط الذي طلبته غير متوفر أو تم نقله. يمكنك العودة للرئيسية أو اختيار إحدى الأدوات مباشرة.",
+        "backHome": "العودة إلى الصفحة الرئيسية"
       }
     },
-    consent: {
-      title: 'إعدادات الخصوصية وملفات الكوكيز',
-      desc: 'نحن لا نرفع ملفاتك أبداً. نستخدم الكوكيز بعد موافقتك فقط لقياس الأداء وعرض إعلانات AdSense للحفاظ على مجانية الموقع.',
-      acceptAll: 'قبول الكل',
-      rejectAll: 'رفض غير الضروري',
-      customize: 'تخصيص',
-      savePrefs: 'حفظ التفضيلات',
-      essential: 'ملفات ضرورية (مفعّلة دائماً)',
-      analytics: 'الإحصاءات وتحسين الأداء',
-      ads: 'الإعلانات المخصصة (AdSense)',
-      manageFooter: 'إعدادات الكوكيز'
+    "consent": {
+      "title": "إعدادات الخصوصية وملفات الكوكيز",
+      "desc": "نحن لا نرفع ملفاتك أبداً. نستخدم الكوكيز بعد موافقتك فقط لقياس الأداء وعرض إعلانات AdSense للحفاظ على مجانية الموقع.",
+      "acceptAll": "قبول الكل",
+      "rejectAll": "رفض غير الضروري",
+      "customize": "تخصيص",
+      "savePrefs": "حفظ التفضيلات",
+      "essential": "ملفات ضرورية (مفعّلة دائماً)",
+      "analytics": "الإحصاءات وتحسين الأداء",
+      "ads": "الإعلانات المخصصة (AdSense)",
+      "manageFooter": "إعدادات الكوكيز"
     },
-    footer: {
-      tagline: 'أدوات PDF سريعة وآمنة تعمل داخل متصفحك مباشرة.',
-      legal: 'السياسات والشروط',
-      company: 'المنصة',
-      adLabel: 'إعلان',
-      rights: 'جميع الحقوق محفوظة.'
+    "footer": {
+      "tagline": "أدوات PDF سريعة وآمنة تعمل داخل متصفحك مباشرة.",
+      "legal": "السياسات والشروط",
+      "company": "المنصة",
+      "adLabel": "إعلان",
+      "rights": "جميع الحقوق محفوظة."
     }
   },
-  fr: {
-    dir: 'ltr',
-    langName: 'Français',
-    nav: { tools: 'Tous les outils', blog: 'Blog', about: 'À propos', faq: 'FAQ', contact: 'Contact' },
-    hero: {
-      badge: '100 % local dans votre navigateur',
-      title: 'Tous vos outils PDF réunis, sans jamais envoyer vos fichiers',
-      subtitle: 'Fusionnez, divisez, compressez, modifiez, signez, biffez et appliquez l’OCR instantanément. Vos documents restent sur votre appareil.',
-      searchPlaceholder: 'Rechercher un outil PDF (ex. fusionner, compresser, OCR)...',
-      ctaPrimary: 'Découvrir les 17 outils',
-      ctaSecondary: 'Comment ça marche'
+  "fr": {
+    "dir": "ltr",
+    "langName": "Français",
+    "nav": {
+      "tools": "Tous les outils",
+      "blog": "Blog",
+      "about": "À propos",
+      "faq": "FAQ",
+      "contact": "Contact"
     },
-    categories: {
-      all: 'Tous les outils',
-      organize: 'Organiser',
-      optimize: 'Optimiser',
-      convert: 'Convertir & Extraire',
-      edit: 'Éditer & Signer',
-      security: 'Sécurité & OCR'
+    "hero": {
+      "badge": "100 % local dans votre navigateur",
+      "title": "Tous vos outils PDF réunis, sans jamais envoyer vos fichiers",
+      "subtitle": "Fusionnez, divisez, compressez, modifiez, signez, biffez et appliquez l’OCR instantanément. Vos documents restent sur votre appareil.",
+      "searchPlaceholder": "Rechercher un outil PDF (ex. fusionner, compresser, OCR)...",
+      "ctaPrimary": "Découvrir les 17 outils",
+      "ctaSecondary": "Comment ça marche"
     },
-    why: {
-      title: 'Pourquoi choisir PDFHorizon ?',
-      subtitle: 'Propulsé par les technologies modernes du navigateur pour garantir la confidentialité absolue de vos documents.',
-      items: [
-        { title: 'Aucun envoi serveur', desc: 'Tout le traitement s’effectue localement dans la mémoire de votre navigateur. Vos contrats confidentiels ne quittent jamais votre appareil.' },
-        { title: 'Gratuit et sans limites', desc: 'Aucun abonnement caché ni filigrane ajouté sur vos fichiers exportés.' },
-        { title: 'Sans inscription', desc: 'Accédez immédiatement à tous les outils sans créer de compte ni fournir d’adresse e-mail.' }
+    "categories": {
+      "all": "Tous les outils",
+      "organize": "Organiser",
+      "optimize": "Optimiser",
+      "convert": "Convertir & Extraire",
+      "edit": "Éditer & Signer",
+      "security": "Sécurité & OCR"
+    },
+    "why": {
+      "title": "Pourquoi choisir PDFHorizon ?",
+      "subtitle": "Propulsé par les technologies modernes du navigateur pour garantir la confidentialité absolue de vos documents.",
+      "items": [
+        {
+          "title": "Aucun envoi serveur",
+          "desc": "Tout le traitement s’effectue localement dans la mémoire de votre navigateur. Vos contrats confidentiels ne quittent jamais votre appareil."
+        },
+        {
+          "title": "Gratuit et sans limites",
+          "desc": "Aucun abonnement caché ni filigrane ajouté sur vos fichiers exportés."
+        },
+        {
+          "title": "Sans inscription",
+          "desc": "Accédez immédiatement à tous les outils sans créer de compte ni fournir d’adresse e-mail."
+        }
       ]
     },
-    how: {
-      title: 'Comment fonctionne PDFHorizon ?',
-      steps: [
-        { step: '01', title: 'Choisissez un outil', desc: 'Sélectionnez parmi 17 utilitaires PDF classés par besoin.' },
-        { step: '02', title: 'Importez vos fichiers', desc: 'Vos PDF sont chargés directement en mémoire locale.' },
-        { step: '03', title: 'Téléchargez le résultat', desc: 'Appliquez vos modifications et enregistrez le fichier en quelques secondes.' }
+    "how": {
+      "title": "Comment fonctionne PDFHorizon ?",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Choisissez un outil",
+          "desc": "Sélectionnez parmi 17 utilitaires PDF classés par besoin."
+        },
+        {
+          "step": "02",
+          "title": "Importez vos fichiers",
+          "desc": "Vos PDF sont chargés directement en mémoire locale."
+        },
+        {
+          "step": "03",
+          "title": "Téléchargez le résultat",
+          "desc": "Appliquez vos modifications et enregistrez le fichier en quelques secondes."
+        }
       ]
     },
-    faqSection: {
-      title: 'Questions fréquentes',
-      items: [
-        { q: 'Mes fichiers PDF sont-ils envoyés sur vos serveurs ?', a: 'Non. PDFHorizon traite chaque document localement dans votre navigateur. Aucun fichier n’est transféré en ligne.' },
-        { q: 'PDFHorizon est-il vraiment gratuit ?', a: 'Oui, les 17 outils sont gratuits et sans inscription, financés par des espaces publicitaires respectueux du consentement.' },
-        { q: 'L’éditeur PDF prend-il en charge le français, l’arabe et l’anglais ?', a: 'Oui, l’éditeur gère parfaitement les accents français, l’anglais et l’écriture arabe de droite à gauche.' },
-        { q: 'Comment fonctionne la biffure (Redaction) ?', a: 'Notre outil convertit la page biffée en image haute résolution aplatie afin que le texte masqué soit définitivement irrécupérable.' }
+    "faqSection": {
+      "title": "Questions fréquentes",
+      "items": [
+        {
+          "q": "Mes fichiers PDF sont-ils envoyés sur vos serveurs ?",
+          "a": "Non. PDFHorizon traite chaque document localement dans votre navigateur. Aucun fichier n’est transféré en ligne."
+        },
+        {
+          "q": "PDFHorizon est-il vraiment gratuit ?",
+          "a": "Oui, les 17 outils sont gratuits et sans inscription, financés par des espaces publicitaires respectueux du consentement."
+        },
+        {
+          "q": "L’éditeur PDF prend-il en charge le français, l’arabe et l’anglais ?",
+          "a": "Oui, l’éditeur gère parfaitement les accents français, l’anglais et l’écriture arabe de droite à gauche."
+        },
+        {
+          "q": "Comment fonctionne la biffure (Redaction) ?",
+          "a": "Notre outil convertit la page biffée en image haute résolution aplatie afin que le texte masqué soit définitivement irrécupérable."
+        }
       ]
     },
-    blogSection: {
-      title: 'Guides pratiques PDF récents',
-      readMore: 'Lire l’article',
-      viewAll: 'Voir tous les articles'
+    "blogSection": {
+      "title": "Guides pratiques PDF récents",
+      "readMore": "Lire l’article",
+      "viewAll": "Voir tous les articles"
     },
-    toolWorkspace: {
-      dropTitle: 'Sélectionnez ou déposez vos fichiers PDF ici',
-      dropSub: 'Traitement 100 % local sur votre appareil — aucun téléversement',
-      selectBtn: 'Choisir des fichiers',
-      addMore: 'Ajouter d’autres fichiers',
-      processBtn: 'Traiter et télécharger',
-      processing: 'Traitement local dans votre navigateur...',
-      done: 'Terminé ! Votre fichier est prêt.',
-      downloadAgain: 'Télécharger le résultat',
-      reset: 'Recommencer',
-      relatedTools: 'Outils PDF associés',
-      relatedArticles: 'Guides utiles'
+    "toolWorkspace": {
+      "dropTitle": "Sélectionnez ou déposez vos fichiers PDF ici",
+      "dropSub": "Traitement 100 % local sur votre appareil — aucun téléversement",
+      "selectBtn": "Choisir des fichiers",
+      "addMore": "Ajouter d’autres fichiers",
+      "processBtn": "Traiter et télécharger",
+      "processing": "Traitement local dans votre navigateur...",
+      "done": "Terminé ! Votre fichier est prêt.",
+      "downloadAgain": "Télécharger le résultat",
+      "reset": "Recommencer",
+      "relatedTools": "Outils PDF associés",
+      "relatedArticles": "Guides utiles"
     },
-    pages: {
-      about: {
-        title: 'À propos de PDFHorizon',
-        p1: 'PDFHorizon est né d’une idée simple : modifier ou compresser un PDF au quotidien ne devrait jamais obliger à confier ses documents privés à des serveurs tiers.',
-        p2: 'Grâce au rendu PDF et à la reconnaissance optique de caractères exécutés directement dans le navigateur, PDFHorizon offre des outils rapides et sûrs sur mobile comme sur ordinateur.',
-        p3: 'Fusion de factures, biffure de clauses sensibles ou extraction de texte OCR : vos fichiers restent sous votre contrôle.'
+    "pages": {
+      "about": {
+        "title": "À propos de PDFHorizon",
+        "p1": "PDFHorizon est né d’une idée simple : modifier ou compresser un PDF au quotidien ne devrait jamais obliger à confier ses documents privés à des serveurs tiers.",
+        "p2": "Grâce au rendu PDF et à la reconnaissance optique de caractères exécutés directement dans le navigateur, PDFHorizon offre des outils rapides et sûrs sur mobile comme sur ordinateur.",
+        "p3": "Fusion de factures, biffure de clauses sensibles ou extraction de texte OCR : vos fichiers restent sous votre contrôle."
       },
-      contact: {
-        title: 'Contactez-nous',
-        subtitle: 'Une question, une suggestion ou un problème technique ? Écrivez-nous ci-dessous.',
-        name: 'Votre nom',
-        email: 'Votre e-mail',
-        subject: 'Sujet',
-        message: 'Message',
-        send: 'Envoyer le message',
-        sent: 'Merci ! Votre message a bien été enregistré.',
-        directEmail: 'Ou écrivez-nous directement à :'
+      "contact": {
+        "title": "Contactez-nous",
+        "subtitle": "Une question, une suggestion ou un problème technique ? Écrivez-nous ci-dessous.",
+        "name": "Votre nom",
+        "email": "Votre e-mail",
+        "subject": "Sujet",
+        "message": "Message",
+        "send": "Envoyer le message",
+        "sent": "Merci ! Votre message a bien été enregistré.",
+        "directEmail": "Ou écrivez-nous directement à :"
       },
-      privacy: {
-        title: 'Politique de confidentialité',
-        updated: 'Dernière mise à jour : Décembre 2026',
-        sections: [
-          { h: '1. Traitement local des fichiers', p: 'PDFHorizon ne téléverse ni ne stocke vos fichiers PDF ou images sur aucun serveur distant. Toutes les opérations s’exécutent localement dans votre navigateur.' },
-          { h: '2. Mesure d’audience et publicité', p: 'Uniquement après votre accord explicite via notre bandeau cookies, nous pouvons utiliser des statistiques anonymisées et Google AdSense. Aucun traceur n’est chargé avant consentement.' },
-          { h: '3. Formulaire de contact', p: 'Les informations saisies dans le formulaire de contact sont utilisées uniquement pour répondre à votre demande.' }
+      "privacy": {
+        "title": "Politique de confidentialité",
+        "updated": "Dernière mise à jour : Décembre 2026",
+        "sections": [
+          {
+            "h": "1. Traitement local des fichiers",
+            "p": "PDFHorizon ne téléverse ni ne stocke vos fichiers PDF ou images sur aucun serveur distant. Toutes les opérations s’exécutent localement dans votre navigateur."
+          },
+          {
+            "h": "2. Mesure d’audience et publicité",
+            "p": "Uniquement après votre accord explicite via notre bandeau cookies, nous pouvons utiliser des statistiques anonymisées et Google AdSense. Aucun traceur n’est chargé avant consentement."
+          },
+          {
+            "h": "3. Formulaire de contact",
+            "p": "Les informations saisies dans le formulaire de contact sont utilisées uniquement pour répondre à votre demande."
+          }
         ]
       },
-      terms: {
-        title: 'Conditions d’utilisation',
-        updated: 'Dernière mise à jour : Décembre 2026',
-        sections: [
-          { h: '1. Utilisation conforme', p: 'Vous vous engagez à utiliser PDFHorizon uniquement sur des documents dont vous détenez les droits.' },
-          { h: '2. Limitation de responsabilité', p: 'Le service est fourni tel quel. Conservez toujours une copie de sauvegarde de vos originaux avant toute opération irréversible.' }
+      "terms": {
+        "title": "Conditions d’utilisation",
+        "updated": "Dernière mise à jour : Décembre 2026",
+        "sections": [
+          {
+            "h": "1. Utilisation conforme",
+            "p": "Vous vous engagez à utiliser PDFHorizon uniquement sur des documents dont vous détenez les droits."
+          },
+          {
+            "h": "2. Limitation de responsabilité",
+            "p": "Le service est fourni tel quel. Conservez toujours une copie de sauvegarde de vos originaux avant toute opération irréversible."
+          }
         ]
       },
-      cookies: {
-        title: 'Politique relative aux cookies',
-        updated: 'Dernière mise à jour : Décembre 2026',
-        sections: [
-          { h: '1. Stockage essentiel', p: 'Le stockage local mémorise votre thème (clair/sombre) et vos préférences de consentement.' },
-          { h: '2. Cookies publicitaires et analytiques', p: 'Google AdSense et les balises analytiques utilisent Google Consent Mode v2 (refusé par défaut) et ne s’activent qu’après votre acceptation.' }
+      "cookies": {
+        "title": "Politique relative aux cookies",
+        "updated": "Dernière mise à jour : Décembre 2026",
+        "sections": [
+          {
+            "h": "1. Stockage essentiel",
+            "p": "Le stockage local mémorise votre thème (clair/sombre) et vos préférences de consentement."
+          },
+          {
+            "h": "2. Cookies publicitaires et analytiques",
+            "p": "Google AdSense et les balises analytiques utilisent Google Consent Mode v2 (refusé par défaut) et ne s’activent qu’après votre acceptation."
+          }
         ]
       },
-      notFound: {
-        code: '404',
-        title: 'Page introuvable',
-        desc: 'La page demandée n’existe pas ou a été déplacée. Retournez à l’accueil ou choisissez un outil PDF.',
-        backHome: 'Retour à l’accueil'
+      "notFound": {
+        "code": "404",
+        "title": "Page introuvable",
+        "desc": "La page demandée n’existe pas ou a été déplacée. Retournez à l’accueil ou choisissez un outil PDF.",
+        "backHome": "Retour à l’accueil"
       }
     },
-    consent: {
-      title: 'Gestion de la confidentialité et des cookies',
-      desc: 'Vos PDF ne sont jamais envoyés en ligne. Nous utilisons des cookies uniquement avec votre accord pour les statistiques et la publicité AdSense.',
-      acceptAll: 'Tout accepter',
-      rejectAll: 'Refuser le non-essentiel',
-      customize: 'Personnaliser',
-      savePrefs: 'Enregistrer mes choix',
-      essential: 'Essentiels (toujours actifs)',
-      analytics: 'Statistiques et performance',
-      ads: 'Publicité (Google AdSense)',
-      manageFooter: 'Gérer les cookies'
+    "consent": {
+      "title": "Gestion de la confidentialité et des cookies",
+      "desc": "Vos PDF ne sont jamais envoyés en ligne. Nous utilisons des cookies uniquement avec votre accord pour les statistiques et la publicité AdSense.",
+      "acceptAll": "Tout accepter",
+      "rejectAll": "Refuser le non-essentiel",
+      "customize": "Personnaliser",
+      "savePrefs": "Enregistrer mes choix",
+      "essential": "Essentiels (toujours actifs)",
+      "analytics": "Statistiques et performance",
+      "ads": "Publicité (Google AdSense)",
+      "manageFooter": "Gérer les cookies"
     },
-    footer: {
-      tagline: 'Outils PDF rapides et privés directement dans votre navigateur.',
-      legal: 'Mentions légales',
-      company: 'Plateforme',
-      adLabel: 'Publicité',
-      rights: 'Tous droits réservés.'
+    "footer": {
+      "tagline": "Outils PDF rapides et privés directement dans votre navigateur.",
+      "legal": "Mentions légales",
+      "company": "Plateforme",
+      "adLabel": "Publicité",
+      "rights": "Tous droits réservés."
+    }
+  },
+  "es": {
+    "dir": "ltr",
+    "langName": "Español",
+    "nav": {
+      "tools": "Todas las herramientas",
+      "blog": "Blog",
+      "about": "Acerca de",
+      "faq": "Preguntas frecuentes",
+      "contact": "Contacto"
+    },
+    "hero": {
+      "badge": "100 % en el navegador y privado",
+      "title": "Todas las herramientas PDF que necesitas, directamente en tu navegador",
+      "subtitle": "Combina, divide, comprime, edita, firma, censura y aplica OCR a tus documentos al instante. Tus archivos nunca salen de tu dispositivo: sin cargas, sin esperas y totalmente gratis.",
+      "searchPlaceholder": "Buscar herramientas PDF (p. ej., combinar, comprimir, OCR, censurar)...",
+      "ctaPrimary": "Explorar las 17 herramientas",
+      "ctaSecondary": "Cómo funciona"
+    },
+    "categories": {
+      "all": "Todas las herramientas",
+      "organize": "Organizar",
+      "optimize": "Optimizar",
+      "convert": "Convertir y extraer",
+      "edit": "Editar y firmar",
+      "security": "Seguridad y OCR"
+    },
+    "why": {
+      "title": "Por qué los profesionales eligen PDFHorizon",
+      "subtitle": "Desarrollado con motores modernos de WebAssembly y canvas HTML5 para que tus documentos confidenciales permanezcan bajo tu control absoluto.",
+      "items": [
+        {
+          "title": "Sin cargas a servidores",
+          "desc": "Todo el procesamiento de PDF se realiza localmente en la memoria de tu navegador. Los contratos confidenciales nunca pasan por servidores externos."
+        },
+        {
+          "title": "Totalmente gratis y sin límites",
+          "desc": "Sin muros de pago ocultos, límites artificiales de tamaño de archivo ni marcas de agua en los documentos terminados."
+        },
+        {
+          "title": "Sin necesidad de crear una cuenta",
+          "desc": "Abre cualquier herramienta y empieza a trabajar de inmediato, sin crear contraseñas ni compartir tu dirección de correo electrónico."
+        }
+      ]
+    },
+    "how": {
+      "title": "Cómo funciona PDFHorizon",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Selecciona una herramienta",
+          "desc": "Elige entre 17 utilidades PDF especializadas, organizadas por flujo de trabajo."
+        },
+        {
+          "step": "02",
+          "title": "Añade tus archivos PDF",
+          "desc": "Carga archivos directamente desde tu dispositivo en la memoria local del navegador."
+        },
+        {
+          "step": "03",
+          "title": "Descarga al instante",
+          "desc": "Aplica ediciones, compresión u OCR y guarda el resultado en segundos."
+        }
+      ]
+    },
+    "faqSection": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Se cargan mis archivos PDF en sus servidores?",
+          "a": "No. PDFHorizon procesa cada archivo directamente en tu navegador web mediante JavaScript y WebAssembly del lado del cliente. Tus archivos nunca salen de tu dispositivo."
+        },
+        {
+          "q": "¿PDFHorizon es realmente gratis?",
+          "a": "Sí. Las 17 herramientas son totalmente gratuitas y no requieren registro. La plataforma se financia mediante publicidad no intrusiva basada en el consentimiento."
+        },
+        {
+          "q": "¿El editor PDF admite texto en árabe, francés e inglés?",
+          "a": "Sí. Nuestro editor muestra texto Unicode con nitidez, incluida la composición completa de texto árabe de derecha a izquierda y los acentos latinos."
+        },
+        {
+          "q": "¿Cómo funciona la censura real?",
+          "a": "A diferencia de los simples recuadros negros que se pueden eliminar, nuestra herramienta de censura aplana las páginas censuradas y las convierte en imágenes rasterizadas de alta resolución, destruyendo permanentemente el texto subyacente."
+        }
+      ]
+    },
+    "blogSection": {
+      "title": "Guías prácticas de PDF más recientes",
+      "readMore": "Leer la guía completa",
+      "viewAll": "Ver todos los artículos"
+    },
+    "toolWorkspace": {
+      "dropTitle": "Selecciona o arrastra aquí tus archivos PDF",
+      "dropSub": "Procesamiento 100 % local en tu dispositivo: sin cargas a servidores",
+      "selectBtn": "Elegir archivos",
+      "addMore": "Añadir más archivos",
+      "processBtn": "Procesar y descargar",
+      "processing": "Procesando localmente en tu navegador...",
+      "done": "¡Listo! Tu archivo está preparado.",
+      "downloadAgain": "Descargar resultado",
+      "reset": "Empezar de nuevo",
+      "relatedTools": "Herramientas PDF relacionadas",
+      "relatedArticles": "Guías útiles"
+    },
+    "pages": {
+      "about": {
+        "title": "Acerca de PDFHorizon",
+        "p1": "PDFHorizon nació de una convicción sencilla: trabajar con documentos PDF de uso cotidiano no debería obligarte a entregar tus archivos privados a servidores en la nube desconocidos ni a pagar suscripciones periódicas costosas.",
+        "p2": "Al aprovechar las capacidades modernas de los navegadores —incluidos el procesamiento de PDF del lado del cliente, la manipulación vectorial y el reconocimiento óptico de caracteres local—, PDFHorizon pone herramientas de documentos de nivel profesional al alcance de cualquier teléfono, tableta u ordenador.",
+        "p3": "Ya sea que combines facturas, censures cláusulas legales confidenciales, extraigas texto de recibos escaneados en árabe o francés, o comprimas informes para enviarlos por correo electrónico, tus datos siguen siendo exclusivamente tuyos."
+      },
+      "contact": {
+        "title": "Contáctanos",
+        "subtitle": "¿Tienes alguna pregunta, quieres informar de un error o hacer una consulta sobre colaboraciones? Envíanos un mensaje directamente.",
+        "name": "Tu nombre",
+        "email": "Tu correo electrónico",
+        "subject": "Asunto",
+        "message": "Mensaje",
+        "send": "Enviar mensaje",
+        "sent": "¡Gracias! Tu mensaje se ha guardado y registrado.",
+        "directEmail": "O escríbenos directamente a:"
+      },
+      "privacy": {
+        "title": "Política de privacidad",
+        "updated": "Última actualización: diciembre de 2026",
+        "sections": [
+          {
+            "h": "1. Procesamiento local de archivos",
+            "p": "PDFHorizon no carga, almacena ni transmite tus archivos PDF o de imagen a ningún servidor remoto. El análisis, la edición, la compresión y el OCR de archivos se realizan localmente durante tu sesión del navegador."
+          },
+          {
+            "h": "2. Analítica y publicidad",
+            "p": "Con tu consentimiento explícito mediante nuestro aviso de cookies, podemos usar herramientas de analítica respetuosas con la privacidad para comprender el tráfico agregado y Google AdSense para mostrar anuncios que permiten ofrecer este servicio gratis. No se carga ningún script de seguimiento antes de que otorgues tu consentimiento."
+          },
+          {
+            "h": "3. Envíos mediante el formulario de contacto",
+            "p": "Cuando envías nuestro formulario de contacto, tu nombre, correo electrónico y mensaje se almacenan únicamente para responder a tu consulta."
+          }
+        ]
+      },
+      "terms": {
+        "title": "Condiciones de uso",
+        "updated": "Última actualización: diciembre de 2026",
+        "sections": [
+          {
+            "h": "1. Aceptación de las condiciones",
+            "p": "Al acceder a PDFHorizon, aceptas utilizar las herramientas de forma legal y únicamente con documentos que te pertenezcan o que tengas permiso para modificar."
+          },
+          {
+            "h": "2. Disponibilidad del servicio",
+            "p": "PDFHorizon se ofrece «tal cual», sin garantías de ningún tipo. Guarda siempre copias de seguridad de los documentos originales importantes antes de realizar operaciones permanentes, como censurar o comprimir."
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Política de cookies",
+        "updated": "Última actualización: diciembre de 2026",
+        "sections": [
+          {
+            "h": "1. Almacenamiento esencial",
+            "p": "Utilizamos el almacenamiento local para recordar tu preferencia de tema (claro/oscuro) y tu elección de consentimiento de cookies."
+          },
+          {
+            "h": "2. Cookies de publicidad y analítica",
+            "p": "Google AdSense y las etiquetas de analítica funcionan con Google Consent Mode v2 y permanecen desactivados de forma predeterminada hasta que los aceptes explícitamente. Puedes cambiar o retirar tu consentimiento en cualquier momento desde el pie de página."
+          }
+        ]
+      },
+      "notFound": {
+        "code": "404",
+        "title": "Página no encontrada",
+        "desc": "Es posible que la página o el enlace a la herramienta que has seguido se haya trasladado. Elige un idioma o accede directamente a nuestras herramientas PDF a continuación.",
+        "backHome": "Volver a la página de inicio"
+      }
+    },
+    "consent": {
+      "title": "Tus opciones de privacidad y cookies",
+      "desc": "Nunca cargamos tus archivos PDF. Solo utilizamos cookies con tu permiso para analítica y anuncios de AdSense, lo que nos permite mantener PDFHorizon gratis.",
+      "acceptAll": "Aceptar todas",
+      "rejectAll": "Rechazar las no esenciales",
+      "customize": "Personalizar",
+      "savePrefs": "Guardar preferencias",
+      "essential": "Esenciales (siempre activas)",
+      "analytics": "Analítica y rendimiento",
+      "ads": "Publicidad personalizada (AdSense)",
+      "manageFooter": "Configuración de cookies"
+    },
+    "footer": {
+      "tagline": "Herramientas PDF privadas, rápidas y basadas en el navegador para todos.",
+      "legal": "Avisos legales y políticas",
+      "company": "Plataforma",
+      "adLabel": "Publicidad",
+      "rights": "Todos los derechos reservados."
+    }
+  },
+  "hi": {
+    "dir": "ltr",
+    "langName": "हिन्दी",
+    "nav": {
+      "tools": "सभी टूल",
+      "blog": "ब्लॉग",
+      "about": "परिचय",
+      "faq": "अक्सर पूछे जाने वाले प्रश्न",
+      "contact": "संपर्क"
+    },
+    "hero": {
+      "badge": "100% ब्राउज़र-आधारित और निजी",
+      "title": "आपके लिए ज़रूरी हर PDF टूल, सीधे आपके ब्राउज़र में",
+      "subtitle": "दस्तावेज़ों को तुरंत मर्ज, स्प्लिट, कंप्रेस, संपादित, हस्ताक्षरित और संपादित करें, या उनमें OCR करें। आपकी फ़ाइलें कभी भी आपके डिवाइस से बाहर नहीं जातीं—न अपलोड, न इंतज़ार, पूरी तरह मुफ़्त।",
+      "searchPlaceholder": "PDF टूल खोजें (जैसे, मर्ज, कंप्रेस, OCR, संपादन)...",
+      "ctaPrimary": "सभी 17 टूल देखें",
+      "ctaSecondary": "यह कैसे काम करता है"
+    },
+    "categories": {
+      "all": "सभी टूल",
+      "organize": "व्यवस्थित करें",
+      "optimize": "बेहतर बनाएँ",
+      "convert": "कन्वर्ट और निकालें",
+      "edit": "संपादित करें और हस्ताक्षर करें",
+      "security": "सुरक्षा और OCR"
+    },
+    "why": {
+      "title": "पेशेवर PDFHorizon क्यों चुनते हैं",
+      "subtitle": "आधुनिक WebAssembly और HTML5 canvas इंजनों पर आधारित, ताकि आपके संवेदनशील दस्तावेज़ों पर पूरा नियंत्रण आपके पास रहे।",
+      "items": [
+        {
+          "title": "सर्वर पर कोई अपलोड नहीं",
+          "desc": "PDF की सारी प्रोसेसिंग आपके ब्राउज़र की मेमोरी में स्थानीय रूप से होती है। गोपनीय अनुबंध कभी भी बाहरी सर्वर तक नहीं पहुँचते।"
+        },
+        {
+          "title": "पूरी तरह मुफ़्त और असीमित",
+          "desc": "कोई छिपे हुए भुगतान अवरोध नहीं, फ़ाइल आकार पर कृत्रिम पाबंदियाँ नहीं, और तैयार दस्तावेज़ों पर कोई वॉटरमार्क नहीं।"
+        },
+        {
+          "title": "खाता बनाने की ज़रूरत नहीं",
+          "desc": "कोई भी टूल खोलें और पासवर्ड बनाए या अपना ईमेल पता दिए बिना तुरंत काम शुरू करें।"
+        }
+      ]
+    },
+    "how": {
+      "title": "PDFHorizon कैसे काम करता है",
+      "steps": [
+        {
+          "step": "01",
+          "title": "अपना टूल चुनें",
+          "desc": "कार्यप्रवाह के अनुसार व्यवस्थित 17 विशेष PDF टूल में से चुनें।"
+        },
+        {
+          "step": "02",
+          "title": "अपनी PDF फ़ाइलें डालें",
+          "desc": "फ़ाइलें सीधे अपने डिवाइस से ब्राउज़र की स्थानीय मेमोरी में लोड करें।"
+        },
+        {
+          "step": "03",
+          "title": "तुरंत डाउनलोड करें",
+          "desc": "कुछ ही सेकंड में बदलाव, कंप्रेशन या OCR लागू करें और परिणाम सहेजें।"
+        }
+      ]
+    },
+    "faqSection": {
+      "title": "अक्सर पूछे जाने वाले प्रश्न",
+      "items": [
+        {
+          "q": "क्या मेरी PDF फ़ाइलें आपके सर्वर पर अपलोड होती हैं?",
+          "a": "नहीं। PDFHorizon हर फ़ाइल को क्लाइंट-साइड JavaScript और WebAssembly का उपयोग करके सीधे आपके वेब ब्राउज़र में प्रोसेस करता है। आपकी फ़ाइलें कभी भी आपके डिवाइस से बाहर नहीं जातीं।"
+        },
+        {
+          "q": "क्या PDFHorizon का उपयोग सचमुच मुफ़्त है?",
+          "a": "हाँ, सभी 17 टूल बिना पंजीकरण के पूरी तरह मुफ़्त हैं। इस प्लेटफ़ॉर्म को ऐसे विज्ञापनों से सहायता मिलती है जो दखल नहीं देते और आपकी सहमति पर आधारित हैं।"
+        },
+        {
+          "q": "क्या PDF Editor अरबी, फ़्रेंच और अंग्रेज़ी पाठ का समर्थन करता है?",
+          "a": "हाँ। हमारा संपादक स्पष्ट Unicode पाठ दिखाता है, जिसमें अरबी के लिए पूर्ण दाएँ-से-बाएँ अक्षर संयोजन और लैटिन अक्षरों के उच्चारण चिह्न शामिल हैं।"
+        },
+        {
+          "q": "True Redaction कैसे काम करता है?",
+          "a": "साधारण काले बॉक्स को हटाया जा सकता है, जबकि हमारा Redact टूल संपादित पृष्ठों को उच्च-रिज़ॉल्यूशन वाली रास्टर छवियों में समतल कर देता है, जिससे नीचे का पाठ स्थायी रूप से नष्ट हो जाता है।"
+        }
+      ]
+    },
+    "blogSection": {
+      "title": "PDF पर नवीनतम उपयोगी गाइड",
+      "readMore": "पूरी गाइड पढ़ें",
+      "viewAll": "सभी लेख देखें"
+    },
+    "toolWorkspace": {
+      "dropTitle": "अपनी PDF फ़ाइलें यहाँ चुनें या छोड़ें",
+      "dropSub": "आपके डिवाइस पर 100% स्थानीय रूप से प्रोसेस होती हैं — सर्वर पर अपलोड नहीं होतीं",
+      "selectBtn": "फ़ाइलें चुनें",
+      "addMore": "और फ़ाइलें जोड़ें",
+      "processBtn": "प्रोसेस करें और डाउनलोड करें",
+      "processing": "आपके ब्राउज़र में स्थानीय रूप से प्रोसेस हो रहा है...",
+      "done": "पूरा हुआ! आपकी फ़ाइल तैयार है।",
+      "downloadAgain": "परिणाम डाउनलोड करें",
+      "reset": "फिर से शुरू करें",
+      "relatedTools": "संबंधित PDF टूल",
+      "relatedArticles": "उपयोगी गाइड"
+    },
+    "pages": {
+      "about": {
+        "title": "PDFHorizon के बारे में",
+        "p1": "PDFHorizon एक सरल विश्वास के साथ बनाया गया था: रोज़मर्रा के PDF दस्तावेज़ों पर काम करने के लिए अपनी निजी फ़ाइलें अनजान क्लाउड सर्वरों को सौंपना या महँगी आवर्ती सदस्यता लेना ज़रूरी नहीं होना चाहिए।",
+        "p2": "आधुनिक ब्राउज़र क्षमताओं—जैसे क्लाइंट-साइड PDF रेंडरिंग, वेक्टर में बदलाव और स्थानीय ऑप्टिकल कैरेक्टर रिकग्निशन—का लाभ उठाकर PDFHorizon, डेस्कटॉप-स्तर के दस्तावेज़ टूल किसी भी फ़ोन, टैबलेट या कंप्यूटर पर उपलब्ध कराता है।",
+        "p3": "चाहे आप बिलों को मर्ज कर रहे हों, संवेदनशील कानूनी धाराओं को संपादित कर रहे हों, स्कैन की गई अरबी या फ़्रेंच रसीदों से पाठ निकाल रहे हों, या ईमेल के लिए रिपोर्ट कंप्रेस कर रहे हों—आपका डेटा सिर्फ़ आपका रहता है।"
+      },
+      "contact": {
+        "title": "हमसे संपर्क करें",
+        "subtitle": "कोई सवाल, बग रिपोर्ट या साझेदारी संबंधी पूछताछ है? हमें सीधे संदेश भेजें।",
+        "name": "आपका नाम",
+        "email": "आपका ईमेल",
+        "subject": "विषय",
+        "message": "संदेश",
+        "send": "संदेश भेजें",
+        "sent": "धन्यवाद! आपका संदेश सहेज लिया गया है और दर्ज कर लिया गया है।",
+        "directEmail": "या हमें सीधे इस पते पर ईमेल करें:"
+      },
+      "privacy": {
+        "title": "गोपनीयता नीति",
+        "updated": "अंतिम अपडेट: दिसंबर 2026",
+        "sections": [
+          {
+            "h": "1. फ़ाइलों की स्थानीय प्रोसेसिंग",
+            "p": "PDFHorizon आपकी PDF या छवि फ़ाइलें किसी दूरस्थ सर्वर पर अपलोड, सहेजता या भेजता नहीं है। फ़ाइलों को पढ़ने, संपादित करने, कंप्रेस करने और OCR की सारी प्रक्रिया आपके ब्राउज़र सत्र के भीतर स्थानीय रूप से होती है।"
+          },
+          {
+            "h": "2. विश्लेषिकी और विज्ञापन",
+            "p": "कुकी बैनर के माध्यम से आपकी स्पष्ट सहमति मिलने पर, हम कुल ट्रैफ़िक को समझने के लिए गोपनीयता का ध्यान रखने वाली विश्लेषिकी सेवाओं और इस सेवा को मुफ़्त बनाए रखने वाले विज्ञापन दिखाने के लिए Google AdSense का उपयोग कर सकते हैं। आपकी सहमति मिलने से पहले कोई ट्रैकिंग स्क्रिप्ट लोड नहीं होती।"
+          },
+          {
+            "h": "3. संपर्क फ़ॉर्म से भेजे गए संदेश",
+            "p": "जब आप हमारा संपर्क फ़ॉर्म भेजते हैं, तो आपका नाम, ईमेल और संदेश केवल आपकी पूछताछ का जवाब देने के लिए सहेजे जाते हैं।"
+          }
+        ]
+      },
+      "terms": {
+        "title": "उपयोग की शर्तें",
+        "updated": "अंतिम अपडेट: दिसंबर 2026",
+        "sections": [
+          {
+            "h": "1. शर्तों की स्वीकृति",
+            "p": "PDFHorizon का उपयोग करके, आप टूल का कानून के अनुसार और केवल उन्हीं दस्तावेज़ों पर उपयोग करने के लिए सहमत होते हैं जिनके आप मालिक हैं या जिन्हें संशोधित करने की आपको अनुमति है।"
+          },
+          {
+            "h": "2. सेवा की उपलब्धता",
+            "p": "PDFHorizon बिना किसी प्रकार की वारंटी के \"जैसा है\" आधार पर उपलब्ध कराया जाता है। Redact या कंप्रेशन जैसे स्थायी बदलाव करने से पहले महत्वपूर्ण मूल दस्तावेज़ों की बैकअप प्रतियाँ हमेशा सुरक्षित रखें।"
+          }
+        ]
+      },
+      "cookies": {
+        "title": "कुकी नीति",
+        "updated": "अंतिम अपडेट: दिसंबर 2026",
+        "sections": [
+          {
+            "h": "1. ज़रूरी स्टोरेज",
+            "p": "आपकी थीम प्राथमिकता (लाइट/डार्क) और कुकी सहमति संबंधी पसंद याद रखने के लिए हम लोकल स्टोरेज का उपयोग करते हैं।"
+          },
+          {
+            "h": "2. विज्ञापन और विश्लेषिकी कुकीज़",
+            "p": "Google AdSense और विश्लेषिकी टैग, Google Consent Mode v2 के अंतर्गत काम करते हैं और जब तक आप स्पष्ट रूप से सहमति न दें, डिफ़ॉल्ट रूप से बंद रहते हैं। आप फ़ुटर से किसी भी समय अपनी सहमति बदल या वापस ले सकते हैं।"
+          }
+        ]
+      },
+      "notFound": {
+        "code": "404",
+        "title": "पृष्ठ नहीं मिला",
+        "desc": "आपके द्वारा खोला गया पृष्ठ या टूल लिंक शायद कहीं और ले जाया गया है। नीचे से कोई भाषा चुनें या सीधे हमारे PDF टूल पर जाएँ।",
+        "backHome": "मुखपृष्ठ पर लौटें"
+      }
+    },
+    "consent": {
+      "title": "आपकी गोपनीयता और कुकी विकल्प",
+      "desc": "हम आपकी PDF फ़ाइलें कभी अपलोड नहीं करते। PDFHorizon को मुफ़्त बनाए रखने के लिए हम विश्लेषिकी और AdSense विज्ञापनों हेतु कुकीज़ का उपयोग केवल आपकी अनुमति से करते हैं।",
+      "acceptAll": "सभी स्वीकार करें",
+      "rejectAll": "गैर-ज़रूरी अस्वीकार करें",
+      "customize": "अनुकूलित करें",
+      "savePrefs": "पसंद सहेजें",
+      "essential": "ज़रूरी (हमेशा सक्रिय)",
+      "analytics": "विश्लेषिकी और प्रदर्शन",
+      "ads": "रुचि-आधारित विज्ञापन (AdSense)",
+      "manageFooter": "कुकी सेटिंग"
+    },
+    "footer": {
+      "tagline": "सभी के लिए निजी, तेज़ और ब्राउज़र-आधारित PDF टूल।",
+      "legal": "कानूनी जानकारी और नीतियाँ",
+      "company": "प्लेटफ़ॉर्म",
+      "adLabel": "विज्ञापन",
+      "rights": "सर्वाधिकार सुरक्षित।"
+    }
+  },
+  "zh": {
+    "dir": "ltr",
+    "langName": "简体中文",
+    "nav": {
+      "tools": "所有工具",
+      "blog": "博客",
+      "about": "关于我们",
+      "faq": "常见问题",
+      "contact": "联系我们"
+    },
+    "hero": {
+      "badge": "100% 基于浏览器，保护隐私",
+      "title": "您需要的 PDF 工具，尽在浏览器中",
+      "subtitle": "即时合并、拆分、压缩、编辑、签名、涂黑和 OCR 识别文档。您的文件始终留在设备上——无需上传，无需等待，完全免费。",
+      "searchPlaceholder": "搜索 PDF 工具（例如：合并、压缩、OCR、涂黑）...",
+      "ctaPrimary": "探索全部 17 款工具",
+      "ctaSecondary": "了解使用方法"
+    },
+    "categories": {
+      "all": "所有工具",
+      "organize": "整理",
+      "optimize": "优化",
+      "convert": "转换与提取",
+      "edit": "编辑与签名",
+      "security": "安全与 OCR"
+    },
+    "why": {
+      "title": "专业人士为何选择 PDFHorizon",
+      "subtitle": "基于现代 WebAssembly 和 HTML5 canvas 引擎构建，让您的敏感文档始终由您完全掌控。",
+      "items": [
+        {
+          "title": "文件绝不上传至服务器",
+          "desc": "所有 PDF 处理都在浏览器内存中本地完成。机密合同不会接触任何外部服务器。"
+        },
+        {
+          "title": "完全免费，不限使用",
+          "desc": "没有隐藏付费墙、刻意设置的文件大小限制，也不会在处理完成的文档上添加水印。"
+        },
+        {
+          "title": "无需注册账号",
+          "desc": "打开任意工具即可立即开始使用，无需创建密码或提供电子邮箱地址。"
+        }
+      ]
+    },
+    "how": {
+      "title": "PDFHorizon 的工作方式",
+      "steps": [
+        {
+          "step": "01",
+          "title": "选择工具",
+          "desc": "从按工作流程分类的 17 款专用 PDF 工具中进行选择。"
+        },
+        {
+          "step": "02",
+          "title": "拖入 PDF 文件",
+          "desc": "直接从您的设备加载文件，并在浏览器本地内存中处理。"
+        },
+        {
+          "step": "03",
+          "title": "立即下载",
+          "desc": "应用编辑、压缩或 OCR 处理，并在数秒内保存结果。"
+        }
+      ]
+    },
+    "faqSection": {
+      "title": "常见问题",
+      "items": [
+        {
+          "q": "我的 PDF 文件会上传到你们的服务器吗？",
+          "a": "不会。PDFHorizon 使用客户端 JavaScript 和 WebAssembly，直接在您的网页浏览器中处理每个文件。您的文件始终留在设备上。"
+        },
+        {
+          "q": "PDFHorizon 真的可以免费使用吗？",
+          "a": "是的，全部 17 款工具均可免费使用，无需注册。本平台通过非侵入式、基于用户同意的广告提供支持。"
+        },
+        {
+          "q": "PDF 编辑器支持阿拉伯语、法语和英语文本吗？",
+          "a": "支持。我们的编辑器可清晰呈现 Unicode 文本，支持完整的阿拉伯语从右向左字形塑形以及拉丁字母变音符号。"
+        },
+        {
+          "q": "真正的涂黑是如何实现的？",
+          "a": "与可被删除的简单黑色遮挡框不同，我们的涂黑工具会将已涂黑的页面扁平化为高分辨率栅格图像，从而永久销毁底层文本。"
+        }
+      ]
+    },
+    "blogSection": {
+      "title": "最新实用 PDF 指南",
+      "readMore": "阅读完整指南",
+      "viewAll": "查看所有文章"
+    },
+    "toolWorkspace": {
+      "dropTitle": "在此选择或拖放 PDF 文件",
+      "dropSub": "100% 在您的设备上本地处理——不会上传至服务器",
+      "selectBtn": "选择文件",
+      "addMore": "添加更多文件",
+      "processBtn": "处理并下载",
+      "processing": "正在浏览器中本地处理...",
+      "done": "处理完成！您的文件已准备就绪。",
+      "downloadAgain": "下载结果",
+      "reset": "重新开始",
+      "relatedTools": "相关 PDF 工具",
+      "relatedArticles": "实用指南"
+    },
+    "pages": {
+      "about": {
+        "title": "关于 PDFHorizon",
+        "p1": "PDFHorizon 源于一个简单的信念：处理日常 PDF 文档，不应意味着必须将私人文件交给未知的云服务器，也不应承担昂贵的定期订阅费用。",
+        "p2": "借助现代浏览器功能——包括客户端 PDF 渲染、矢量处理和本地光学字符识别——PDFHorizon 为任何手机、平板电脑或计算机带来媲美桌面软件的文档工具。",
+        "p3": "无论您是在合并发票、涂黑敏感法律条款、从扫描的阿拉伯语或法语收据中提取文本，还是压缩报告以便通过电子邮件发送，您的数据始终只属于您。"
+      },
+      "contact": {
+        "title": "联系我们",
+        "subtitle": "有问题、发现错误，或有合作咨询？请直接给我们留言。",
+        "name": "您的姓名",
+        "email": "您的电子邮箱",
+        "subject": "主题",
+        "message": "留言内容",
+        "send": "发送留言",
+        "sent": "谢谢！您的留言已保存并记录。",
+        "directEmail": "或者直接发送电子邮件至："
+      },
+      "privacy": {
+        "title": "隐私政策",
+        "updated": "最后更新：2026 年 12 月",
+        "sections": [
+          {
+            "h": "1. 本地文件处理",
+            "p": "PDFHorizon 不会将您的 PDF 或图像文件上传、存储或传输至任何远程服务器。所有文件解析、编辑、压缩和 OCR 处理都在您的浏览器会话中本地完成。"
+          },
+          {
+            "h": "2. 分析与广告",
+            "p": "在您通过 Cookie 横幅明确同意后，我们可能会使用注重隐私保护的分析工具了解汇总流量，并使用 Google AdSense 展示广告，以维持本服务免费提供。在您同意之前，不会加载任何跟踪脚本。"
+          },
+          {
+            "h": "3. 联系表单提交",
+            "p": "提交联系表单后，您的姓名、电子邮箱和留言内容仅会用于回复您的咨询。"
+          }
+        ]
+      },
+      "terms": {
+        "title": "使用条款",
+        "updated": "最后更新：2026 年 12 月",
+        "sections": [
+          {
+            "h": "1. 接受条款",
+            "p": "访问 PDFHorizon 即表示您同意合法使用这些工具，且仅处理您拥有或获准修改的文档。"
+          },
+          {
+            "h": "2. 服务可用性",
+            "p": "PDFHorizon 按“现状”提供，不作任何形式的保证。在执行涂黑或压缩等永久性操作之前，请务必备份重要的原始文档。"
+          }
+        ]
+      },
+      "cookies": {
+        "title": "Cookie 政策",
+        "updated": "最后更新：2026 年 12 月",
+        "sections": [
+          {
+            "h": "1. 必要存储",
+            "p": "我们使用本地存储来记住您的主题偏好（浅色/深色）和 Cookie 同意选择。"
+          },
+          {
+            "h": "2. 广告与分析 Cookie",
+            "p": "Google AdSense 和分析标签基于 Google Consent Mode v2 运行，默认处于停用状态，只有在您明确同意后才会启用。您可以随时在页脚更改或撤回同意。"
+          }
+        ]
+      },
+      "notFound": {
+        "code": "404",
+        "title": "找不到页面",
+        "desc": "您访问的页面或工具链接可能已更改位置。请选择语言，或直接前往下方的 PDF 工具。",
+        "backHome": "返回首页"
+      }
+    },
+    "consent": {
+      "title": "您的隐私与 Cookie 选择",
+      "desc": "我们绝不会上传您的 PDF 文件。只有在获得您的许可后，我们才会使用 Cookie 进行分析并展示 AdSense 广告，以维持 PDFHorizon 免费提供。",
+      "acceptAll": "全部接受",
+      "rejectAll": "拒绝非必要项",
+      "customize": "自定义",
+      "savePrefs": "保存偏好设置",
+      "essential": "必要项（始终启用）",
+      "analytics": "分析与性能",
+      "ads": "个性化广告（AdSense）",
+      "manageFooter": "Cookie 设置"
+    },
+    "footer": {
+      "tagline": "私密、快速、基于浏览器的 PDF 工具，人人可用。",
+      "legal": "法律与政策",
+      "company": "平台",
+      "adLabel": "广告",
+      "rights": "保留所有权利。"
     }
   }
 };
@@ -489,7 +1251,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Merge PDF', desc: 'Combine multiple PDF documents into a single ordered file in seconds.' },
     ar: { name: 'دمج PDF', desc: 'اجمع عدة ملفات PDF في مستند واحد مرتب بسهولة وسرعة.' },
-    fr: { name: 'Fusionner PDF', desc: 'Combinez plusieurs fichiers PDF en un seul document ordonné.' }
+    fr: { name: 'Fusionner PDF', desc: 'Combinez plusieurs fichiers PDF en un seul document ordonné.' },
+    zh: { name: "合并 PDF", desc: "几秒钟内将多个 PDF 文档合并为一个有序文件。" },
+    hi: { name: "PDF मर्ज करें", desc: "कई PDF दस्तावेज़ों को कुछ ही सेकंड में क्रमबद्ध करके एक फ़ाइल में जोड़ें।" },
+    es: { name: "Combinar PDF", desc: "Combina varios documentos PDF en un único archivo ordenado en segundos." }
   },
   {
     id: 'split-pdf',
@@ -500,7 +1265,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Split PDF', desc: 'Extract specific page ranges or split every page into individual PDFs.' },
     ar: { name: 'تقسيم PDF', desc: 'استخرج نطاق صفحات محدد أو افصل كل صفحة في ملف مستقل.' },
-    fr: { name: 'Diviser PDF', desc: 'Extrayez une plage de pages ou séparez chaque page en PDF.' }
+    fr: { name: 'Diviser PDF', desc: 'Extrayez une plage de pages ou séparez chaque page en PDF.' },
+    zh: { name: "拆分 PDF", desc: "提取指定页码范围，或将每一页拆分为单独的 PDF。" },
+    hi: { name: "PDF बाँटें", desc: "चुने हुए पेज रेंज निकालें या हर पेज को अलग PDF में बाँटें।" },
+    es: { name: "Dividir PDF", desc: "Extrae rangos de páginas específicos o divide cada página en un PDF independiente." }
   },
   {
     id: 'organize-pdf',
@@ -511,7 +1279,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Organize & Delete Pages', desc: 'Visually reorder, duplicate, or delete unwanted pages with live thumbnails.' },
     ar: { name: 'ترتيب وحذف الصفحات', desc: 'أعد ترتيب الصفحات أو احذف الصفحات غير المرغوبة بالمعاينة البصرية.' },
-    fr: { name: 'Organiser les pages', desc: 'Réorganisez ou supprimez des pages avec aperçu visuel.' }
+    fr: { name: 'Organiser les pages', desc: 'Réorganisez ou supprimez des pages avec aperçu visuel.' },
+    zh: { name: "整理和删除页面", desc: "通过实时缩略图直观地重新排序、复制或删除不需要的页面。" },
+    hi: { name: "पेज व्यवस्थित करें और हटाएँ", desc: "लाइव थंबनेल की मदद से पेजों का क्रम बदलें, उनकी कॉपी बनाएँ या अनचाहे पेज हटाएँ।" },
+    es: { name: "Organizar y eliminar páginas", desc: "Reordena, duplica o elimina páginas fácilmente con miniaturas en tiempo real." }
   },
   {
     id: 'rotate-pdf',
@@ -522,7 +1293,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Rotate PDF', desc: 'Rotate all or selected PDF pages by 90°, 180°, or 270° permanently.' },
     ar: { name: 'تدوير صفحات PDF', desc: 'دوّر صفحات ملف PDF بزاوية 90 أو 180 أو 270 درجة بشكل دائم.' },
-    fr: { name: 'Pivoter PDF', desc: 'Faites pivoter les pages de votre PDF à 90°, 180° ou 270°.' }
+    fr: { name: 'Pivoter PDF', desc: 'Faites pivoter les pages de votre PDF à 90°, 180° ou 270°.' },
+    zh: { name: "旋转 PDF", desc: "将全部或选定的 PDF 页面永久旋转 90°、180° 或 270°。" },
+    hi: { name: "PDF घुमाएँ", desc: "सभी या चुने हुए PDF पेजों को 90°, 180° या 270° घुमाकर स्थायी रूप से सहेजें।" },
+    es: { name: "Girar PDF", desc: "Gira de forma permanente todas las páginas o las seleccionadas 90°, 180° o 270°." }
   },
   {
     id: 'compress-pdf',
@@ -533,7 +1307,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Compress PDF', desc: 'Reduce PDF file size for email and web sharing with adjustable quality.' },
     ar: { name: 'ضغط حجم PDF', desc: 'قلّل حجم ملف PDF للإرسال عبر البريد مع التحكم في مستوى الجودة.' },
-    fr: { name: 'Compresser PDF', desc: 'Réduisez la taille de vos fichiers PDF avec contrôle de qualité.' }
+    fr: { name: 'Compresser PDF', desc: 'Réduisez la taille de vos fichiers PDF avec contrôle de qualité.' },
+    zh: { name: "压缩 PDF", desc: "调整压缩质量，减小 PDF 文件大小，方便通过电子邮件和网页分享。" },
+    hi: { name: "PDF का आकार घटाएँ", desc: "गुणवत्ता समायोजित करके ईमेल और वेब पर साझा करने के लिए PDF फ़ाइल का आकार घटाएँ।" },
+    es: { name: "Comprimir PDF", desc: "Reduce el tamaño de los archivos PDF para compartirlos por correo electrónico o en la web, con calidad ajustable." }
   },
   {
     id: 'repair-pdf',
@@ -544,7 +1321,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Repair & Rebuild PDF', desc: 'Reconstruct cross-reference tables and clean corrupted PDF structures.' },
     ar: { name: 'إصلاح ملف PDF', desc: 'أعد بناء هيكل ملفات PDF التالفة أو التي تواجه مشكلة في الفتح.' },
-    fr: { name: 'Réparer PDF', desc: 'Reconstruisez la structure de fichiers PDF endommagés.' }
+    fr: { name: 'Réparer PDF', desc: 'Reconstruisez la structure de fichiers PDF endommagés.' },
+    zh: { name: "修复和重建 PDF", desc: "重建交叉引用表并清理损坏的 PDF 结构。" },
+    hi: { name: "PDF सुधारें और पुनर्निर्मित करें", desc: "क्रॉस-रेफ़रेंस टेबल को फिर से बनाएँ और दूषित PDF संरचनाओं को ठीक करें।" },
+    es: { name: "Reparar y reconstruir PDF", desc: "Reconstruye las tablas de referencias cruzadas y corrige estructuras PDF dañadas." }
   },
   {
     id: 'images-to-pdf',
@@ -555,7 +1335,10 @@ const TOOLS = [
     accept: 'image/jpeg,image/png,image/webp',
     en: { name: 'Images to PDF', desc: 'Convert JPG, PNG, and WebP photos into a clean, unified PDF document.' },
     ar: { name: 'تحويل الصور إلى PDF', desc: 'حوّل صور JPG و PNG و WebP إلى ملف PDF واحد منسّق.' },
-    fr: { name: 'Images en PDF', desc: 'Convertissez vos images JPG, PNG et WebP en un document PDF.' }
+    fr: { name: 'Images en PDF', desc: 'Convertissez vos images JPG, PNG et WebP en un document PDF.' },
+    zh: { name: "图片转 PDF", desc: "将 JPG、PNG 和 WebP 照片转换为整洁统一的 PDF 文档。" },
+    hi: { name: "इमेज से PDF बनाएँ", desc: "JPG, PNG और WebP फ़ोटो को एक सुव्यवस्थित PDF दस्तावेज़ में बदलें।" },
+    es: { name: "Imágenes a PDF", desc: "Convierte fotos JPG, PNG y WebP en un documento PDF unificado y bien organizado." }
   },
   {
     id: 'pdf-to-images',
@@ -566,7 +1349,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'PDF to JPG / PNG', desc: 'Render each PDF page into crisp high-resolution images packaged in a ZIP.' },
     ar: { name: 'تحويل PDF إلى صور', desc: 'حوّل صفحات PDF إلى صور عالية الدقة داخل ملف ZIP واحد.' },
-    fr: { name: 'PDF en Images', desc: 'Exportez chaque page PDF en image haute résolution (ZIP).' }
+    fr: { name: 'PDF en Images', desc: 'Exportez chaque page PDF en image haute résolution (ZIP).' },
+    zh: { name: "PDF 转 JPG / PNG", desc: "将 PDF 的每一页渲染为清晰的高分辨率图片，并打包为 ZIP 文件。" },
+    hi: { name: "PDF से JPG / PNG", desc: "PDF के हर पेज को स्पष्ट, उच्च-रिज़ॉल्यूशन इमेज में बदलें और उन्हें ZIP में पैक करें।" },
+    es: { name: "PDF a JPG / PNG", desc: "Convierte cada página del PDF en imágenes nítidas de alta resolución y guárdalas en un ZIP." }
   },
   {
     id: 'extract-text',
@@ -577,7 +1363,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Extract Text from PDF', desc: 'Pull selectable text from every page and download as a clean TXT file.' },
     ar: { name: 'استخراج النص من PDF', desc: 'استخرج النصوص القابلة للنسخ من جميع الصفحات واحفظها في ملف نصي.' },
-    fr: { name: 'Extraire le texte', desc: 'Extrayez tout le texte sélectionnable d’un PDF au format TXT.' }
+    fr: { name: 'Extraire le texte', desc: 'Extrayez tout le texte sélectionnable d’un PDF au format TXT.' },
+    zh: { name: "从 PDF 提取文本", desc: "提取每一页中的可选中文本，并下载为整洁的 TXT 文件。" },
+    hi: { name: "PDF से टेक्स्ट निकालें", desc: "हर पेज से चुने जा सकने वाले टेक्स्ट को निकालें और साफ़ TXT फ़ाइल के रूप में डाउनलोड करें।" },
+    es: { name: "Extraer texto de PDF", desc: "Extrae el texto seleccionable de cada página y descárgalo en un archivo TXT limpio." }
   },
   {
     id: 'extract-images',
@@ -588,7 +1377,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Export Page Snapshots', desc: 'Capture clean PNG snapshots of individual pages for presentations.' },
     ar: { name: 'استخراج لقطات الصفحات', desc: 'احفظ لقطات عالية الجودة لصفحات المستند لاستخدامها في العروض.' },
-    fr: { name: 'Captures de pages', desc: 'Exportez des captures PNG nettes de pages spécifiques.' }
+    fr: { name: 'Captures de pages', desc: 'Exportez des captures PNG nettes de pages spécifiques.' },
+    zh: { name: "导出页面截图", desc: "将单独的页面截取为清晰的 PNG 图片，用于演示文稿。" },
+    hi: { name: "पेज के स्नैपशॉट निर्यात करें", desc: "प्रेज़ेंटेशन के लिए अलग-अलग पेजों के साफ़ PNG स्नैपशॉट बनाएँ।" },
+    es: { name: "Exportar capturas de páginas", desc: "Crea capturas PNG nítidas de páginas individuales para tus presentaciones." }
   },
   {
     id: 'edit-pdf',
@@ -599,7 +1391,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Edit PDF (Text, Shapes & Images)', desc: 'Write Arabic, French, or English text, highlight, add shapes, and insert images.' },
     ar: { name: 'تحرير PDF (نص وأشكال وصور)', desc: 'اكتب بالعربية والإنجليزية والفرنسية، أضف صوراً وتظليلاً وأشكالاً على الصفحات.' },
-    fr: { name: 'Éditer PDF', desc: 'Ajoutez du texte (FR/EN/AR), des surlignages, formes et images.' }
+    fr: { name: 'Éditer PDF', desc: 'Ajoutez du texte (FR/EN/AR), des surlignages, formes et images.' },
+    zh: { name: "编辑 PDF（文本、形状和图片）", desc: "添加阿拉伯语、法语或英语文本，高亮内容、添加形状并插入图片。" },
+    hi: { name: "PDF संपादित करें (टेक्स्ट, आकृतियाँ और इमेज)", desc: "अरबी, फ़्रेंच या अंग्रेज़ी में टेक्स्ट लिखें, उसे हाइलाइट करें, आकृतियाँ जोड़ें और इमेज डालें।" },
+    es: { name: "Editar PDF (texto, formas e imágenes)", desc: "Escribe texto en árabe, francés o inglés, resáltalo, añade formas e inserta imágenes." }
   },
   {
     id: 'sign-pdf',
@@ -610,7 +1405,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Sign PDF', desc: 'Draw a handwritten signature, type one, or upload a signature stamp onto any page.' },
     ar: { name: 'توقيع PDF', desc: 'ارسم توقيعك باليد أو اكتبه أو ارفع صورة توقيع وضعها على أي صفحة.' },
-    fr: { name: 'Signer PDF', desc: 'Dessinez, saisissez ou importez votre signature sur le document.' }
+    fr: { name: 'Signer PDF', desc: 'Dessinez, saisissez ou importez votre signature sur le document.' },
+    zh: { name: "签署 PDF", desc: "在任意页面上手绘签名、输入签名或上传签名图章。" },
+    hi: { name: "PDF पर हस्ताक्षर करें", desc: "किसी भी पेज पर हाथ से हस्ताक्षर बनाएँ, उन्हें टाइप करें या हस्ताक्षर की मुहर अपलोड करें।" },
+    es: { name: "Firmar PDF", desc: "Dibuja una firma manuscrita, escribe una o carga una imagen de firma para añadirla a cualquier página." }
   },
   {
     id: 'redact-pdf',
@@ -621,7 +1419,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'True Redact PDF', desc: 'Permanently destroy sensitive data by flattening redacted pages into images.' },
     ar: { name: 'إخفاء البيانات الحساسة (Redaction)', desc: 'طمس وإزالة المعلومات السرية نهائياً عبر تحويل الصفحة لصورة مسطحة.' },
-    fr: { name: 'Biffure sécurisée PDF', desc: 'Supprimez définitivement les données sensibles par aplatissement.' }
+    fr: { name: 'Biffure sécurisée PDF', desc: 'Supprimez définitivement les données sensibles par aplatissement.' },
+    zh: { name: "彻底涂黑 PDF 内容", desc: "将涂黑后的页面扁平化为图片，永久销毁敏感数据。" },
+    hi: { name: "PDF में जानकारी स्थायी रूप से छिपाएँ", desc: "छिपाए गए पेजों को इमेज में समतल करके संवेदनशील डेटा को स्थायी रूप से नष्ट करें।" },
+    es: { name: "Censurar PDF de forma permanente", desc: "Elimina permanentemente los datos confidenciales convirtiendo las páginas censuradas en imágenes." }
   },
   {
     id: 'protect-pdf',
@@ -632,7 +1433,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Protect & Stamp PDF', desc: 'Add confidential metadata protection and security watermarks to your PDF.' },
     ar: { name: 'حماية وختم PDF', desc: 'أضف ختم سرية وحماية للبيانات الوصفية لملف PDF الخاص بك.' },
-    fr: { name: 'Protéger PDF', desc: 'Ajoutez un filigrane de confidentialité et sécurisez les métadonnées.' }
+    fr: { name: 'Protéger PDF', desc: 'Ajoutez un filigrane de confidentialité et sécurisez les métadonnées.' },
+    zh: { name: "保护并添加水印", desc: "为 PDF 添加机密元数据保护和安全水印。" },
+    hi: { name: "PDF को सुरक्षित करें और मुहर लगाएँ", desc: "अपने PDF में गोपनीयता-संबंधी मेटाडेटा सुरक्षा और सुरक्षा वॉटरमार्क जोड़ें।" },
+    es: { name: "Proteger y marcar PDF", desc: "Añade metadatos de confidencialidad y marcas de agua de seguridad a tu PDF." }
   },
   {
     id: 'unlock-pdf',
@@ -643,7 +1447,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Unlock & Clean Restrictions', desc: 'Remove owner copy/print restrictions from PDFs you are authorized to edit.' },
     ar: { name: 'فك قيود PDF', desc: 'أزل قيود النسخ والطباعة عن ملفات PDF التي تملك صلاحية تعديلها.' },
-    fr: { name: 'Déverrouiller PDF', desc: 'Supprimez les restrictions de copie et d’impression de vos PDF.' }
+    fr: { name: 'Déverrouiller PDF', desc: 'Supprimez les restrictions de copie et d’impression de vos PDF.' },
+    zh: { name: "解除限制并清理权限", desc: "移除您有权编辑的 PDF 的所有者复制/打印限制。" },
+    hi: { name: "प्रतिबंध हटाएँ और PDF साफ़ करें", desc: "उन PDF से कॉपी और प्रिंट करने पर मालिक द्वारा लगाए गए प्रतिबंध हटाएँ, जिन्हें संपादित करने की आपको अनुमति है।" },
+    es: { name: "Desbloquear y quitar restricciones", desc: "Elimina las restricciones de copia e impresión del propietario en los PDF que tengas autorización para editar." }
   },
   {
     id: 'compare-pdf',
@@ -654,7 +1461,10 @@ const TOOLS = [
     accept: 'application/pdf',
     en: { name: 'Compare Two PDFs', desc: 'Inspect two PDF versions side-by-side visually and detect text differences.' },
     ar: { name: 'مقارنة ملفي PDF', desc: 'قارن نسختين من ملف PDF جنباً إلى جنب واكتشف الفروقات النصية.' },
-    fr: { name: 'Comparer deux PDF', desc: 'Comparez deux versions PDF côte à côte et détectez les écarts.' }
+    fr: { name: 'Comparer deux PDF', desc: 'Comparez deux versions PDF côte à côte et détectez les écarts.' },
+    zh: { name: "比较两个 PDF", desc: "并排直观查看两个版本的 PDF，并检测文本差异。" },
+    hi: { name: "दो PDF की तुलना करें", desc: "PDF के दो संस्करणों को साथ-साथ देखकर जाँचें और टेक्स्ट के अंतर पहचानें।" },
+    es: { name: "Comparar dos PDF", desc: "Compara visualmente dos versiones de un PDF en paralelo y detecta diferencias en el texto." }
   },
   {
     id: 'ocr-pdf',
@@ -665,7 +1475,10 @@ const TOOLS = [
     accept: 'application/pdf,image/png,image/jpeg',
     en: { name: 'OCR PDF (Arabic, English, French)', desc: 'Recognize text inside scanned PDFs and images using local AI OCR.' },
     ar: { name: 'التعرف الضوئي على النصوص OCR', desc: 'استخرج النصوص العربية والإنجليزية والفرنسية من ملفات PDF المصورة.' },
-    fr: { name: 'OCR PDF (AR / EN / FR)', desc: 'Reconnaissez le texte des PDF numérisés en arabe, anglais et français.' }
+    fr: { name: 'OCR PDF (AR / EN / FR)', desc: 'Reconnaissez le texte des PDF numérisés en arabe, anglais et français.' },
+    zh: { name: "OCR 识别 PDF（阿拉伯语、英语、法语）", desc: "使用本地 AI OCR 识别扫描版 PDF 和图片中的文本。" },
+    hi: { name: "PDF OCR (अरबी, अंग्रेज़ी, फ़्रेंच)", desc: "स्थानीय AI OCR का उपयोग करके स्कैन किए गए PDF और इमेज के भीतर का टेक्स्ट पहचानें।" },
+    es: { name: "OCR para PDF (árabe, inglés y francés)", desc: "Reconoce el texto de PDF escaneados e imágenes mediante OCR con IA local." }
   }
 ];
 
@@ -674,130 +1487,130 @@ const TOOLS = [
 // ============================================================================
 const BLOG_POSTS = [
   {
-    slug: 'how-to-merge-pdf-files-safely',
-    toolId: 'merge-pdf',
-    date: '2026-11-18',
-    readTime: '5 min',
-    en: {
-      title: 'How to Merge PDF Files Safely Without Uploading Confidential Contracts',
-      excerpt: 'Learn why browser-based PDF merging protects financial and legal records while keeping page resolution intact.',
-      body: [
-        'Combining multiple PDF reports, invoices, or signed contract appendices is one of the most frequent document tasks in modern offices. Traditionally, people searched for an online merger and uploaded sensitive files to a third-party server without knowing where those files were stored or how long they remained cached.',
-        'With client-side PDF assembly in PDFHorizon, the merging process happens inside your browser memory. When you select two or more PDF files, our engine reads their internal page trees, preserves vector fonts, hyperlinks, and embedded images at 100% original fidelity, and writes a clean unified PDF directly to your downloads folder.',
-        'For best results when merging documents from different sources, arrange the files in your desired sequence first, verify that none of the source files are corrupted, and run a quick check on page orientation using our Rotate PDF tool if a scanned page appears sideways.'
+    "slug": "how-to-merge-pdf-files-safely",
+    "toolId": "merge-pdf",
+    "date": "2026-11-18",
+    "readTime": "5 min",
+    "en": {
+      "title": "How to Merge PDF Files Safely Without Uploading Confidential Contracts",
+      "excerpt": "Learn why browser-based PDF merging protects financial and legal records while keeping page resolution intact.",
+      "body": [
+        "Combining multiple PDF reports, invoices, or signed contract appendices is one of the most frequent document tasks in modern offices. Traditionally, people searched for an online merger and uploaded sensitive files to a third-party server without knowing where those files were stored or how long they remained cached.",
+        "With client-side PDF assembly in PDFHorizon, the merging process happens inside your browser memory. When you select two or more PDF files, our engine reads their internal page trees, preserves vector fonts, hyperlinks, and embedded images at 100% original fidelity, and writes a clean unified PDF directly to your downloads folder.",
+        "For best results when merging documents from different sources, arrange the files in your desired sequence first, verify that none of the source files are corrupted, and run a quick check on page orientation using our Rotate PDF tool if a scanned page appears sideways."
       ]
     },
-    ar: {
-      title: 'كيف تدمج ملفات PDF بأمان دون رفع العقود السرية إلى الإنترنت؟',
-      excerpt: 'تعرّف على طريقة دمج الفواتير والعقود في ملف واحد داخل المتصفح مع الحفاظ الكامل على جودة النصوص والخصوصية.',
-      body: [
-        'يُعد دمج عدة ملفات PDF—مثل الفواتير الشهرية أو ملاحق العقود أو المحاضرات الدراسية—من أكثر المهام اليومية شيوعاً. المشكلة في الأدوات التقليدية أنها تطلب رفع ملفاتك إلى خوادم خارجية، مما يعرّض البيانات الحساسة لمخاطر الخصوصية.',
-        'في منصة PDFHorizon، تتم عملية الدمج بالكامل داخل ذاكرة متصفحك. عند اختيار ملفاتك، يقوم المحرك بقراءة الصفحات وترتيبها بدقتها الأصلية دون ضغط قسري أو فقدان للخطوط، ثم يولّد الملف المدمج على جهازك مباشرة خلال ثوانٍ.',
-        'للحصول على أفضل نتيجة، رتّب الملفات بالتسلسل المطلوب قبل الضغط على زر الدمج، وإذا لاحظت أن إحدى الصفحات الممسوحة ضوئياً مقلوبة، يمكنك تعديلها فوراً باستخدام أداة تدوير الصفحات.'
+    "ar": {
+      "title": "كيف تدمج ملفات PDF بأمان دون رفع العقود السرية إلى الإنترنت؟",
+      "excerpt": "تعرّف على طريقة دمج الفواتير والعقود في ملف واحد داخل المتصفح مع الحفاظ الكامل على جودة النصوص والخصوصية.",
+      "body": [
+        "يُعد دمج عدة ملفات PDF—مثل الفواتير الشهرية أو ملاحق العقود أو المحاضرات الدراسية—من أكثر المهام اليومية شيوعاً. المشكلة في الأدوات التقليدية أنها تطلب رفع ملفاتك إلى خوادم خارجية، مما يعرّض البيانات الحساسة لمخاطر الخصوصية.",
+        "في منصة PDFHorizon، تتم عملية الدمج بالكامل داخل ذاكرة متصفحك. عند اختيار ملفاتك، يقوم المحرك بقراءة الصفحات وترتيبها بدقتها الأصلية دون ضغط قسري أو فقدان للخطوط، ثم يولّد الملف المدمج على جهازك مباشرة خلال ثوانٍ.",
+        "للحصول على أفضل نتيجة، رتّب الملفات بالتسلسل المطلوب قبل الضغط على زر الدمج، وإذا لاحظت أن إحدى الصفحات الممسوحة ضوئياً مقلوبة، يمكنك تعديلها فوراً باستخدام أداة تدوير الصفحات."
       ]
     },
-    fr: {
-      title: 'Comment fusionner des fichiers PDF sans téléverser vos contrats confidentiels',
-      excerpt: 'Découvrez comment l’assemblage local dans le navigateur préserve la confidentialité et la netteté vectorielle.',
-      body: [
-        'Rassembler plusieurs factures, devis ou annexes juridiques dans un seul fichier PDF est une tâche quotidienne. Cependant, envoyer des documents sensibles sur des serveurs inconnus présente un risque inutile.',
-        'Avec PDFHorizon, la fusion s’exécute directement dans la mémoire de votre navigateur. Les polices vectorielles et images sont conservées à l’identique sans jamais transiter par un serveur externe.',
-        'Organisez simplement l’ordre de vos fichiers avant de lancer la fusion, puis téléchargez votre document unifié instantanément.'
+    "fr": {
+      "title": "Comment fusionner des fichiers PDF sans téléverser vos contrats confidentiels",
+      "excerpt": "Découvrez comment l’assemblage local dans le navigateur préserve la confidentialité et la netteté vectorielle.",
+      "body": [
+        "Rassembler plusieurs factures, devis ou annexes juridiques dans un seul fichier PDF est une tâche quotidienne. Cependant, envoyer des documents sensibles sur des serveurs inconnus présente un risque inutile.",
+        "Avec PDFHorizon, la fusion s’exécute directement dans la mémoire de votre navigateur. Les polices vectorielles et images sont conservées à l’identique sans jamais transiter par un serveur externe.",
+        "Organisez simplement l’ordre de vos fichiers avant de lancer la fusion, puis téléchargez votre document unifié instantanément."
       ]
     }
   },
   {
-    slug: 'how-to-compress-pdf-without-losing-readability',
-    toolId: 'compress-pdf',
-    date: '2026-11-22',
-    readTime: '6 min',
-    en: {
-      title: 'How to Compress Large PDF Files for Email Without Ruining Text Sharpness',
-      excerpt: 'Understand how resolution scaling and JPEG quality balance file size against crisp readability.',
-      body: [
-        'Most email providers enforce a 10 MB to 25 MB attachment limit, while government portals and job application forms often restrict uploads to 2 MB or 5 MB. Scanned PDFs easily exceed those limits because each page contains an uncompressed bitmap image.',
-        'Effective PDF compression reduces image pixel dimensions and applies smart re-encoding while keeping text legible. Using PDFHorizon’s Compress PDF slider, you can choose between High Quality (ideal for contracts and resumes), Balanced (great for reports with charts), and Maximum Compression (best for archiving large scans).',
-        'Always compare the before-and-after file size indicator shown in the tool, and inspect a page at 100% zoom to confirm small numbers and signatures remain sharp.'
+    "slug": "how-to-compress-pdf-without-losing-readability",
+    "toolId": "compress-pdf",
+    "date": "2026-11-22",
+    "readTime": "6 min",
+    "en": {
+      "title": "How to Compress Large PDF Files for Email Without Ruining Text Sharpness",
+      "excerpt": "Understand how resolution scaling and JPEG quality balance file size against crisp readability.",
+      "body": [
+        "Most email providers enforce a 10 MB to 25 MB attachment limit, while government portals and job application forms often restrict uploads to 2 MB or 5 MB. Scanned PDFs easily exceed those limits because each page contains an uncompressed bitmap image.",
+        "Effective PDF compression reduces image pixel dimensions and applies smart re-encoding while keeping text legible. Using PDFHorizon’s Compress PDF slider, you can choose between High Quality (ideal for contracts and resumes), Balanced (great for reports with charts), and Maximum Compression (best for archiving large scans).",
+        "Always compare the before-and-after file size indicator shown in the tool, and inspect a page at 100% zoom to confirm small numbers and signatures remain sharp."
       ]
     },
-    ar: {
-      title: 'كيف تصغّر حجم ملف PDF لإرساله بالبريد الإلكتروني دون تشويه النصوص؟',
-      excerpt: 'دليل عملي لاختيار نسبة الضغط المثالية لتقليص حجم الملفات الكبيرة مع بقاء الأرقام والتوقيعات واضحة.',
-      body: [
-        'تفرض معظم خدمات البريد الإلكتروني وبوابات التوظيف والمنصات الحكومية حداً أقصى لحجم المرفقات يتراوح بين 2 و 10 ميجابايت، بينما تتجاوز ملفات PDF الممسوحة ضوئياً هذا الحد بسهولة.',
-        'تتيح لك أداة ضغط PDF في PDFHorizon التحكم الدقيق في مستوى الجودة عبر شريط تمرير مرن: اختر الجودة العالية للمستندات الرسمية والسير الذاتية، أو الضغط المتوازن للتقارير المصورة، أو الضغط الأقصى للأرشفة.',
-        'بعد الضغط، تعرض لك الأداة الحجم الأصلي والحجم الجديد ونسبة التوفير بدقة قبل تحميل الملف.'
+    "ar": {
+      "title": "كيف تصغّر حجم ملف PDF لإرساله بالبريد الإلكتروني دون تشويه النصوص؟",
+      "excerpt": "دليل عملي لاختيار نسبة الضغط المثالية لتقليص حجم الملفات الكبيرة مع بقاء الأرقام والتوقيعات واضحة.",
+      "body": [
+        "تفرض معظم خدمات البريد الإلكتروني وبوابات التوظيف والمنصات الحكومية حداً أقصى لحجم المرفقات يتراوح بين 2 و 10 ميجابايت، بينما تتجاوز ملفات PDF الممسوحة ضوئياً هذا الحد بسهولة.",
+        "تتيح لك أداة ضغط PDF في PDFHorizon التحكم الدقيق في مستوى الجودة عبر شريط تمرير مرن: اختر الجودة العالية للمستندات الرسمية والسير الذاتية، أو الضغط المتوازن للتقارير المصورة، أو الضغط الأقصى للأرشفة.",
+        "بعد الضغط، تعرض لك الأداة الحجم الأصلي والحجم الجديد ونسبة التوفير بدقة قبل تحميل الملف."
       ]
     },
-    fr: {
-      title: 'Comment compresser un fichier PDF volumineux sans perdre en lisibilité',
-      excerpt: 'Trouvez le bon équilibre entre poids du fichier et netteté des textes pour vos envois par e-mail.',
-      body: [
-        'Les portails administratifs et messageries limitent souvent les pièces jointes à quelques mégaoctets. Les PDF numérisés dépassent rapidement ces seuils.',
-        'L’outil Compresser PDF de PDFHorizon vous permet d’ajuster finement le curseur de qualité afin de réduire drastiquement le poids tout en gardant les chiffres et signatures parfaitement lisibles.'
+    "fr": {
+      "title": "Comment compresser un fichier PDF volumineux sans perdre en lisibilité",
+      "excerpt": "Trouvez le bon équilibre entre poids du fichier et netteté des textes pour vos envois par e-mail.",
+      "body": [
+        "Les portails administratifs et messageries limitent souvent les pièces jointes à quelques mégaoctets. Les PDF numérisés dépassent rapidement ces seuils.",
+        "L’outil Compresser PDF de PDFHorizon vous permet d’ajuster finement le curseur de qualité afin de réduire drastiquement le poids tout en gardant les chiffres et signatures parfaitement lisibles."
       ]
     }
   },
   {
-    slug: 'true-pdf-redaction-vs-black-boxes',
-    toolId: 'redact-pdf',
-    date: '2026-11-28',
-    readTime: '5 min',
-    en: {
-      title: 'True PDF Redaction vs. Black Rectangles: How to Permanently Hide Sensitive Data',
-      excerpt: 'Drawing a black shape over text does not delete it. Learn how flattened raster redaction prevents data leaks.',
-      body: [
-        'One of the costliest mistakes in legal and HR workflows is hiding a salary figure, national ID number, or client name by placing a black rectangle on top of it in a standard PDF viewer. Anyone receiving the file can still highlight the area, copy the hidden text, or delete the black shape.',
-        'True redaction must destroy the underlying character data. PDFHorizon’s True Redact tool lets you mark sensitive regions across any page and then flattens the redacted page into a high-resolution image, permanently replacing the pixels so the original text no longer exists anywhere in the file structure.',
-        'Use True Redaction whenever sharing bank statements, medical records, or contracts externally.'
+    "slug": "true-pdf-redaction-vs-black-boxes",
+    "toolId": "redact-pdf",
+    "date": "2026-11-28",
+    "readTime": "5 min",
+    "en": {
+      "title": "True PDF Redaction vs. Black Rectangles: How to Permanently Hide Sensitive Data",
+      "excerpt": "Drawing a black shape over text does not delete it. Learn how flattened raster redaction prevents data leaks.",
+      "body": [
+        "One of the costliest mistakes in legal and HR workflows is hiding a salary figure, national ID number, or client name by placing a black rectangle on top of it in a standard PDF viewer. Anyone receiving the file can still highlight the area, copy the hidden text, or delete the black shape.",
+        "True redaction must destroy the underlying character data. PDFHorizon’s True Redact tool lets you mark sensitive regions across any page and then flattens the redacted page into a high-resolution image, permanently replacing the pixels so the original text no longer exists anywhere in the file structure.",
+        "Use True Redaction whenever sharing bank statements, medical records, or contracts externally."
       ]
     },
-    ar: {
-      title: 'الفرق بين الإخفاء الحقيقي للبيانات (Redaction) والمربع الأسود التقليدي في PDF',
-      excerpt: 'رسم مستطيل أسود فوق النص لا يحذفه! تعرّف على الطريقة الآمنة لطمس المعلومات السرية نهائياً.',
-      body: [
-        'من أخطر الأخطاء الشائعة عند مشاركة كشوف الحسابات أو العقود وضع مستطيل أسود فوق الرقم السري أو الاسم. في الواقع، يبقى النص موجوداً أسفل المستطيل ويمكن لأي شخص نسخه بسهولة!',
-        'لضمان الحماية الحقيقية، تقوم أداة الإخفاء في PDFHorizon بتحويل الصفحة التي تم طمس أجزاء منها إلى صورة مسطحة عالية الدقة، مما يدمر البيانات النصية الأصلية تماماً ويستحيل استرجاعها.',
-        'استخدم هذه الأداة دائماً قبل إرسال مستندات تحتوي على أرقام هوية أو بيانات بنكية.'
+    "ar": {
+      "title": "الفرق بين الإخفاء الحقيقي للبيانات (Redaction) والمربع الأسود التقليدي في PDF",
+      "excerpt": "رسم مستطيل أسود فوق النص لا يحذفه! تعرّف على الطريقة الآمنة لطمس المعلومات السرية نهائياً.",
+      "body": [
+        "من أخطر الأخطاء الشائعة عند مشاركة كشوف الحسابات أو العقود وضع مستطيل أسود فوق الرقم السري أو الاسم. في الواقع، يبقى النص موجوداً أسفل المستطيل ويمكن لأي شخص نسخه بسهولة!",
+        "لضمان الحماية الحقيقية، تقوم أداة الإخفاء في PDFHorizon بتحويل الصفحة التي تم طمس أجزاء منها إلى صورة مسطحة عالية الدقة، مما يدمر البيانات النصية الأصلية تماماً ويستحيل استرجاعها.",
+        "استخدم هذه الأداة دائماً قبل إرسال مستندات تحتوي على أرقام هوية أو بيانات بنكية."
       ]
     },
-    fr: {
-      title: 'Biffure PDF réelle vs rectangle noir : comment masquer définitivement des données',
-      excerpt: 'Un simple rectangle noir peut être retiré. Découvrez pourquoi l’aplatissement sécurisé protège vos données.',
-      body: [
-        'Tracer un rectangle noir par-dessus un numéro de compte ne supprime pas le texte sous-jacent : un simple copier-coller suffit à le révéler.',
-        'L’outil de biffure sécurisée de PDFHorizon aplatit les pages modifiées en images haute résolution afin que les zones masquées soient définitivement détruites.'
+    "fr": {
+      "title": "Biffure PDF réelle vs rectangle noir : comment masquer définitivement des données",
+      "excerpt": "Un simple rectangle noir peut être retiré. Découvrez pourquoi l’aplatissement sécurisé protège vos données.",
+      "body": [
+        "Tracer un rectangle noir par-dessus un numéro de compte ne supprime pas le texte sous-jacent : un simple copier-coller suffit à le révéler.",
+        "L’outil de biffure sécurisée de PDFHorizon aplatit les pages modifiées en images haute résolution afin que les zones masquées soient définitivement détruites."
       ]
     }
   },
   {
-    slug: 'ocr-arabic-english-french-scanned-pdfs',
-    toolId: 'ocr-pdf',
-    date: '2026-12-01',
-    readTime: '6 min',
-    en: {
-      title: 'Extracting Arabic, English, and French Text from Scanned PDFs with Browser OCR',
-      excerpt: 'Turn non-selectable scanned pages and smartphone photos into editable text right inside your browser.',
-      body: [
-        'When you scan a paper contract or receive a photographed receipt, the PDF contains a picture of text rather than actual characters. You cannot search for keywords or copy paragraphs into Word or email.',
-        'Optical Character Recognition (OCR) solves this by analyzing shapes and recognizing letters. PDFHorizon loads a specialized client-side OCR engine supporting Arabic, English, and French directly in your browser when you open the OCR tool.',
-        'For highest accuracy, choose the exact language of your document before starting recognition, and ensure scanned pages are upright.'
+    "slug": "ocr-arabic-english-french-scanned-pdfs",
+    "toolId": "ocr-pdf",
+    "date": "2026-12-01",
+    "readTime": "6 min",
+    "en": {
+      "title": "Extracting Arabic, English, and French Text from Scanned PDFs with Browser OCR",
+      "excerpt": "Turn non-selectable scanned pages and smartphone photos into editable text right inside your browser.",
+      "body": [
+        "When you scan a paper contract or receive a photographed receipt, the PDF contains a picture of text rather than actual characters. You cannot search for keywords or copy paragraphs into Word or email.",
+        "Optical Character Recognition (OCR) solves this by analyzing shapes and recognizing letters. PDFHorizon loads a specialized client-side OCR engine supporting Arabic, English, and French directly in your browser when you open the OCR tool.",
+        "For highest accuracy, choose the exact language of your document before starting recognition, and ensure scanned pages are upright."
       ]
     },
-    ar: {
-      title: 'استخراج النصوص العربية والإنجليزية والفرنسية من ملفات PDF المصورة بتقنية OCR',
-      excerpt: 'حوّل المستندات الممسوحة ضوئياً وصور الكتب والفواتير إلى نصوص قابلة للنسخ والتعديل داخل متصفحك.',
-      body: [
-        'عند تصوير مستند ورقي بالهاتف أو الماسح الضوئي، يُحفظ كصورة داخل ملف PDF، مما يمنع تحديد النص أو نسخه أو البحث بداخله.',
-        'تحل تقنية التعرف الضوئي على الحروف (OCR) هذه المشكلة عبر تحليل شكل الحروف وتحويلها إلى نص رقمي حقيقي. تدعم أداة OCR في PDFHorizon اللغات العربية والإنجليزية والفرنسية وتعمل محلياً في متصفحك دون رفع صورك.',
-        'للحصول على أعلى دقة، اختر لغة المستند بدقة قبل بدء الاستخراج وتأكد من اعتدال اتجاه الصفحة.'
+    "ar": {
+      "title": "استخراج النصوص العربية والإنجليزية والفرنسية من ملفات PDF المصورة بتقنية OCR",
+      "excerpt": "حوّل المستندات الممسوحة ضوئياً وصور الكتب والفواتير إلى نصوص قابلة للنسخ والتعديل داخل متصفحك.",
+      "body": [
+        "عند تصوير مستند ورقي بالهاتف أو الماسح الضوئي، يُحفظ كصورة داخل ملف PDF، مما يمنع تحديد النص أو نسخه أو البحث بداخله.",
+        "تحل تقنية التعرف الضوئي على الحروف (OCR) هذه المشكلة عبر تحليل شكل الحروف وتحويلها إلى نص رقمي حقيقي. تدعم أداة OCR في PDFHorizon اللغات العربية والإنجليزية والفرنسية وتعمل محلياً في متصفحك دون رفع صورك.",
+        "للحصول على أعلى دقة، اختر لغة المستند بدقة قبل بدء الاستخراج وتأكد من اعتدال اتجاه الصفحة."
       ]
     },
-    fr: {
-      title: 'Extraire du texte arabe, anglais et français depuis un PDF numérisé grâce à l’OCR',
-      excerpt: 'Transformez vos scans et photos de documents en texte sélectionnable directement dans le navigateur.',
-      body: [
-        'Un document numérisé n’est qu’une image encapsulée dans un PDF. Grâce au moteur OCR local de PDFHorizon, vous pouvez reconnaître les caractères en français, anglais ou arabe sans envoyer vos scans en ligne.'
+    "fr": {
+      "title": "Extraire du texte arabe, anglais et français depuis un PDF numérisé grâce à l’OCR",
+      "excerpt": "Transformez vos scans et photos de documents en texte sélectionnable directement dans le navigateur.",
+      "body": [
+        "Un document numérisé n’est qu’une image encapsulée dans un PDF. Grâce au moteur OCR local de PDFHorizon, vous pouvez reconnaître les caractères en français, anglais ou arabe sans envoyer vos scans en ligne."
       ]
     }
   }
@@ -857,7 +1670,7 @@ export default function App() {
   const { lang, subPath } = useMemo(() => {
     const clean = route.replace(/\/+$/, '') || '/en';
     const parts = clean.split('/').filter(Boolean);
-    const l = ['en', 'ar', 'fr'].includes(parts[0]) ? parts[0] : 'en';
+    const l = ['en', 'es', 'fr', 'ar', 'hi', 'zh'].includes(parts[0]) ? parts[0] : 'en';
     const sub = '/' + parts.slice(1).join('/');
     return { lang: l, subPath: sub === '/' ? '' : sub };
   }, [route]);
@@ -965,7 +1778,7 @@ export default function App() {
     canonical.setAttribute('data-seo-dynamic', 'true');
     document.head.appendChild(canonical);
 
-    ['en', 'ar', 'fr'].forEach((l) => {
+    ['en', 'es', 'fr', 'ar', 'hi', 'zh'].forEach((l) => {
       const alt = document.createElement('link');
       alt.rel = 'alternate';
       alt.hreflang = l;
@@ -1209,7 +2022,7 @@ export default function App() {
             </div>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">{t.footer.tagline}</p>
             <div className="flex flex-wrap gap-2 pt-2">
-              {['en', 'ar', 'fr'].map((l) => (
+              {['en', 'es', 'fr', 'ar', 'hi', 'zh'].map((l) => (
                 <button
                   key={l}
                   onClick={() => switchLanguage(l)}
@@ -1860,9 +2673,6 @@ function ToolPage({ toolId, t, lang, navigate, consent }) {
           const tc = await page.getTextContent();
           fullText += `--- Page ${i} ---\n` + tc.items.map((it) => it.str).join(' ') + '\n\n';
         }
-
-
-        
         setOcrOutput(fullText);
         triggerDownload(new Blob([fullText], { type: 'text/plain;charset=utf-8' }), 'PDFHorizon-Extracted-Text.txt');
       }

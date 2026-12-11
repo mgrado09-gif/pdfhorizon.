@@ -1,0 +1,194 @@
+{
+  "dir": "ltr",
+  "langName": "English",
+  "nav": {
+    "tools": "All Tools",
+    "blog": "Blog",
+    "about": "About",
+    "faq": "FAQ",
+    "contact": "Contact"
+  },
+  "hero": {
+    "badge": "100% Browser-Based & Private",
+    "title": "Every PDF Tool You Need, Right in Your Browser",
+    "subtitle": "Merge, split, compress, edit, sign, redact, and OCR documents instantly. Your files never leave your device—zero uploads, zero waiting, completely free.",
+    "searchPlaceholder": "Search PDF tools (e.g., merge, compress, OCR, redact)...",
+    "ctaPrimary": "Explore All 17 Tools",
+    "ctaSecondary": "How It Works"
+  },
+  "categories": {
+    "all": "All Tools",
+    "organize": "Organize",
+    "optimize": "Optimize",
+    "convert": "Convert & Extract",
+    "edit": "Edit & Sign",
+    "security": "Security & OCR"
+  },
+  "why": {
+    "title": "Why Professionals Choose PDFHorizon",
+    "subtitle": "Built on modern WebAssembly and HTML5 canvas engines so your sensitive documents stay under your complete control.",
+    "items": [
+      {
+        "title": "Zero Server Uploads",
+        "desc": "All PDF processing runs locally inside your browser memory. Confidential contracts never touch external servers."
+      },
+      {
+        "title": "Completely Free & Unlimited",
+        "desc": "No hidden paywalls, no artificial file size traps, and no watermarks stamped onto your finished documents."
+      },
+      {
+        "title": "No Account Required",
+        "desc": "Open any tool and start working immediately without creating passwords or handing over your email address."
+      }
+    ]
+  },
+  "how": {
+    "title": "How PDFHorizon Works",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Select Your Tool",
+        "desc": "Choose from 17 specialized PDF utilities organized by workflow."
+      },
+      {
+        "step": "02",
+        "title": "Drop Your PDF Files",
+        "desc": "Load files directly from your device into local browser memory."
+      },
+      {
+        "step": "03",
+        "title": "Download Instantly",
+        "desc": "Apply edits, compression, or OCR and save the result in seconds."
+      }
+    ]
+  },
+  "faqSection": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "q": "Are my PDF files uploaded to your servers?",
+        "a": "No. PDFHorizon processes every file directly inside your web browser using client-side JavaScript and WebAssembly. Your files never leave your device."
+      },
+      {
+        "q": "Is PDFHorizon really free to use?",
+        "a": "Yes, all 17 tools are completely free without registration. The platform is supported by non-intrusive, consent-based advertising."
+      },
+      {
+        "q": "Does the PDF Editor support Arabic, French, and English text?",
+        "a": "Yes. Our editor renders crisp Unicode text with full right-to-left Arabic shaping as well as Latin accents."
+      },
+      {
+        "q": "How does True Redaction work?",
+        "a": "Unlike simple black boxes that can be deleted, our Redact tool flattens redacted pages into high-resolution rasterized images so underlying text is permanently destroyed."
+      }
+    ]
+  },
+  "blogSection": {
+    "title": "Latest Practical PDF Guides",
+    "readMore": "Read Full Guide",
+    "viewAll": "View All Articles"
+  },
+  "toolWorkspace": {
+    "dropTitle": "Select or drop your PDF file(s) here",
+    "dropSub": "Processed 100% locally on your device — no server upload",
+    "selectBtn": "Choose Files",
+    "addMore": "Add More Files",
+    "processBtn": "Process & Download",
+    "processing": "Processing locally in your browser...",
+    "done": "Completed! Your file is ready.",
+    "downloadAgain": "Download Result",
+    "reset": "Start Over",
+    "relatedTools": "Related PDF Tools",
+    "relatedArticles": "Helpful Guides"
+  },
+  "pages": {
+    "about": {
+      "title": "About PDFHorizon",
+      "p1": "PDFHorizon was created with a simple conviction: working with everyday PDF documents should not require surrendering your private files to unknown cloud servers or paying expensive recurring subscriptions.",
+      "p2": "By leveraging modern browser capabilities—including client-side PDF rendering, vector manipulation, and local optical character recognition—PDFHorizon brings desktop-grade document tools to any phone, tablet, or computer.",
+      "p3": "Whether you are merging invoices, redacting sensitive legal clauses, extracting text from scanned Arabic or French receipts, or compressing reports for email, your data remains exclusively yours."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "subtitle": "Have a question, bug report, or partnership inquiry? Send us a message directly.",
+      "name": "Your Name",
+      "email": "Your Email",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send Message",
+      "sent": "Thank you! Your message has been saved and recorded.",
+      "directEmail": "Or email us directly at:"
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "updated": "Last Updated: December 2026",
+      "sections": [
+        {
+          "h": "1. Local File Processing",
+          "p": "PDFHorizon does not upload, store, or transmit your PDF or image files to any remote server. All file parsing, editing, compression, and OCR take place locally within your browser session."
+        },
+        {
+          "h": "2. Analytics & Advertising",
+          "p": "With your explicit consent via our cookie banner, we may use privacy-conscious analytics to understand aggregate traffic and Google AdSense to display advertisements that keep this service free. No tracking scripts load before you grant consent."
+        },
+        {
+          "h": "3. Contact Submissions",
+          "p": "When you submit our contact form, your name, email, and message are stored solely to respond to your inquiry."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "updated": "Last Updated: December 2026",
+      "sections": [
+        {
+          "h": "1. Acceptance of Terms",
+          "p": "By accessing PDFHorizon, you agree to use the tools lawfully and only on documents you own or have permission to modify."
+        },
+        {
+          "h": "2. Service Availability",
+          "p": "PDFHorizon is provided \"as is\" without warranties of any kind. Always keep backup copies of critical original documents before performing permanent operations such as redaction or compression."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "updated": "Last Updated: December 2026",
+      "sections": [
+        {
+          "h": "1. Essential Storage",
+          "p": "We use local storage to remember your theme preference (light/dark) and your cookie consent choice."
+        },
+        {
+          "h": "2. Advertising & Analytics Cookies",
+          "p": "Google AdSense and analytics tags operate under Google Consent Mode v2 and remain disabled by default until you explicitly accept them. You can change or revoke your consent at any time from the footer."
+        }
+      ]
+    },
+    "notFound": {
+      "code": "404",
+      "title": "Page Not Found",
+      "desc": "The page or tool link you followed may have moved. Choose a language or jump straight to our PDF tools below.",
+      "backHome": "Back to Homepage"
+    }
+  },
+  "consent": {
+    "title": "Your Privacy & Cookie Choices",
+    "desc": "We never upload your PDF files. We use cookies only with your permission for analytics and AdSense ads to keep PDFHorizon free.",
+    "acceptAll": "Accept All",
+    "rejectAll": "Reject Non-Essential",
+    "customize": "Customize",
+    "savePrefs": "Save Preferences",
+    "essential": "Essential (Always Active)",
+    "analytics": "Analytics & Performance",
+    "ads": "Personalized Advertising (AdSense)",
+    "manageFooter": "Cookie Settings"
+  },
+  "footer": {
+    "tagline": "Private, fast, browser-based PDF tools for everyone.",
+    "legal": "Legal & Policies",
+    "company": "Platform",
+    "adLabel": "Advertisement",
+    "rights": "All rights reserved."
+  }
+}
