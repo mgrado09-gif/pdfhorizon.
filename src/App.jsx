@@ -2146,9 +2146,10 @@ export default function App() {
 
     // Canonical & Hreflang
     document.querySelectorAll('link[data-seo-dynamic="true"]').forEach((el) => el.remove());
+    const seoSuffix = subPath ? `${subPath.replace(/\/$/, '')}/` : '/';
     const canonical = document.createElement('link');
     canonical.rel = 'canonical';
-    canonical.href = `${SITE_CONFIG.DOMAIN}/${lang}${subPath}`;
+    canonical.href = `${SITE_CONFIG.DOMAIN}/${lang}${seoSuffix}`;
     canonical.setAttribute('data-seo-dynamic', 'true');
     document.head.appendChild(canonical);
 
@@ -2156,14 +2157,14 @@ export default function App() {
       const alt = document.createElement('link');
       alt.rel = 'alternate';
       alt.hreflang = l;
-      alt.href = `${SITE_CONFIG.DOMAIN}/${l}${subPath}`;
+      alt.href = `${SITE_CONFIG.DOMAIN}/${l}${seoSuffix}`;
       alt.setAttribute('data-seo-dynamic', 'true');
       document.head.appendChild(alt);
     });
     const xdef = document.createElement('link');
     xdef.rel = 'alternate';
     xdef.hreflang = 'x-default';
-    xdef.href = `${SITE_CONFIG.DOMAIN}/en${subPath}`;
+    xdef.href = `${SITE_CONFIG.DOMAIN}/en${seoSuffix}`;
     xdef.setAttribute('data-seo-dynamic', 'true');
     document.head.appendChild(xdef);
   }, [lang, subPath, t]);
