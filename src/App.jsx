@@ -203,51 +203,107 @@ const UI = {
         "directEmail": "Or email us directly at:"
       },
       "privacy": {
-        "title": "Privacy Policy",
-        "updated": "Last Updated: December 2026",
-        "sections": [
-          {
-            "h": "1. Local File Processing",
-            "p": "PDFHorizon does not upload, store, or transmit your PDF or image files to any remote server. All file parsing, editing, compression, and OCR take place locally within your browser session."
-          },
-          {
-            "h": "2. Analytics & Advertising",
-            "p": "With your explicit consent via our cookie banner, we may use privacy-conscious analytics to understand aggregate traffic and Google AdSense to display advertisements that keep this service free. No tracking scripts load before you grant consent."
-          },
-          {
-            "h": "3. Contact Submissions",
-            "p": "When you submit our contact form, your name, email, and message are stored solely to respond to your inquiry."
-          }
-        ]
-      },
+  "title": "Privacy Policy",
+  "updated": "Last updated: December 2026",
+  "sections": [
+    {
+      "h": "1. Controller and contact details",
+      "p": "The data controller for PDFHorizon is ABDENBI EL MOUATAMID, 33820 Grado, Asturias, Spain. Contact: mgrado09@gmail.com. Phone: 643908956."
+    },
+    {
+      "h": "2. PDF and image processing",
+      "p": "PDFHorizon processes uploaded PDF, image and signature files in your browser using client-side code. The application does not send these files to a PDFHorizon server. Files and generated results remain in your browser memory or on your device until you close the page, clear site data, or download and manage the result yourself. Some tools use locally served libraries and browser APIs. OCR requires browser workers and locally served assets. You remain responsible for keeping backups of important originals."
+    },
+    {
+      "h": "3. Contact form and local storage",
+      "p": "The contact form currently saves the name, email, subject and message in your browser local storage under pdfh_messages. It does not transmit the form to a PDFHorizon server. The data remains until you remove it by clearing the site data or the application removes it. You may also contact us directly by email. We use information you send by email to answer your request."
+    },
+    {
+      "h": "4. Analytics and advertising",
+      "p": "No analytics provider is configured in the current application. If analytics is enabled later, this policy and the consent settings will be updated before it is used. Google AdSense is prepared but ad units and the Google Privacy & Messaging configuration still require account-side setup. When enabled, Google and its partners may process identifiers, IP address and information from cookies, web beacons or similar technologies to serve and measure ads, subject to the applicable consent choices and Google policies."
+    },
+    {
+      "h": "5. Legal bases, recipients and transfers",
+      "p": "Local PDF processing is performed at your request in your browser. Contact information is used to respond to you. Consent is requested for optional analytics and advertising where required. Google and other providers may receive information when their services are enabled; their own privacy notices and international transfer safeguards apply. No PDF file is sent to them by the PDF processing tools."
+    },
+    {
+      "h": "6. Retention and security",
+      "p": "PDFHorizon does not operate a server-side PDF storage service. Contact-form entries saved in your browser have no server retention period and remain under your browser storage settings. Email correspondence is kept only for handling the request and any related legal obligations. Use a current browser and do not process files you are not authorised to handle."
+    },
+    {
+      "h": "7. Your rights",
+      "p": "You may request information about, access to, correction, deletion, restriction or portability of personal data, and you may object where the law allows. You may withdraw consent at any time without affecting earlier processing. Send requests to mgrado09@gmail.com. You may complain to the Spanish Data Protection Agency (AEPD) at aepd.es."
+    },
+    {
+      "h": "8. Changes",
+      "p": "We may update this policy when the service, providers or legal requirements change. The date above identifies the current version."
+    }
+  ]
+},
       "terms": {
-        "title": "Terms of Use",
-        "updated": "Last Updated: December 2026",
-        "sections": [
-          {
-            "h": "1. Acceptance of Terms",
-            "p": "By accessing PDFHorizon, you agree to use the tools lawfully and only on documents you own or have permission to modify."
-          },
-          {
-            "h": "2. Service Availability",
-            "p": "PDFHorizon is provided \"as is\" without warranties of any kind. Always keep backup copies of critical original documents before performing permanent operations such as redaction or compression."
-          }
-        ]
-      },
+  "title": "Terms of Use",
+  "updated": "Last updated: December 2026",
+  "sections": [
+    {
+      "h": "1. Provider and acceptance",
+      "p": "PDFHorizon is operated by ABDENBI EL MOUATAMID, 33820 Grado, Asturias, Spain. Contact: mgrado09@gmail.com; phone: 643908956. By using the website, you accept these terms. If you do not accept them, do not use the service."
+    },
+    {
+      "h": "2. Permitted use and document rights",
+      "p": "Use PDFHorizon only for lawful purposes and only with documents you own or are authorised to modify. You must not use it to infringe copyright, privacy, confidentiality or other rights, or to process unlawful content."
+    },
+    {
+      "h": "3. Local processing and user responsibility",
+      "p": "The tools run in your browser and are designed not to send your PDF, image or signature files to a PDFHorizon server. You control the files selected and the downloaded results. Check every result and keep an original backup before compression, redaction, signing or another operation that may be difficult to reverse."
+    },
+    {
+      "h": "4. Results and availability",
+      "p": "Browser, file, font and document differences can affect results. The service is provided as available and may change, be interrupted or contain errors. PDFHorizon does not promise that every file or operation will be supported or that the service will be uninterrupted."
+    },
+    {
+      "h": "5. Third-party services",
+      "p": "The site may use browser libraries and, after the required configuration and consent, Google Privacy & Messaging and Google AdSense. Third-party services have their own terms and privacy policies. Their activation does not give them access to your PDF files through the PDF tools."
+    },
+    {
+      "h": "6. Intellectual property",
+      "p": "The PDFHorizon name, interface, code and original content are protected by applicable law. You keep your rights in documents you provide. You must have the rights needed for any material you process or upload."
+    },
+    {
+      "h": "7. Changes and governing law",
+      "p": "We may update these terms when the service changes. The laws applicable in Spain govern these terms, subject to mandatory consumer protections. Questions can be sent to mgrado09@gmail.com."
+    }
+  ]
+},
       "cookies": {
-        "title": "Cookie Policy",
-        "updated": "Last Updated: December 2026",
-        "sections": [
-          {
-            "h": "1. Essential Storage",
-            "p": "We use local storage to remember your theme preference (light/dark) and your cookie consent choice."
-          },
-          {
-            "h": "2. Advertising & Analytics Cookies",
-            "p": "Google AdSense and analytics tags operate under Google Consent Mode v2 and remain disabled by default until you explicitly accept them. You can change or revoke your consent at any time from the footer."
-          }
-        ]
-      },
+  "title": "Cookie Policy",
+  "updated": "Last updated: December 2026",
+  "sections": [
+    {
+      "h": "1. What this policy covers",
+      "p": "This policy explains cookies and similar technologies used by PDFHorizon. The application currently uses browser local storage for settings; local storage is not a cookie, but it is a similar device-storage technology."
+    },
+    {
+      "h": "2. Essential local storage",
+      "p": "PDFHorizon stores the selected theme in pdfh_theme and the consent choice in pdfh_consent. If the custom consent form saves a contact message, it uses pdfh_messages. These values are stored in your browser and are not sent to a PDFHorizon server by the current application. You can remove them through your browser site-data controls."
+    },
+    {
+      "h": "3. Google AdSense and CMP",
+      "p": "Google AdSense and Google Privacy & Messaging are prepared but are not fully configured by this code alone. Once enabled, Google or its partners may place or read cookies and may use web beacons, IP addresses or other identifiers for advertising, measurement, fraud prevention and frequency control. In the EEA, UK and Switzerland, personalized advertising requires a Google-certified CMP integrated with the IAB TCF and the applicable user choices."
+    },
+    {
+      "h": "4. Consent and withdrawal",
+      "p": "Optional advertising and analytics must not be treated as accepted merely because you visit the site. Use the cookie settings control in the footer to review or change choices made through the custom dialog. If Google Privacy & Messaging is enabled, use its controls as well. You can also remove third-party cookies through your browser, although this may not withdraw consent recorded by a provider."
+    },
+    {
+      "h": "5. Providers and further information",
+      "p": "Google may process information under its own policies. Read Google’s privacy information and advertising settings at policies.google.com/privacy/partners and google.com/settings/ads. The AEPD recommends clear information, an easy withdrawal method and periodic consent renewal."
+    },
+    {
+      "h": "6. Updates",
+      "p": "We will update this policy if the purposes, storage technologies or third-party providers change. The date above identifies the current version."
+    }
+  ]
+},
       "notFound": {
         "code": "404",
         "title": "Page Not Found",
@@ -397,51 +453,107 @@ const UI = {
         "directEmail": "أو راسلنا مباشرة عبر البريد الإلكتروني:"
       },
       "privacy": {
-        "title": "سياسة الخصوصية",
-        "updated": "آخر تحديث: ديسمبر 2026",
-        "sections": [
-          {
-            "h": "1. المعالجة المحلية للملفات",
-            "p": "لا يقوم موقع PDFHorizon برفع أو تخزين أو نقل ملفات PDF أو الصور الخاصة بك إلى أي خادم خارجي. تتم جميع العمليات محلياً داخل متصفحك."
-          },
-          {
-            "h": "2. الإحصاءات والإعلانات",
-            "p": "بعد موافقتك الصريحة عبر نافذة الكوكيز فقط، قد نستخدم أدوات إحصاءات عامة لفهم الزيارات وخدمة Google AdSense لعرض إعلانات تدعم مجانية الموقع. لا يتم تحميل أي وسم تتبع قبل موافقتك."
-          },
-          {
-            "h": "3. رسائل نموذج التواصل",
-            "p": "عند إرسال رسالة عبر صفحة اتصل بنا، تُحفظ بياناتك فقط لغرض الرد على استفسارك."
-          }
-        ]
-      },
+  "title": "سياسة الخصوصية",
+  "updated": "آخر تحديث: ديسمبر 2026",
+  "sections": [
+    {
+      "h": "1. المسؤول وبيانات الاتصال",
+      "p": "المسؤول عن معالجة البيانات في PDFHorizon هو ABDENBI EL MOUATAMID، العنوان: 33820 Grado, Asturias, Spain. البريد: mgrado09@gmail.com. الهاتف: 643908956."
+    },
+    {
+      "h": "2. معالجة ملفات PDF والصور",
+      "p": "يعالج PDFHorizon ملفات PDF والصور والتوقيعات داخل متصفحك باستخدام كود يعمل على جهاز العميل. لا ترسل المنصة هذه الملفات إلى خادم تابع لـ PDFHorizon. تبقى الملفات والنتائج في ذاكرة المتصفح أو على جهازك حتى تغلق الصفحة أو تمسح بيانات الموقع أو تنزّل النتيجة وتديرها بنفسك. تستخدم بعض الأدوات مكتبات محلية وواجهات المتصفح. يحتاج OCR إلى عمال وموارد محلية. احتفظ بنسخ احتياطية من الملفات الأصلية المهمة."
+    },
+    {
+      "h": "3. نموذج التواصل والتخزين المحلي",
+      "p": "يحفظ نموذج التواصل حالياً الاسم والبريد والموضوع والرسالة في التخزين المحلي للمتصفح تحت المفتاح pdfh_messages. لا يرسل النموذج البيانات إلى خادم PDFHorizon. تبقى البيانات حتى تمسح بيانات الموقع أو تحذفها المنصة. يمكنك أيضاً مراسلتنا بالبريد الإلكتروني، وتستخدم المعلومات المرسلة للرد على طلبك."
+    },
+    {
+      "h": "4. التحليلات والإعلانات",
+      "p": "لا يوجد حالياً مزود تحليلات مفعّل في التطبيق. إذا فُعّلت التحليلات لاحقاً، ستُحدّث هذه السياسة وإعدادات الموافقة قبل استخدامها. أُعدّ Google AdSense تقنياً، لكن إعداد الوحدات الإعلانية وGoogle Privacy & Messaging ما زال يحتاج إلى إعداد في الحساب. عند التفعيل، قد تعالج Google وشركاؤها المعرّفات وعنوان IP ومعلومات من ملفات الارتباط أو إشارات الويب أو تقنيات مشابهة وفق اختيارات الموافقة وسياسات Google."
+    },
+    {
+      "h": "5. الأساس القانوني والجهات المستلمة والنقل",
+      "p": "تتم معالجة ملفات PDF محلياً في متصفحك بناءً على طلبك. تُستخدم بيانات التواصل للرد عليك. تُطلب الموافقة على التحليلات والإعلانات الاختيارية عندما يفرض القانون ذلك. قد تستلم Google ومزودون آخرون معلومات عند تفعيل خدماتهم، وتطبق سياساتهم وضماناتهم الخاصة بالنقل الدولي. لا ترسل أدوات PDF ملفاتك إليهم."
+    },
+    {
+      "h": "6. الاحتفاظ والأمان",
+      "p": "لا تقدم PDFHorizon خدمة تخزين ملفات PDF على خوادمها. لا توجد مدة احتفاظ بالرسائل المحفوظة في متصفحك على خوادمنا، ويعتمد بقاؤها على إعدادات المتصفح. تُحفظ مراسلات البريد فقط للرد على الطلب والالتزامات القانونية المرتبطة به."
+    },
+    {
+      "h": "7. حقوقك",
+      "p": "يمكنك طلب المعلومات أو الوصول أو التصحيح أو الحذف أو تقييد المعالجة أو نقل البيانات، ويمكنك الاعتراض حيث يسمح القانون. يمكنك سحب موافقتك في أي وقت دون التأثير في المعالجة السابقة. أرسل الطلبات إلى mgrado09@gmail.com. ويمكنك تقديم شكوى إلى وكالة حماية البيانات الإسبانية AEPD عبر aepd.es."
+    },
+    {
+      "h": "8. التحديثات",
+      "p": "سنحدّث هذه السياسة عند تغير الخدمة أو المزودين أو المتطلبات القانونية. يحدد التاريخ أعلاه النسخة الحالية."
+    }
+  ]
+},
       "terms": {
-        "title": "شروط الاستخدام",
-        "updated": "آخر تحديث: ديسمبر 2026",
-        "sections": [
-          {
-            "h": "1. قبول الشروط",
-            "p": "باستخدامك لموقع PDFHorizon، فإنك توافق على استخدام الأدوات بشكل قانوني وعلى المستندات التي تملك حق تعديلها فقط."
-          },
-          {
-            "h": "2. إخلاء المسؤولية",
-            "p": "تُقدّم الأدوات كما هي. يُنصح دائماً بالاحتفاظ بنسخة احتياطية من مستنداتك الأصلية قبل إجراء تعديلات نهائية مثل الإخفاء أو الضغط."
-          }
-        ]
-      },
+  "title": "شروط الاستخدام",
+  "updated": "آخر تحديث: ديسمبر 2026",
+  "sections": [
+    {
+      "h": "1. المشغّل وقبول الشروط",
+      "p": "يدير PDFHorizon السيد ABDENBI EL MOUATAMID، العنوان: 33820 Grado, Asturias, Spain. البريد: mgrado09@gmail.com؛ الهاتف: 643908956. يعني استخدام الموقع قبول هذه الشروط."
+    },
+    {
+      "h": "2. الاستخدام المسموح وحقوق المستندات",
+      "p": "استخدم PDFHorizon لأغراض قانونية فقط وعلى المستندات التي تملكها أو تملك إذناً بتعديلها. لا تستخدم الخدمة لانتهاك حقوق الطبع أو الخصوصية أو السرية أو أي حقوق أخرى، ولا لمعالجة محتوى غير قانوني."
+    },
+    {
+      "h": "3. المعالجة المحلية ومسؤولية المستخدم",
+      "p": "تعمل الأدوات داخل متصفحك ومصممة بحيث لا ترسل ملفات PDF أو الصور أو التوقيعات إلى خادم PDFHorizon. أنت مسؤول عن الملفات التي تختارها والنتائج التي تنزّلها. راجع كل نتيجة واحتفظ بنسخة أصلية قبل الضغط أو الإخفاء أو التوقيع أو أي عملية يصعب عكسها."
+    },
+    {
+      "h": "4. النتائج والتوافر",
+      "p": "قد يؤثر المتصفح والملف والخطوط والمستند في النتيجة. تقدم الخدمة حسب التوافر وقد تتغير أو تنقطع أو تتضمن أخطاء. لا نضمن دعم كل ملف أو عملية أو استمرار الخدمة دون انقطاع."
+    },
+    {
+      "h": "5. خدمات الجهات الخارجية",
+      "p": "قد يستخدم الموقع مكتبات المتصفح، وبعد الإعداد والموافقة اللازمين، Google Privacy & Messaging وGoogle AdSense. لهذه الخدمات شروط وسياسات خصوصية مستقلة. لا يمنح تفعيلها حق الوصول إلى ملفات PDF عبر أدوات المعالجة."
+    },
+    {
+      "h": "6. الملكية الفكرية",
+      "p": "اسم PDFHorizon وواجهته وكوده ومحتواه الأصلي محمية بالقانون. تبقى حقوقك في المستندات التي تقدمها لك، ويجب أن تملك الحقوق اللازمة لمعالجة أي مادة."
+    },
+    {
+      "h": "7. التغييرات والقانون المطبق",
+      "p": "قد نحدّث هذه الشروط عند تغير الخدمة. يطبق القانون الإسباني مع مراعاة قواعد حماية المستهلك الإلزامية. ترسل الأسئلة إلى mgrado09@gmail.com."
+    }
+  ]
+},
       "cookies": {
-        "title": "سياسة ملفات تعريف الارتباط (الكوكيز)",
-        "updated": "آخر تحديث: ديسمبر 2026",
-        "sections": [
-          {
-            "h": "1. التخزين الأساسي",
-            "p": "نستخدم التخزين المحلي لحفظ تفضيلك للوضع الفاتح أو الداكن وحفظ خيار موافقتك على الكوكيز."
-          },
-          {
-            "h": "2. كوكيز الإعلانات والتحليلات",
-            "p": "تعمل وسوم Google AdSense والتحليلات وفق وضع الموافقة (Consent Mode v2) وتكون معطّلة افتراضياً حتى تمنح موافقتك الصريحة. يمكنك تعديل خيارك في أي وقت من أسفل الصفحة."
-          }
-        ]
-      },
+  "title": "سياسة ملفات تعريف الارتباط",
+  "updated": "آخر تحديث: ديسمبر 2026",
+  "sections": [
+    {
+      "h": "1. نطاق السياسة",
+      "p": "تشرح هذه السياسة ملفات تعريف الارتباط والتقنيات المشابهة التي يستخدمها PDFHorizon. يستخدم التطبيق حالياً التخزين المحلي للمتصفح لحفظ الإعدادات. التخزين المحلي ليس ملف ارتباط، لكنه تقنية مشابهة لتخزين البيانات على الجهاز."
+    },
+    {
+      "h": "2. التخزين المحلي الأساسي",
+      "p": "يحفظ PDFHorizon المظهر في pdfh_theme واختيار الموافقة في pdfh_consent. وعند حفظ رسالة التواصل يستخدم pdfh_messages. تبقى هذه القيم في متصفحك ولا يرسلها التطبيق الحالي إلى خادم PDFHorizon. يمكنك حذفها من إعدادات بيانات الموقع في المتصفح."
+    },
+    {
+      "h": "3. Google AdSense وCMP",
+      "p": "تم إعداد Google AdSense وGoogle Privacy & Messaging للتكامل، لكن تفعيلهما الكامل يحتاج إلى إعداد إضافي. عند التفعيل، قد تضع Google أو شركاؤها ملفات ارتباط أو يقرؤونها ويستخدمون إشارات الويب أو عناوين IP أو معرّفات أخرى للإعلانات والقياس ومنع الاحتيال وتحديد التكرار. تتطلب الإعلانات المخصصة في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا CMP معتمداً من Google ومتكاملاً مع IAB TCF."
+    },
+    {
+      "h": "4. الموافقة وسحبها",
+      "p": "لا تعتبر الإعلانات والتحليلات الاختيارية مقبولة لمجرد زيارة الموقع. استخدم إعدادات ملفات الارتباط في تذييل الصفحة، واستخدم أدوات Google Privacy & Messaging إذا فُعّلت. قد لا يؤدي حذف ملفات ارتباط الجهات الخارجية من المتصفح إلى سحب الموافقة المسجلة لدى المزود."
+    },
+    {
+      "h": "5. المزودون ومعلومات إضافية",
+      "p": "قد تعالج Google المعلومات وفق سياساتها الخاصة. راجع policies.google.com/privacy/partners وgoogle.com/settings/ads. توصي AEPD بمعلومات واضحة وطريقة سهلة لسحب الموافقة وتجديدها دورياً."
+    },
+    {
+      "h": "6. التحديثات",
+      "p": "سنحدّث هذه السياسة عند تغير الأغراض أو تقنيات التخزين أو مزودي الخدمات الخارجيين."
+    }
+  ]
+},
       "notFound": {
         "code": "404",
         "title": "الصفحة غير موجودة",
@@ -591,51 +703,107 @@ const UI = {
         "directEmail": "Ou écrivez-nous directement à :"
       },
       "privacy": {
-        "title": "Politique de confidentialité",
-        "updated": "Dernière mise à jour : Décembre 2026",
-        "sections": [
-          {
-            "h": "1. Traitement local des fichiers",
-            "p": "PDFHorizon ne téléverse ni ne stocke vos fichiers PDF ou images sur aucun serveur distant. Toutes les opérations s’exécutent localement dans votre navigateur."
-          },
-          {
-            "h": "2. Mesure d’audience et publicité",
-            "p": "Uniquement après votre accord explicite via notre bandeau cookies, nous pouvons utiliser des statistiques anonymisées et Google AdSense. Aucun traceur n’est chargé avant consentement."
-          },
-          {
-            "h": "3. Formulaire de contact",
-            "p": "Les informations saisies dans le formulaire de contact sont utilisées uniquement pour répondre à votre demande."
-          }
-        ]
-      },
+  "title": "Politique de confidentialité",
+  "updated": "Dernière mise à jour : décembre 2026",
+  "sections": [
+    {
+      "h": "1. Responsable et contact",
+      "p": "Le responsable de PDFHorizon est ABDENBI EL MOUATAMID, 33820 Grado, Asturias, Espagne. Contact : mgrado09@gmail.com. Téléphone : 643908956."
+    },
+    {
+      "h": "2. Traitement des PDF et des images",
+      "p": "PDFHorizon traite les fichiers PDF, les images et les signatures dans votre navigateur grâce à du code exécuté côté client. L’application n’envoie pas ces fichiers à un serveur PDFHorizon. Les fichiers et les résultats restent dans la mémoire du navigateur ou sur votre appareil jusqu’à la fermeture de la page, l’effacement des données du site ou votre téléchargement. Certaines fonctions utilisent des bibliothèques locales et les API du navigateur. L’OCR nécessite des workers et des ressources servis localement. Conservez des copies de vos originaux importants."
+    },
+    {
+      "h": "3. Formulaire de contact et stockage local",
+      "p": "Le formulaire de contact enregistre actuellement le nom, l’adresse e-mail, le sujet et le message dans le stockage local du navigateur, sous pdfh_messages. Il ne transmet pas le formulaire à un serveur PDFHorizon. Les données restent jusqu’à l’effacement des données du site ou leur suppression par l’application. Vous pouvez aussi nous écrire par e-mail."
+    },
+    {
+      "h": "4. Analyse et publicité",
+      "p": "Aucun fournisseur d’analyse n’est configuré dans l’application actuelle. En cas d’activation ultérieure, cette politique et les paramètres de consentement seront mis à jour avant son utilisation. Google AdSense est préparé, mais les emplacements publicitaires et Google Privacy & Messaging nécessitent encore une configuration du compte. Une fois activés, Google et ses partenaires peuvent traiter des identifiants, l’adresse IP et des informations issues de cookies, balises web ou technologies similaires selon votre consentement."
+    },
+    {
+      "h": "5. Bases, destinataires et transferts",
+      "p": "Le traitement local des PDF est effectué à votre demande dans le navigateur. Les données de contact servent à répondre à votre demande. Le consentement est demandé pour les analyses et la publicité facultatives lorsque la loi l’exige. Google et d’autres fournisseurs peuvent recevoir des informations lorsque leurs services sont actifs. Les outils PDF ne leur envoient pas vos fichiers."
+    },
+    {
+      "h": "6. Conservation et sécurité",
+      "p": "PDFHorizon ne fournit pas de stockage de PDF sur serveur. Les messages enregistrés dans le navigateur n’ont pas de durée de conservation sur nos serveurs et dépendent des paramètres de votre navigateur. Les échanges par e-mail sont conservés seulement pour traiter la demande et les obligations légales associées."
+    },
+    {
+      "h": "7. Vos droits",
+      "p": "Vous pouvez demander l’information, l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, et vous opposer lorsque la loi le permet. Vous pouvez retirer votre consentement à tout moment. Écrivez à mgrado09@gmail.com. Vous pouvez déposer une réclamation auprès de l’AEPD sur aepd.es."
+    },
+    {
+      "h": "8. Modifications",
+      "p": "Nous mettrons cette politique à jour si le service, les fournisseurs ou les obligations légales changent."
+    }
+  ]
+},
       "terms": {
-        "title": "Conditions d’utilisation",
-        "updated": "Dernière mise à jour : Décembre 2026",
-        "sections": [
-          {
-            "h": "1. Utilisation conforme",
-            "p": "Vous vous engagez à utiliser PDFHorizon uniquement sur des documents dont vous détenez les droits."
-          },
-          {
-            "h": "2. Limitation de responsabilité",
-            "p": "Le service est fourni tel quel. Conservez toujours une copie de sauvegarde de vos originaux avant toute opération irréversible."
-          }
-        ]
-      },
+  "title": "Conditions d’utilisation",
+  "updated": "Dernière mise à jour : décembre 2026",
+  "sections": [
+    {
+      "h": "1. Responsable et acceptation",
+      "p": "PDFHorizon est exploité par ABDENBI EL MOUATAMID, 33820 Grado, Asturias, Espagne. Contact : mgrado09@gmail.com ; téléphone : 643908956. L’utilisation du site vaut acceptation des présentes conditions."
+    },
+    {
+      "h": "2. Utilisation autorisée et droits",
+      "p": "Utilisez PDFHorizon uniquement à des fins légales et avec des documents que vous possédez ou êtes autorisé à modifier. N’utilisez pas le service pour porter atteinte au droit d’auteur, à la vie privée, à la confidentialité ou à d’autres droits."
+    },
+    {
+      "h": "3. Traitement local et responsabilité",
+      "p": "Les outils s’exécutent dans votre navigateur et sont conçus pour ne pas envoyer vos fichiers PDF, images ou signatures à un serveur PDFHorizon. Vous contrôlez les fichiers sélectionnés et les résultats téléchargés. Vérifiez chaque résultat et gardez une copie originale avant toute opération difficilement réversible."
+    },
+    {
+      "h": "4. Résultats et disponibilité",
+      "p": "Le navigateur, le fichier, les polices et le document peuvent modifier le résultat. Le service est fourni selon sa disponibilité et peut changer, être interrompu ou comporter des erreurs. PDFHorizon ne garantit pas la prise en charge de chaque fichier ou opération."
+    },
+    {
+      "h": "5. Services tiers",
+      "p": "Le site peut utiliser des bibliothèques du navigateur et, après configuration et consentement requis, Google Privacy & Messaging et Google AdSense. Ces services ont leurs propres conditions et politiques de confidentialité."
+    },
+    {
+      "h": "6. Propriété intellectuelle",
+      "p": "Le nom PDFHorizon, son interface, son code et son contenu original sont protégés par la loi. Vous conservez vos droits sur les documents fournis et devez disposer des droits nécessaires pour les traiter."
+    },
+    {
+      "h": "7. Modifications et droit applicable",
+      "p": "Nous pouvons modifier ces conditions lorsque le service évolue. Le droit espagnol s’applique, sous réserve des protections impératives des consommateurs. Contact : mgrado09@gmail.com."
+    }
+  ]
+},
       "cookies": {
-        "title": "Politique relative aux cookies",
-        "updated": "Dernière mise à jour : Décembre 2026",
-        "sections": [
-          {
-            "h": "1. Stockage essentiel",
-            "p": "Le stockage local mémorise votre thème (clair/sombre) et vos préférences de consentement."
-          },
-          {
-            "h": "2. Cookies publicitaires et analytiques",
-            "p": "Google AdSense et les balises analytiques utilisent Google Consent Mode v2 (refusé par défaut) et ne s’activent qu’après votre acceptation."
-          }
-        ]
-      },
+  "title": "Politique relative aux cookies",
+  "updated": "Dernière mise à jour : décembre 2026",
+  "sections": [
+    {
+      "h": "1. Objet",
+      "p": "Cette politique décrit les cookies et technologies similaires de PDFHorizon. L’application utilise actuellement le stockage local du navigateur pour ses réglages. Ce stockage n’est pas un cookie, mais une technologie similaire."
+    },
+    {
+      "h": "2. Stockage local essentiel",
+      "p": "PDFHorizon conserve le thème dans pdfh_theme et le choix de consentement dans pdfh_consent. Le formulaire de contact utilise pdfh_messages lorsqu’il enregistre un message. Ces valeurs restent dans votre navigateur et ne sont pas envoyées à un serveur PDFHorizon par l’application actuelle."
+    },
+    {
+      "h": "3. Google AdSense et CMP",
+      "p": "Google AdSense et Google Privacy & Messaging sont préparés, mais nécessitent encore une configuration complète. Une fois activés, Google ou ses partenaires peuvent déposer ou lire des cookies et utiliser des balises web, des adresses IP ou d’autres identifiants. Dans l’EEE, au Royaume-Uni et en Suisse, la publicité personnalisée exige un CMP certifié par Google et intégré à l’IAB TCF."
+    },
+    {
+      "h": "4. Consentement et retrait",
+      "p": "La publicité et l’analyse facultatives ne sont pas acceptées par la simple visite du site. Utilisez le réglage des cookies dans le pied de page et, si Google Privacy & Messaging est activé, ses propres contrôles. La suppression des cookies dans le navigateur ne retire pas toujours le consentement enregistré par un fournisseur."
+    },
+    {
+      "h": "5. Fournisseurs et informations",
+      "p": "Google peut traiter les informations selon ses propres politiques. Consultez policies.google.com/privacy/partners et google.com/settings/ads. L’AEPD recommande une information claire, un retrait simple et un renouvellement périodique du consentement."
+    },
+    {
+      "h": "6. Mises à jour",
+      "p": "Nous mettrons cette politique à jour si les finalités, les technologies ou les fournisseurs changent."
+    }
+  ]
+},
       "notFound": {
         "code": "404",
         "title": "Page introuvable",
@@ -785,51 +953,107 @@ const UI = {
         "directEmail": "O escríbenos directamente a:"
       },
       "privacy": {
-        "title": "Política de privacidad",
-        "updated": "Última actualización: diciembre de 2026",
-        "sections": [
-          {
-            "h": "1. Procesamiento local de archivos",
-            "p": "PDFHorizon no carga, almacena ni transmite tus archivos PDF o de imagen a ningún servidor remoto. El análisis, la edición, la compresión y el OCR de archivos se realizan localmente durante tu sesión del navegador."
-          },
-          {
-            "h": "2. Analítica y publicidad",
-            "p": "Con tu consentimiento explícito mediante nuestro aviso de cookies, podemos usar herramientas de analítica respetuosas con la privacidad para comprender el tráfico agregado y Google AdSense para mostrar anuncios que permiten ofrecer este servicio gratis. No se carga ningún script de seguimiento antes de que otorgues tu consentimiento."
-          },
-          {
-            "h": "3. Envíos mediante el formulario de contacto",
-            "p": "Cuando envías nuestro formulario de contacto, tu nombre, correo electrónico y mensaje se almacenan únicamente para responder a tu consulta."
-          }
-        ]
-      },
+  "title": "Política de privacidad",
+  "updated": "Última actualización: diciembre de 2026",
+  "sections": [
+    {
+      "h": "1. Responsable y contacto",
+      "p": "El responsable del tratamiento de PDFHorizon es ABDENBI EL MOUATAMID, con domicilio en 33820 Grado, Asturias, España. Contacto: mgrado09@gmail.com. Teléfono: 643908956."
+    },
+    {
+      "h": "2. Procesamiento de PDF e imágenes",
+      "p": "PDFHorizon procesa los archivos PDF, imágenes y firmas en tu navegador mediante código del lado del cliente. La aplicación no envía estos archivos a un servidor de PDFHorizon. Los archivos y resultados permanecen en la memoria del navegador o en tu dispositivo hasta que cierres la página, borres los datos del sitio o descargues y gestiones el resultado. Algunas funciones usan bibliotecas locales y APIs del navegador. El OCR necesita workers y recursos servidos localmente. Debes conservar copias de seguridad de los originales importantes."
+    },
+    {
+      "h": "3. Formulario de contacto y almacenamiento local",
+      "p": "El formulario de contacto guarda actualmente el nombre, correo, asunto y mensaje en el almacenamiento local del navegador, bajo pdfh_messages. No transmite el formulario a un servidor de PDFHorizon. Los datos permanecen hasta que borres los datos del sitio o la aplicación los elimine. También puedes escribirnos por correo electrónico. Usaremos la información enviada por correo para responderte."
+    },
+    {
+      "h": "4. Analítica y publicidad",
+      "p": "La aplicación actual no tiene configurado ningún proveedor de analítica. Si se activa en el futuro, se actualizarán esta política y la configuración del consentimiento antes de usarlo. Google AdSense está preparado, pero los bloques publicitarios y Google Privacy & Messaging aún requieren configuración en la cuenta. Cuando se active, Google y sus socios pueden tratar identificadores, dirección IP e información de cookies, balizas web o tecnologías similares para mostrar y medir anuncios, según tus opciones de consentimiento y las políticas de Google."
+    },
+    {
+      "h": "5. Bases, destinatarios y transferencias",
+      "p": "El procesamiento local de PDF se realiza a petición tuya en el navegador. Los datos de contacto se usan para responderte. Para la analítica y la publicidad opcionales se solicita consentimiento cuando es necesario. Google y otros proveedores pueden recibir información cuando sus servicios estén activos; se aplican sus políticas y garantías para transferencias internacionales. Las herramientas PDF no les envían tus archivos."
+    },
+    {
+      "h": "6. Conservación y seguridad",
+      "p": "PDFHorizon no ofrece almacenamiento de PDF en servidores. Los mensajes guardados en el almacenamiento del navegador no tienen un periodo de conservación en nuestros servidores y permanecen sujetos a la configuración de tu navegador. La correspondencia por correo se conserva solo para gestionar la solicitud y las obligaciones legales relacionadas. Usa un navegador actualizado y procesa solo archivos que tengas autorización para tratar."
+    },
+    {
+      "h": "7. Tus derechos",
+      "p": "Puedes solicitar información, acceso, rectificación, supresión, limitación o portabilidad de tus datos, y oponerte cuando la ley lo permita. Puedes retirar tu consentimiento en cualquier momento sin afectar al tratamiento anterior. Envía tus solicitudes a mgrado09@gmail.com. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD) en aepd.es."
+    },
+    {
+      "h": "8. Cambios",
+      "p": "Actualizaremos esta política cuando cambien el servicio, los proveedores o los requisitos legales. La fecha indicada identifica la versión vigente."
+    }
+  ]
+},
       "terms": {
-        "title": "Condiciones de uso",
-        "updated": "Última actualización: diciembre de 2026",
-        "sections": [
-          {
-            "h": "1. Aceptación de las condiciones",
-            "p": "Al acceder a PDFHorizon, aceptas utilizar las herramientas de forma legal y únicamente con documentos que te pertenezcan o que tengas permiso para modificar."
-          },
-          {
-            "h": "2. Disponibilidad del servicio",
-            "p": "PDFHorizon se ofrece «tal cual», sin garantías de ningún tipo. Guarda siempre copias de seguridad de los documentos originales importantes antes de realizar operaciones permanentes, como censurar o comprimir."
-          }
-        ]
-      },
+  "title": "Condiciones de uso",
+  "updated": "Última actualización: diciembre de 2026",
+  "sections": [
+    {
+      "h": "1. Responsable y aceptación",
+      "p": "PDFHorizon es operado por ABDENBI EL MOUATAMID, 33820 Grado, Asturias, España. Contacto: mgrado09@gmail.com; teléfono: 643908956. Al usar el sitio aceptas estas condiciones. Si no las aceptas, no utilices el servicio."
+    },
+    {
+      "h": "2. Uso permitido y derechos sobre los documentos",
+      "p": "Usa PDFHorizon solo para fines legales y únicamente con documentos que te pertenezcan o que estés autorizado a modificar. No lo uses para infringir derechos de autor, privacidad, confidencialidad u otros derechos, ni para tratar contenido ilícito."
+    },
+    {
+      "h": "3. Procesamiento local y responsabilidad del usuario",
+      "p": "Las herramientas se ejecutan en tu navegador y están diseñadas para no enviar tus archivos PDF, imágenes o firmas a un servidor de PDFHorizon. Tú controlas los archivos seleccionados y los resultados descargados. Revisa cada resultado y guarda una copia original antes de comprimir, ocultar, firmar o realizar otra operación difícil de revertir."
+    },
+    {
+      "h": "4. Resultados y disponibilidad",
+      "p": "El navegador, el archivo, las fuentes y el documento pueden afectar al resultado. El servicio se ofrece según disponibilidad y puede cambiar, interrumpirse o contener errores. PDFHorizon no garantiza que admita todos los archivos u operaciones ni que funcione sin interrupciones."
+    },
+    {
+      "h": "5. Servicios de terceros",
+      "p": "El sitio puede usar bibliotecas del navegador y, tras la configuración y el consentimiento necesarios, Google Privacy & Messaging y Google AdSense. Los servicios de terceros tienen sus propias condiciones y políticas de privacidad. Su activación no les permite acceder a tus PDF mediante las herramientas."
+    },
+    {
+      "h": "6. Propiedad intelectual",
+      "p": "El nombre PDFHorizon, su interfaz, código y contenido original están protegidos por la ley aplicable. Conservas tus derechos sobre los documentos que proporciones. Debes contar con los derechos necesarios para cualquier material que proceses."
+    },
+    {
+      "h": "7. Cambios y ley aplicable",
+      "p": "Podemos actualizar estas condiciones cuando cambie el servicio. Se aplica la legislación española, sin perjuicio de las normas imperativas de protección de consumidores. Las preguntas pueden enviarse a mgrado09@gmail.com."
+    }
+  ]
+},
       "cookies": {
-        "title": "Política de cookies",
-        "updated": "Última actualización: diciembre de 2026",
-        "sections": [
-          {
-            "h": "1. Almacenamiento esencial",
-            "p": "Utilizamos el almacenamiento local para recordar tu preferencia de tema (claro/oscuro) y tu elección de consentimiento de cookies."
-          },
-          {
-            "h": "2. Cookies de publicidad y analítica",
-            "p": "Google AdSense y las etiquetas de analítica funcionan con Google Consent Mode v2 y permanecen desactivados de forma predeterminada hasta que los aceptes explícitamente. Puedes cambiar o retirar tu consentimiento en cualquier momento desde el pie de página."
-          }
-        ]
-      },
+  "title": "Política de cookies",
+  "updated": "Última actualización: diciembre de 2026",
+  "sections": [
+    {
+      "h": "1. Qué cubre esta política",
+      "p": "Esta política explica las cookies y tecnologías similares de PDFHorizon. La aplicación usa actualmente almacenamiento local del navegador para sus ajustes. El almacenamiento local no es una cookie, aunque es una tecnología similar de almacenamiento en el dispositivo."
+    },
+    {
+      "h": "2. Almacenamiento local necesario",
+      "p": "PDFHorizon guarda el tema seleccionado en pdfh_theme y la elección de consentimiento en pdfh_consent. Si el formulario personalizado guarda un mensaje de contacto, usa pdfh_messages. Estos valores se guardan en tu navegador y la aplicación actual no los envía a un servidor de PDFHorizon. Puedes eliminarlos desde los controles de datos del sitio de tu navegador."
+    },
+    {
+      "h": "3. Google AdSense y CMP",
+      "p": "Google AdSense y Google Privacy & Messaging están preparados, pero este código por sí solo no los ha configurado completamente. Cuando se activen, Google o sus socios pueden colocar o leer cookies y usar balizas web, direcciones IP u otros identificadores para publicidad, medición, prevención del fraude y control de frecuencia. En el EEE, Reino Unido y Suiza, la publicidad personalizada requiere un CMP certificado por Google e integrado con IAB TCF y las opciones aplicables del usuario."
+    },
+    {
+      "h": "4. Consentimiento y retirada",
+      "p": "La publicidad y la analítica opcionales no se consideran aceptadas por visitar el sitio. Usa el control de configuración de cookies del pie de página para revisar o cambiar las opciones del diálogo personalizado. Si se activa Google Privacy & Messaging, usa también sus controles. Puedes eliminar cookies de terceros desde el navegador, aunque esto no siempre retira el consentimiento registrado por el proveedor."
+    },
+    {
+      "h": "5. Proveedores e información adicional",
+      "p": "Google puede tratar información conforme a sus propias políticas. Consulta policies.google.com/privacy/partners y google.com/settings/ads. La AEPD recomienda información clara, un método sencillo para retirar el consentimiento y su renovación periódica."
+    },
+    {
+      "h": "6. Actualizaciones",
+      "p": "Actualizaremos esta política si cambian las finalidades, las tecnologías de almacenamiento o los proveedores externos. La fecha indicada identifica la versión vigente."
+    }
+  ]
+},
       "notFound": {
         "code": "404",
         "title": "Página no encontrada",
@@ -979,51 +1203,107 @@ const UI = {
         "directEmail": "या हमें सीधे इस पते पर ईमेल करें:"
       },
       "privacy": {
-        "title": "गोपनीयता नीति",
-        "updated": "अंतिम अपडेट: दिसंबर 2026",
-        "sections": [
-          {
-            "h": "1. फ़ाइलों की स्थानीय प्रोसेसिंग",
-            "p": "PDFHorizon आपकी PDF या छवि फ़ाइलें किसी दूरस्थ सर्वर पर अपलोड, सहेजता या भेजता नहीं है। फ़ाइलों को पढ़ने, संपादित करने, कंप्रेस करने और OCR की सारी प्रक्रिया आपके ब्राउज़र सत्र के भीतर स्थानीय रूप से होती है।"
-          },
-          {
-            "h": "2. विश्लेषिकी और विज्ञापन",
-            "p": "कुकी बैनर के माध्यम से आपकी स्पष्ट सहमति मिलने पर, हम कुल ट्रैफ़िक को समझने के लिए गोपनीयता का ध्यान रखने वाली विश्लेषिकी सेवाओं और इस सेवा को मुफ़्त बनाए रखने वाले विज्ञापन दिखाने के लिए Google AdSense का उपयोग कर सकते हैं। आपकी सहमति मिलने से पहले कोई ट्रैकिंग स्क्रिप्ट लोड नहीं होती।"
-          },
-          {
-            "h": "3. संपर्क फ़ॉर्म से भेजे गए संदेश",
-            "p": "जब आप हमारा संपर्क फ़ॉर्म भेजते हैं, तो आपका नाम, ईमेल और संदेश केवल आपकी पूछताछ का जवाब देने के लिए सहेजे जाते हैं।"
-          }
-        ]
-      },
+  "title": "गोपनीयता नीति",
+  "updated": "अंतिम अपडेट: दिसंबर 2026",
+  "sections": [
+    {
+      "h": "1. जिम्मेदार व्यक्ति और संपर्क",
+      "p": "PDFHorizon के डेटा नियंत्रक ABDENBI EL MOUATAMID हैं। पता: 33820 Grado, Asturias, Spain. ईमेल: mgrado09@gmail.com. फोन: 643908956."
+    },
+    {
+      "h": "2. PDF और छवियों की स्थानीय प्रोसेसिंग",
+      "p": "PDFHorizon PDF, छवि और हस्ताक्षर फ़ाइलों को क्लाइंट-साइड कोड से आपके ब्राउज़र में प्रोसेस करता है। ऐप इन फ़ाइलों को PDFHorizon सर्वर पर नहीं भेजता। फ़ाइलें और परिणाम ब्राउज़र मेमोरी या आपके डिवाइस पर रहते हैं, जब तक पेज बंद न हो, साइट डेटा न मिटाया जाए या आप परिणाम डाउनलोड न कर लें। OCR के लिए स्थानीय रूप से उपलब्ध worker और संसाधन उपयोग होते हैं। महत्वपूर्ण मूल फ़ाइलों का बैकअप रखें।"
+    },
+    {
+      "h": "3. संपर्क फ़ॉर्म और लोकल स्टोरेज",
+      "p": "संपर्क फ़ॉर्म नाम, ईमेल, विषय और संदेश को ब्राउज़र के लोकल स्टोरेज में pdfh_messages के अंतर्गत सहेजता है। यह डेटा PDFHorizon सर्वर को नहीं भेजा जाता। इसे साइट डेटा मिटाकर हटाया जा सकता है। ईमेल से भेजी गई जानकारी का उपयोग आपके अनुरोध का उत्तर देने के लिए किया जाता है।"
+    },
+    {
+      "h": "4. विश्लेषिकी और विज्ञापन",
+      "p": "वर्तमान ऐप में कोई विश्लेषिकी प्रदाता कॉन्फ़िगर नहीं है। भविष्य में इसे सक्रिय करने से पहले नीति और सहमति सेटिंग अपडेट की जाएंगी। Google AdSense तैयार है, लेकिन विज्ञापन स्लॉट और Google Privacy & Messaging खाता-स्तर पर कॉन्फ़िगर होने बाकी हैं। सक्रिय होने पर Google और उसके साझेदार सहमति के अनुसार cookies, web beacons, IP address या अन्य identifiers प्रोसेस कर सकते हैं।"
+    },
+    {
+      "h": "5. आधार, प्राप्तकर्ता और स्थानांतरण",
+      "p": "स्थानीय PDF प्रोसेसिंग आपके ब्राउज़र में आपके अनुरोध पर होती है। संपर्क डेटा का उपयोग उत्तर देने के लिए होता है। वैकल्पिक विश्लेषिकी और विज्ञापन के लिए आवश्यक होने पर सहमति ली जाती है। PDF टूल आपकी फ़ाइलें Google या अन्य सेवा प्रदाताओं को नहीं भेजते।"
+    },
+    {
+      "h": "6. संग्रहण और सुरक्षा",
+      "p": "PDFHorizon सर्वर पर PDF स्टोरेज सेवा नहीं चलाता। ब्राउज़र में सहेजे गए संदेश हमारे सर्वर पर नहीं रखे जाते और आपके ब्राउज़र की सेटिंग पर निर्भर हैं। ईमेल बातचीत को अनुरोध और संबंधित कानूनी दायित्वों के लिए आवश्यक अवधि तक रखा जाता है।"
+    },
+    {
+      "h": "7. आपके अधिकार",
+      "p": "आप जानकारी, एक्सेस, सुधार, मिटाने, प्रोसेसिंग सीमित करने या डेटा पोर्टेबिलिटी का अनुरोध कर सकते हैं और कानून के अनुसार आपत्ति कर सकते हैं। सहमति कभी भी वापस ली जा सकती है। अनुरोध mgrado09@gmail.com पर भेजें। आप AEPD में aepd.es के माध्यम से शिकायत कर सकते हैं।"
+    },
+    {
+      "h": "8. बदलाव",
+      "p": "सेवा, प्रदाताओं या कानूनी आवश्यकताओं में बदलाव होने पर यह नीति अपडेट की जाएगी।"
+    }
+  ]
+},
       "terms": {
-        "title": "उपयोग की शर्तें",
-        "updated": "अंतिम अपडेट: दिसंबर 2026",
-        "sections": [
-          {
-            "h": "1. शर्तों की स्वीकृति",
-            "p": "PDFHorizon का उपयोग करके, आप टूल का कानून के अनुसार और केवल उन्हीं दस्तावेज़ों पर उपयोग करने के लिए सहमत होते हैं जिनके आप मालिक हैं या जिन्हें संशोधित करने की आपको अनुमति है।"
-          },
-          {
-            "h": "2. सेवा की उपलब्धता",
-            "p": "PDFHorizon बिना किसी प्रकार की वारंटी के \"जैसा है\" आधार पर उपलब्ध कराया जाता है। Redact या कंप्रेशन जैसे स्थायी बदलाव करने से पहले महत्वपूर्ण मूल दस्तावेज़ों की बैकअप प्रतियाँ हमेशा सुरक्षित रखें।"
-          }
-        ]
-      },
+  "title": "उपयोग की शर्तें",
+  "updated": "अंतिम अपडेट: दिसंबर 2026",
+  "sections": [
+    {
+      "h": "1. संचालक और स्वीकृति",
+      "p": "PDFHorizon का संचालन ABDENBI EL MOUATAMID, 33820 Grado, Asturias, Spain द्वारा किया जाता है। ईमेल: mgrado09@gmail.com; फोन: 643908956. साइट का उपयोग इन शर्तों की स्वीकृति है।"
+    },
+    {
+      "h": "2. अनुमत उपयोग और दस्तावेज़ अधिकार",
+      "p": "PDFHorizon का उपयोग केवल कानूनी उद्देश्यों और उन दस्तावेज़ों पर करें जिनके आप मालिक हैं या जिन्हें बदलने की अनुमति रखते हैं। कॉपीराइट, गोपनीयता या अन्य अधिकारों का उल्लंघन न करें।"
+    },
+    {
+      "h": "3. स्थानीय प्रोसेसिंग और उपयोगकर्ता की जिम्मेदारी",
+      "p": "टूल आपके ब्राउज़र में चलते हैं और PDFHorizon सर्वर को PDF, छवि या हस्ताक्षर फ़ाइलें भेजने के लिए डिज़ाइन नहीं किए गए हैं। चुनी गई फ़ाइलों और डाउनलोड परिणामों की जिम्मेदारी आपकी है। स्थायी बदलाव से पहले मूल फ़ाइल का बैकअप रखें।"
+    },
+    {
+      "h": "4. परिणाम और उपलब्धता",
+      "p": "ब्राउज़र, फ़ाइल, फ़ॉन्ट और दस्तावेज़ परिणाम को प्रभावित कर सकते हैं। सेवा उपलब्धता के आधार पर दी जाती है और इसमें रुकावट या त्रुटि हो सकती है।"
+    },
+    {
+      "h": "5. तृतीय-पक्ष सेवाएँ",
+      "p": "आवश्यक कॉन्फ़िगरेशन और सहमति के बाद साइट Google Privacy & Messaging और Google AdSense जैसी सेवाओं का उपयोग कर सकती है। इनकी अपनी शर्तें और गोपनीयता नीतियाँ हैं।"
+    },
+    {
+      "h": "6. बौद्धिक संपदा",
+      "p": "PDFHorizon नाम, इंटरफ़ेस, कोड और मूल सामग्री कानून द्वारा सुरक्षित हैं। आपके दस्तावेज़ों के अधिकार आपके पास रहते हैं और उन्हें प्रोसेस करने के लिए आवश्यक अधिकार आपके पास होने चाहिए।"
+    },
+    {
+      "h": "7. बदलाव और लागू कानून",
+      "p": "सेवा बदलने पर हम इन शर्तों को अपडेट कर सकते हैं। स्पेन का कानून लागू होगा, उपभोक्ता संरक्षण के अनिवार्य नियमों के अधीन। संपर्क: mgrado09@gmail.com."
+    }
+  ]
+},
       "cookies": {
-        "title": "कुकी नीति",
-        "updated": "अंतिम अपडेट: दिसंबर 2026",
-        "sections": [
-          {
-            "h": "1. ज़रूरी स्टोरेज",
-            "p": "आपकी थीम प्राथमिकता (लाइट/डार्क) और कुकी सहमति संबंधी पसंद याद रखने के लिए हम लोकल स्टोरेज का उपयोग करते हैं।"
-          },
-          {
-            "h": "2. विज्ञापन और विश्लेषिकी कुकीज़",
-            "p": "Google AdSense और विश्लेषिकी टैग, Google Consent Mode v2 के अंतर्गत काम करते हैं और जब तक आप स्पष्ट रूप से सहमति न दें, डिफ़ॉल्ट रूप से बंद रहते हैं। आप फ़ुटर से किसी भी समय अपनी सहमति बदल या वापस ले सकते हैं।"
-          }
-        ]
-      },
+  "title": "कुकी नीति",
+  "updated": "अंतिम अपडेट: दिसंबर 2026",
+  "sections": [
+    {
+      "h": "1. दायरा",
+      "p": "यह नीति PDFHorizon में cookies और समान तकनीकों को समझाती है। ऐप सेटिंग के लिए ब्राउज़र लोकल स्टोरेज उपयोग करता है। यह cookie नहीं है, लेकिन डिवाइस स्टोरेज की समान तकनीक है।"
+    },
+    {
+      "h": "2. आवश्यक लोकल स्टोरेज",
+      "p": "थीम pdfh_theme और सहमति pdfh_consent में रखी जाती है। संपर्क संदेश सहेजने पर pdfh_messages उपयोग होता है। वर्तमान ऐप इन मानों को PDFHorizon सर्वर को नहीं भेजता।"
+    },
+    {
+      "h": "3. Google AdSense और CMP",
+      "p": "Google AdSense और Google Privacy & Messaging तैयार हैं, पर पूर्ण कॉन्फ़िगरेशन बाकी है। सक्रिय होने पर Google या उसके साझेदार विज्ञापन और मापन के लिए cookies, web beacons, IP address या अन्य identifiers उपयोग कर सकते हैं। EEA, UK और Switzerland में personalized ads के लिए Google-certified और IAB TCF-integrated CMP आवश्यक है।"
+    },
+    {
+      "h": "4. सहमति और वापसी",
+      "p": "वैकल्पिक विज्ञापन और विश्लेषिकी केवल साइट देखने से स्वीकार नहीं माने जाते। Footer में cookie settings और, Google Privacy & Messaging सक्रिय होने पर, उसके controls का उपयोग करें। ब्राउज़र से cookies हटाने पर provider द्वारा दर्ज सहमति हमेशा वापस नहीं होती।"
+    },
+    {
+      "h": "5. प्रदाता और जानकारी",
+      "p": "Google अपनी नीतियों के अनुसार जानकारी प्रोसेस कर सकता है। policies.google.com/privacy/partners और google.com/settings/ads देखें। AEPD स्पष्ट जानकारी, आसान withdrawal और समय-समय पर consent renewal की सलाह देता है।"
+    },
+    {
+      "h": "6. अपडेट",
+      "p": "उद्देश्य, तकनीक या तृतीय-पक्ष प्रदाता बदलने पर यह नीति अपडेट की जाएगी।"
+    }
+  ]
+},
       "notFound": {
         "code": "404",
         "title": "पृष्ठ नहीं मिला",
@@ -1173,51 +1453,107 @@ const UI = {
         "directEmail": "或者直接发送电子邮件至："
       },
       "privacy": {
-        "title": "隐私政策",
-        "updated": "最后更新：2026 年 12 月",
-        "sections": [
-          {
-            "h": "1. 本地文件处理",
-            "p": "PDFHorizon 不会将您的 PDF 或图像文件上传、存储或传输至任何远程服务器。所有文件解析、编辑、压缩和 OCR 处理都在您的浏览器会话中本地完成。"
-          },
-          {
-            "h": "2. 分析与广告",
-            "p": "在您通过 Cookie 横幅明确同意后，我们可能会使用注重隐私保护的分析工具了解汇总流量，并使用 Google AdSense 展示广告，以维持本服务免费提供。在您同意之前，不会加载任何跟踪脚本。"
-          },
-          {
-            "h": "3. 联系表单提交",
-            "p": "提交联系表单后，您的姓名、电子邮箱和留言内容仅会用于回复您的咨询。"
-          }
-        ]
-      },
+  "title": "隐私政策",
+  "updated": "最后更新：2026年12月",
+  "sections": [
+    {
+      "h": "1. 负责人和联系方式",
+      "p": "PDFHorizon 的数据控制者是 ABDENBI EL MOUATAMID，地址为 33820 Grado, Asturias, Spain。邮箱：mgrado09@gmail.com。电话：643908956。"
+    },
+    {
+      "h": "2. PDF 和图像的本地处理",
+      "p": "PDFHorizon 使用客户端代码在您的浏览器中处理 PDF、图像和签名文件。应用不会将这些文件发送到 PDFHorizon 服务器。文件和结果保留在浏览器内存或您的设备中，直到关闭页面、清除网站数据或自行下载结果。OCR 使用本地提供的 worker 和资源。请自行备份重要原文件。"
+    },
+    {
+      "h": "3. 联系表单和本地存储",
+      "p": "联系表单目前将姓名、电子邮箱、主题和留言保存在浏览器本地存储的 pdfh_messages 中，不会发送到 PDFHorizon 服务器。清除网站数据即可删除。通过电子邮件发送的信息仅用于回复您的请求。"
+    },
+    {
+      "h": "4. 分析和广告",
+      "p": "当前应用未配置分析服务商。如果将来启用，会在使用前更新本政策和同意设置。Google AdSense 已预留，但广告单元和 Google Privacy & Messaging 仍需在账户中配置。启用后，Google 及其合作伙伴可能根据您的同意使用 cookies、web beacons、IP 地址或其他标识符进行广告和衡量。"
+    },
+    {
+      "h": "5. 法律依据、接收方和传输",
+      "p": "PDF 的本地处理在您的浏览器中按您的请求进行。联系数据用于回复。法律要求时会为可选分析和广告征求同意。PDF 工具不会将您的文件发送给 Google 或其他服务商。"
+    },
+    {
+      "h": "6. 保存和安全",
+      "p": "PDFHorizon 不提供服务器端 PDF 存储。保存在浏览器中的留言不会保存在我们的服务器上，其保留取决于您的浏览器设置。电子邮件通信仅在处理请求和相关法律义务所需期间保存。"
+    },
+    {
+      "h": "7. 您的权利",
+      "p": "您可以请求了解、访问、更正、删除、限制处理或携带您的个人数据，并在法律允许时提出反对。您可以随时撤回同意。请发送至 mgrado09@gmail.com。您可以通过 aepd.es 向西班牙数据保护机构 AEPD 投诉。"
+    },
+    {
+      "h": "8. 修改",
+      "p": "当服务、服务商或法律要求发生变化时，我们会更新本政策。"
+    }
+  ]
+},
       "terms": {
-        "title": "使用条款",
-        "updated": "最后更新：2026 年 12 月",
-        "sections": [
-          {
-            "h": "1. 接受条款",
-            "p": "访问 PDFHorizon 即表示您同意合法使用这些工具，且仅处理您拥有或获准修改的文档。"
-          },
-          {
-            "h": "2. 服务可用性",
-            "p": "PDFHorizon 按“现状”提供，不作任何形式的保证。在执行涂黑或压缩等永久性操作之前，请务必备份重要的原始文档。"
-          }
-        ]
-      },
+  "title": "使用条款",
+  "updated": "最后更新：2026年12月",
+  "sections": [
+    {
+      "h": "1. 运营方和接受条款",
+      "p": "PDFHorizon 由 ABDENBI EL MOUATAMID 运营，地址为 33820 Grado, Asturias, Spain。邮箱：mgrado09@gmail.com；电话：643908956。使用网站即表示您接受本条款。"
+    },
+    {
+      "h": "2. 允许的使用和文件权利",
+      "p": "仅将 PDFHorizon 用于合法目的，并处理您拥有或获准修改的文件。不得侵犯版权、隐私、保密或其他权利，也不得处理违法内容。"
+    },
+    {
+      "h": "3. 本地处理和用户责任",
+      "p": "工具在您的浏览器中运行，设计上不会将 PDF、图像或签名文件发送到 PDFHorizon 服务器。您负责选择的文件和下载的结果。在压缩、涂黑、签署或其他难以撤销的操作前，请保留原文件备份。"
+    },
+    {
+      "h": "4. 结果和可用性",
+      "p": "浏览器、文件、字体和文档差异可能影响结果。服务按可用状态提供，可能发生变化、中断或错误。我们不保证支持每种文件或操作。"
+    },
+    {
+      "h": "5. 第三方服务",
+      "p": "在完成必要配置并取得同意后，网站可能使用 Google Privacy & Messaging 和 Google AdSense。第三方服务有自己的条款和隐私政策。"
+    },
+    {
+      "h": "6. 知识产权",
+      "p": "PDFHorizon 的名称、界面、代码和原创内容受适用法律保护。您保留所提供文件的权利，并须拥有处理相关材料所需的权利。"
+    },
+    {
+      "h": "7. 修改和适用法律",
+      "p": "服务变化时我们可以更新本条款。除强制性消费者保护规则外，本条款适用西班牙法律。联系：mgrado09@gmail.com。"
+    }
+  ]
+},
       "cookies": {
-        "title": "Cookie 政策",
-        "updated": "最后更新：2026 年 12 月",
-        "sections": [
-          {
-            "h": "1. 必要存储",
-            "p": "我们使用本地存储来记住您的主题偏好（浅色/深色）和 Cookie 同意选择。"
-          },
-          {
-            "h": "2. 广告与分析 Cookie",
-            "p": "Google AdSense 和分析标签基于 Google Consent Mode v2 运行，默认处于停用状态，只有在您明确同意后才会启用。您可以随时在页脚更改或撤回同意。"
-          }
-        ]
-      },
+  "title": "Cookie 政策",
+  "updated": "最后更新：2026年12月",
+  "sections": [
+    {
+      "h": "1. 政策范围",
+      "p": "本政策说明 PDFHorizon 使用的 cookies 和类似技术。应用目前使用浏览器本地存储保存设置。本地存储不是 cookie，但属于类似的设备存储技术。"
+    },
+    {
+      "h": "2. 必要的本地存储",
+      "p": "主题保存在 pdfh_theme，同意选择保存在 pdfh_consent。保存联系留言时使用 pdfh_messages。当前应用不会将这些值发送到 PDFHorizon 服务器。"
+    },
+    {
+      "h": "3. Google AdSense 和 CMP",
+      "p": "Google AdSense 和 Google Privacy & Messaging 已预留，但仍需完成配置。启用后，Google 或其合作伙伴可能放置或读取 cookies，并使用 web beacons、IP 地址或其他标识符进行广告、衡量、防欺诈和频次控制。在 EEA、英国和瑞士，个性化广告需要 Google 认证且集成 IAB TCF 的 CMP。"
+    },
+    {
+      "h": "4. 同意和撤回",
+      "p": "可选广告和分析不会因访问网站而自动视为接受。请使用页脚的 Cookie 设置；启用 Google Privacy & Messaging 时也请使用其控制项。通过浏览器删除第三方 cookies 不一定会撤回服务商记录的同意。"
+    },
+    {
+      "h": "5. 服务商和更多信息",
+      "p": "Google 可能按照自己的政策处理信息。请查看 policies.google.com/privacy/partners 和 google.com/settings/ads。AEPD 建议提供清晰说明、简单的撤回方式并定期更新同意。"
+    },
+    {
+      "h": "6. 更新",
+      "p": "当目的、存储技术或第三方服务商发生变化时，我们会更新本政策。"
+    }
+  ]
+},
       "notFound": {
         "code": "404",
         "title": "找不到页面",
