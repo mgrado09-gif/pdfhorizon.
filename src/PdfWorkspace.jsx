@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUp, ArrowDown, Upload, FileText, Trash2, Plus, Download, Loader2, ShieldCheck, AlertCircle, X, GripVertical, Copy, RotateCcw } from 'lucide-react';
-import { previewPages, inspectForm, inspectPageStructure, processPdf, supportedToolIds } from '../pdf/engine.js';
+import { previewPages, inspectForm, inspectPageStructure, processPdf, supportedToolIds } from './engine.js';
 import SignaturePad from './SignaturePad.jsx';
 import DirectPdfEditor from './DirectPdfEditor.jsx';
-import defaultLabels from '../../reports/workspace-labels.json';
+import defaultLabels from './workspace-labels.json';
 
 const PREVIEW_SCALE = 1;
 const EDITOR_PREVIEW_SCALE = 1.5;

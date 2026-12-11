@@ -1712,7 +1712,7 @@ export default function App() {
         analytics_storage: consent.analytics ? 'granted' : 'denied'
       });
     }
-    if (consent.ads && SITE_CONFIG.ADSENSE_PUBLISHER_ID) {
+    if (consent.ads && SITE_CONFIG.ADSENSE_PUBLISHER_ID && typeof window.__tcfapi === 'function') {
       loadScript(
         `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE_CONFIG.ADSENSE_PUBLISHER_ID}`
       ).catch(() => {});
@@ -3403,7 +3403,7 @@ function LegalPage({ title, updated, sections }) {
 }
 
 function SeoAssetsGenerator() {
-  const [pubId, setPubId] = useState(SITE_CONFIG.ADSENSE_PUBLISHER_ID || 'pub-0000000000000000');
+  const [pubId, setPubId] = useState(SITE_CONFIG.ADSENSE_PUBLISHER_ID || 'ca-pub-1464087239329115');
   const adsTxtContent = `google.com, ${pubId.replace('ca-', '')}, DIRECT, f08c47fec0942fa0`;
 
   const downloadFile = (content, filename, type = 'text/plain') => {
@@ -3423,7 +3423,7 @@ function SeoAssetsGenerator() {
           type="text"
           value={pubId}
           onChange={(e) => setPubId(e.target.value)}
-          placeholder="pub-1234567890123456"
+          placeholder="ca-pub-1464087239329115"
           className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm"
         />
         <pre className="p-3 rounded-lg bg-slate-100 dark:bg-slate-950 text-xs overflow-x-auto">{adsTxtContent}</pre>

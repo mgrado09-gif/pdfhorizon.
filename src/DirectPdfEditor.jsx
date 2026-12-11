@@ -6,7 +6,7 @@ import {
   PenTool, Image as ImageIcon, Highlighter, Square, Eraser, Replace, Info,
   ArrowRightLeft, Loader2, Check,
 } from 'lucide-react';
-import { FONT_STACKS } from '../pdf/helpers.js';
+import { FONT_STACKS } from './helpers.js';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const RTL_RE = /[\u0590-\u08ff\ufb1d-\ufeff]/;
