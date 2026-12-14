@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-routes.mjs",
+    "build": "vite build && node scripts/prerender-routes.mjs && node scripts/verify-seo.mjs",
     "preview": "vite preview",
-    "test": "node tests/verify-upgrade.cjs"
+    "seo:check": "node scripts/verify-seo.mjs",
+    "test": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

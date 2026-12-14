@@ -1,2 +1,8 @@
-/  /en/  302
+/https://www.pdfhorizon.app /en/ 301
+/https://www.pdfhorizon.app/* /en/ 301
+/http://www.pdfhorizon.app /en/ 301
+/http://www.pdfhorizon.app/* /en/ 301
+/http://pdfhorizon.app /en/ 301
+/http://pdfhorizon.app/* /en/ 301
+/ /en/ 301
 /* /404.html 404
