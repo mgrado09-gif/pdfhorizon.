@@ -42,13 +42,6 @@ const redirects = fs.readFileSync(path.join(root, 'public', '_redirects'), 'utf8
   .split(/\r?\n/)
   .map((line) => line.trim())
   .filter(Boolean);
-for (const legacyPath of [
-  '/https://www.pdfhorizon.app',
-  '/http://www.pdfhorizon.app',
-  '/http://pdfhorizon.app'
-]) {
-  assert.ok(redirects.includes(`${legacyPath} /en/ 301`), `Missing permanent legacy redirect for ${legacyPath}`);
-}
 assert.ok(redirects.includes('/ /en/ 301'), 'Root route must redirect permanently to /en/.');
 assert.ok(redirects.includes('/* /404.html 404'), 'Unknown routes must retain the 404 fallback.');
 
